@@ -11,9 +11,7 @@
 
   <!-- ── Primary Meta ──────────────────────────────────── -->
   <title>Web Development Company in Sri Lanka | Web Design | GEENIX</title>
-  <meta name="description" content="Trusted web development company in Sri Lanka. GEENIX builds fast, mobile-friendly websites, online stores, WordPress, React &amp; Next.js apps. Get a free quote today!">
-  <meta name="keywords" content="web development Sri Lanka, web design Colombo, website development company Sri Lanka, React developer Sri Lanka, Next.js development, WordPress Sri Lanka, WooCommerce Sri Lanka, SEO services Sri Lanka, web developer Colombo, custom website Sri Lanka, e-commerce Sri Lanka, UI UX design Sri Lanka">
-
+  <meta name="description" content="Trusted web development company in Sri Lanka. GEENIX builds fast websites, online stores, WordPress, React &amp; Next.js apps. Get a free quote today!">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#09090d">
@@ -22,6 +20,7 @@
   <link rel="alternate" hreflang="en-LK" href="https://www.geenix.live/">
   <link rel="alternate" hreflang="en" href="https://www.geenix.live/">
   <link rel="alternate" hreflang="x-default" href="https://www.geenix.live/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.geenix.live/sitemap.xml">
 
   <!-- ── Geo & Regional Targeting (Sri Lanka) ───────────── -->
   <meta name="geo.region" content="LK-11">
@@ -34,6 +33,7 @@
   <meta property="og:title" content="Web Development Company in Sri Lanka | Web Design | GEENIX">
   <meta property="og:description" content="GEENIX builds fast, mobile-friendly websites, online stores, and custom web apps in Sri Lanka. Get a free consultation today.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="GEENIX — Web Development Company in Sri Lanka">
@@ -50,8 +50,9 @@
   <meta name="twitter:image:alt" content="GEENIX — Web Development Company in Sri Lanka">
 
   <!-- ── Icons / PWA ────────────────────────────────────── -->
-  <link rel="icon" href="/images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,21 +83,40 @@
         "@id": "https://www.geenix.live/#website",
         "url": "https://www.geenix.live/",
         "name": "GEENIX",
+        "alternateName": "GEENIX Sri Lanka",
         "description": "Web development company in Sri Lanka building fast business websites, online stores, React & Next.js apps, WordPress sites, UI/UX design, and SEO.",
         "publisher": { "@id": "https://www.geenix.live/#organization" },
         "inLanguage": "en"
       },
       {
         "@type": "WebPage",
-        "@id": "https://www.geenix.live/",
+        "@id": "https://www.geenix.live/#webpage",
         "url": "https://www.geenix.live/",
         "name": "Web Development Company in Sri Lanka | Web Design | GEENIX",
-        "description": "Trusted web development company in Sri Lanka. GEENIX builds fast, mobile-friendly websites, online stores, WordPress, React & Next.js apps.",
+        "description": "Trusted web development company in Sri Lanka. GEENIX builds fast websites, online stores, WordPress, React & Next.js apps. Get a free quote today!",
         "isPartOf": { "@id": "https://www.geenix.live/#website" },
         "about": { "@id": "https://www.geenix.live/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "breadcrumb": { "@id": "https://www.geenix.live/#breadcrumb" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["#hero-heading", ".hero-p"]
+        },
         "datePublished": "2026-08-29",
         "dateModified": "2026-11-23",
         "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.geenix.live/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.geenix.live/" }
+        ]
       },
       {
         "@type": "ProfessionalService",
@@ -111,13 +131,18 @@
           "width": 512,
           "height": 512
         },
-        "image": "https://www.geenix.live/images/geenix-og.jpg",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
+        },
         "telephone": "+94718934434",
         "email": "hello@geenix.live",
-        "priceRange": "$$",
+        "priceRange": "LKR 60,000 - LKR 400,000+",
         "currenciesAccepted": "LKR, USD",
         "paymentAccepted": "Cash, Credit Card, Bank Transfer, PayHere, WebXpay",
-        "description": "GEENIX is a Sri Lanka-based web development company specializing in business websites, online stores, WordPress, React & Next.js web apps, UI/UX design, and SEO.",
+        "description": "GEENIX is a Colombo-based web development company in Sri Lanka building fast business websites, WooCommerce online stores, WordPress sites, React & Next.js web apps, UI/UX design, SEO, and speed optimization.",
         "slogan": "Innovate. Build. Elevate.",
         "address": {
           "@type": "PostalAddress",
@@ -140,8 +165,81 @@
         "areaServed": [
           { "@type": "Country", "name": "Sri Lanka" },
           { "@type": "City", "name": "Colombo" },
-          { "@type": "AdministrativeArea", "name": "Western Province" }
+          { "@type": "AdministrativeArea", "name": "Western Province" },
+          { "@type": "City", "name": "Kandy" },
+          { "@type": "City", "name": "Galle" },
+          { "@type": "City", "name": "Gampaha" },
+          { "@type": "City", "name": "Negombo" }
         ],
+        "knowsAbout": [
+          "Web Development",
+          "Web Design",
+          "Next.js",
+          "React",
+          "WordPress",
+          "WooCommerce",
+          "PayHere Payment Gateway",
+          "WebXpay",
+          "UI/UX Design",
+          "Search Engine Optimization",
+          "Core Web Vitals"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "GEENIX Web Development & Digital Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/web-development/",
+              "priceCurrency": "LKR",
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 60000, "maxPrice": 150000, "priceCurrency": "LKR" },
+              "itemOffered": { "@type": "Service", "name": "Custom Web Development", "url": "https://www.geenix.live/services/web-development/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/woocommerce-development/",
+              "priceCurrency": "LKR",
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 150000, "priceCurrency": "LKR" },
+              "itemOffered": { "@type": "Service", "name": "Online Stores & WooCommerce Development", "url": "https://www.geenix.live/services/woocommerce-development/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/nextjs-development/",
+              "priceCurrency": "LKR",
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 200000, "priceCurrency": "LKR" },
+              "itemOffered": { "@type": "Service", "name": "Next.js Development", "url": "https://www.geenix.live/services/nextjs-development/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/react-development/",
+              "priceCurrency": "LKR",
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 200000, "priceCurrency": "LKR" },
+              "itemOffered": { "@type": "Service", "name": "React Development", "url": "https://www.geenix.live/services/react-development/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/wordpress-development/",
+              "priceCurrency": "LKR",
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 60000, "priceCurrency": "LKR" },
+              "itemOffered": { "@type": "Service", "name": "WordPress Development", "url": "https://www.geenix.live/services/wordpress-development/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/ui-ux-design/",
+              "itemOffered": { "@type": "Service", "name": "UI/UX & Website Design", "url": "https://www.geenix.live/services/ui-ux-design/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/seo-services/",
+              "itemOffered": { "@type": "Service", "name": "SEO Services Sri Lanka", "url": "https://www.geenix.live/services/seo-services/" }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.geenix.live/services/website-performance/",
+              "itemOffered": { "@type": "Service", "name": "Website Speed Optimization", "url": "https://www.geenix.live/services/website-performance/" }
+            }
+          ]
+        },
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+94718934434",
@@ -557,10 +655,13 @@
               </div>
             </div>
           </div>
-          <a href="#contact" class="btn btn-ice btn-about">
-            Work With Us
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
+          <div class="cta-row mt-md">
+            <a href="#contact" class="btn btn-ice">
+              Work With Us
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="/about/" class="btn btn-ghost">More About GEENIX</a>
+          </div>
         </div>
       </div>
     </section>
@@ -620,6 +721,12 @@
           </article>
 
         </div>
+        <div class="svc-all-wrap js-reveal">
+          <a href="/portfolio/" class="btn btn-ghost svc-all-btn">
+            Explore Full Portfolio
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -650,7 +757,7 @@
               <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </summary>
             <div class="faq-content">
-              <p>A clean business website typically ranges from LKR 60,000 to LKR 150,000. Online stores with Sri Lankan payment gateways usually start around LKR 150,000 to LKR 300,000+, and custom web apps range from LKR 200,000 to LKR 400,000+. We give you a clear fixed quote before starting. <a href="#contact">Contact us</a> for a free estimate.</p>
+              <p>A clean business website typically ranges from LKR 60,000 to LKR 150,000. Online stores with Sri Lankan payment gateways usually start around LKR 150,000 to LKR 300,000+, and custom web apps range from LKR 200,000 to LKR 400,000+. We give you a clear fixed quote before starting. Read our <a href="/blog/website-cost-sri-lanka/">2026 Sri Lanka Website Cost Guide</a> or <a href="#contact">contact us</a> for a free estimate.</p>
             </div>
           </details>
 
@@ -660,7 +767,7 @@
               <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </summary>
             <div class="faq-content">
-              <p>Yes. We connect PayHere, WebXpay, Genie, local bank card gateways, and buy-now-pay-later options like Koko and Mintpay, plus Stripe for international customers and Cash on Delivery.</p>
+              <p>Yes. We connect PayHere, WebXpay, Genie, local bank card gateways, and buy-now-pay-later options like Koko and Mintpay, plus Stripe for international customers and Cash on Delivery. See our <a href="/blog/sri-lanka-payment-gateways/">Sri Lanka Payment Gateways Guide</a>.</p>
             </div>
           </details>
 
@@ -694,6 +801,12 @@
             </div>
           </details>
 
+        </div>
+        <div class="svc-all-wrap js-reveal">
+          <a href="/faq/" class="btn btn-ghost svc-all-btn">
+            View All FAQs
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>

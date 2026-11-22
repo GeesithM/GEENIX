@@ -3,15 +3,34 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-# Crawl-delay for polite bots
+# Search & AI Citation Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Rate-limit heavy third-party SEO scrapers
 User-agent: AhrefsBot
 Crawl-delay: 10
 
 User-agent: SemrushBot
 Crawl-delay: 10
 
-# Sitemaps
+# XML Sitemap
 Sitemap: https://www.geenix.live/sitemap.xml
-
-# Canonical host
-Host: www.geenix.live

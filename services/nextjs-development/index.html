@@ -9,7 +9,6 @@
 
   <title>Next.js Web Development Services Sri Lanka | GEENIX</title>
   <meta name="description" content="Next.js web development in Sri Lanka. GEENIX builds fast, Google-friendly modern websites and web apps that feel smooth on every device. Get a free quote!">
-  <meta name="keywords" content="Next.js development Sri Lanka, Next js developer Colombo, fast Next.js website Sri Lanka, modern web apps Sri Lanka, SEO friendly React website Sri Lanka">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#09090d">
@@ -28,6 +27,7 @@
   <meta property="og:title" content="Next.js Development Services in Sri Lanka | GEENIX">
   <meta property="og:description" content="Fast, modern Next.js websites and web apps built for great Google visibility and smooth everyday use in Sri Lanka.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Next.js Development Services in Sri Lanka — Fast Modern Web Apps | GEENIX">
@@ -42,11 +42,13 @@
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="Next.js Development Services in Sri Lanka — Fast Modern Web Apps | GEENIX">
 
-  <link rel="icon" href="/images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -60,13 +62,18 @@
         "@type": "WebPage",
         "@id": "https://www.geenix.live/services/nextjs-development/",
         "url": "https://www.geenix.live/services/nextjs-development/",
-        "name": "Next.js Development Services in Sri Lanka | GEENIX",
-        "isPartOf": {
-          "@id": "https://www.geenix.live/#website"
+        "name": "Next.js Web Development Services Sri Lanka | GEENIX",
+        "description": "Next.js web development in Sri Lanka. GEENIX builds fast, Google-friendly modern websites and web apps that feel smooth on every device.",
+        "isPartOf": { "@id": "https://www.geenix.live/#website" },
+        "about": { "@id": "https://www.geenix.live/services/nextjs-development/#service" },
+        "mainEntity": { "@id": "https://www.geenix.live/services/nextjs-development/#service" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
         },
-        "breadcrumb": {
-          "@id": "https://www.geenix.live/services/nextjs-development/#breadcrumb"
-        },
+        "breadcrumb": { "@id": "https://www.geenix.live/services/nextjs-development/#breadcrumb" },
         "inLanguage": "en",
         "datePublished": "2026-08-29",
         "dateModified": "2026-11-23"
@@ -75,38 +82,33 @@
         "@type": "BreadcrumbList",
         "@id": "https://www.geenix.live/services/nextjs-development/#breadcrumb",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.geenix.live/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://www.geenix.live/services/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Next.js Development",
-            "item": "https://www.geenix.live/services/nextjs-development/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.geenix.live/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.geenix.live/services/" },
+          { "@type": "ListItem", "position": 3, "name": "Next.js Development", "item": "https://www.geenix.live/services/nextjs-development/" }
         ]
       },
       {
         "@type": "Service",
+        "@id": "https://www.geenix.live/services/nextjs-development/#service",
+        "url": "https://www.geenix.live/services/nextjs-development/",
         "name": "Next.js Web Development",
         "description": "Fast, Google-friendly Next.js websites and custom web apps designed for smooth performance and reliable growth.",
-        "provider": {
-          "@id": "https://www.geenix.live/#organization"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Sri Lanka"
-        },
-        "serviceType": "Next.js Development"
+        "provider": { "@id": "https://www.geenix.live/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "Sri Lanka" },
+          { "@type": "City", "name": "Colombo" }
+        ],
+        "serviceType": "Next.js Development",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.geenix.live/contact/",
+          "priceCurrency": "LKR",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 200000,
+            "priceCurrency": "LKR"
+          }
+        }
       },
       {
         "@type": "FAQPage",

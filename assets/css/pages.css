@@ -551,6 +551,118 @@
     transform: translateX(4px);
   }
 
+  /* ── Guide Article Layout & Tables ───────────────────────────── */
+  .guide-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.35rem;
+    margin-block-end: 1.35rem;
+    font-size: 0.86rem;
+    color: var(--t3);
+  }
+  .guide-meta-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .guide-meta-row i { color: var(--ice-hi); }
+
+  .guide-article {
+    max-inline-size: 780px;
+  }
+  .guide-article h2 {
+    margin-block-start: 2.4rem;
+  }
+  .guide-article h2:first-child {
+    margin-block-start: 0;
+  }
+  .guide-article h3 {
+    margin-block-start: 1.5rem;
+  }
+  .guide-article a {
+    color: var(--ice-hi);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .guide-article a:hover { color: var(--tw); }
+
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.15rem 0 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .guide-list li {
+    position: relative;
+    padding-inline-start: 1.65rem;
+    color: var(--t2);
+    line-height: 1.72;
+  }
+  .guide-list li::before {
+    content: '✓';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    color: var(--ice-hi);
+    font-weight: 700;
+  }
+  .guide-list strong { color: var(--tw); }
+
+  .guide-table-wrap {
+    margin: 1.5rem 0 2rem;
+    overflow-x: auto;
+    border-radius: var(--r-md);
+    border: 1px solid var(--glass-bdr);
+    background: var(--glass-bg);
+    box-shadow: inset 0 1px 0 var(--glass-edge), 0 10px 28px rgba(0 0 0 / 0.34);
+  }
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-inline-size: 520px;
+  }
+  .guide-table th,
+  .guide-table td {
+    padding: 0.95rem 1.15rem;
+    text-align: start;
+    border-bottom: 1px solid var(--bdr);
+    vertical-align: top;
+  }
+  .guide-table th {
+    font-family: var(--ff-disp);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ice-hi);
+    background: rgba(207 169 83 / 0.08);
+  }
+  .guide-table td {
+    color: var(--t2);
+    line-height: 1.6;
+  }
+  .guide-table td strong { color: var(--tw); }
+  .guide-table tbody tr:last-child td { border-bottom: none; }
+
+  .guide-callout {
+    margin: 1.75rem 0;
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--r-md);
+    background: rgba(207 169 83 / 0.08);
+    border: 1px solid rgba(207 169 83 / 0.28);
+    border-inline-start: 3px solid var(--ice-hi);
+  }
+  .guide-callout strong {
+    display: block;
+    font-family: var(--ff-disp);
+    color: var(--tw);
+    margin-block-end: 0.35rem;
+  }
+
   @media (max-width: 640px) {
     .feature-grid,
     .feature-grid:has(> .blog-card),

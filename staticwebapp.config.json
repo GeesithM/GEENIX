@@ -9,7 +9,9 @@
     ]
   },
   "mimeTypes": {
-    ".webmanifest": "application/manifest+json"
+    ".webmanifest": "application/manifest+json",
+    ".xml": "application/xml; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8"
   },
   "globalHeaders": {
     "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests;",
@@ -101,6 +103,45 @@
       "route": "/website-performance/*",
       "redirect": "/services/website-performance/",
       "statusCode": 301
+    },
+    {
+      "route": "/guides",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/guides/*",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/pricing",
+      "redirect": "/blog/website-cost-sri-lanka/",
+      "statusCode": 301
+    },
+    {
+      "route": "/404.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/sitemap.xml",
+      "headers": {
+        "cache-control": "public, max-age=3600"
+      }
+    },
+    {
+      "route": "/robots.txt",
+      "headers": {
+        "cache-control": "public, max-age=3600"
+      }
+    },
+    {
+      "route": "/llms.txt",
+      "headers": {
+        "cache-control": "public, max-age=3600"
+      }
     },
     {
       "route": "/images/*",

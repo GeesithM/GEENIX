@@ -8,7 +8,6 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
   <title>About GEENIX | Web Development Company in Sri Lanka</title>
   <meta name="description" content="Meet GEENIX, a Colombo-based web design and development team in Sri Lanka building fast, clear, and reliable websites for businesses and startups.">
-  <meta name="keywords" content="about GEENIX, web development company Sri Lanka, web agency Colombo, website developers Sri Lanka, digital solutions Colombo">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#09090d">
@@ -25,6 +24,7 @@
   <meta property="og:title" content="About GEENIX | Web Development Company in Sri Lanka">
   <meta property="og:description" content="Learn how GEENIX builds fast, clean, and reliable websites in Colombo, Sri Lanka with honest pricing and direct communication.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="About GEENIX — Web Development Company in Sri Lanka">
@@ -37,11 +37,13 @@
   <meta name="twitter:description" content="Fast, clean web development and UI/UX design based in Colombo, Sri Lanka.">
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="About GEENIX — Web Development Company in Sri Lanka">
-  <link rel="icon" href="/images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -55,7 +57,15 @@
         "@id": "https://www.geenix.live/about/",
         "url": "https://www.geenix.live/about/",
         "name": "About GEENIX | Web Development Company in Sri Lanka",
+        "description": "Meet GEENIX, a Colombo-based web design and development team in Sri Lanka building fast, clear, and reliable websites for businesses and startups.",
         "isPartOf": { "@id": "https://www.geenix.live/#website" },
+        "mainEntity": { "@id": "https://www.geenix.live/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
+        },
         "breadcrumb": { "@id": "https://www.geenix.live/about/#breadcrumb" },
         "inLanguage": "en",
         "datePublished": "2026-08-29",
@@ -68,6 +78,28 @@
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.geenix.live/" },
           { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.geenix.live/about/" }
         ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.geenix.live/#organization",
+        "name": "GEENIX",
+        "url": "https://www.geenix.live/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-logo.jpg",
+          "width": 512,
+          "height": 512
+        },
+        "telephone": "+94718934434",
+        "email": "hello@geenix.live",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Colombo",
+          "addressRegion": "Western Province",
+          "postalCode": "00100",
+          "addressCountry": "LK"
+        },
+        "areaServed": { "@type": "Country", "name": "Sri Lanka" }
       }
     ]
   }

@@ -1,11 +1,16 @@
 {
-  "name": "GEENIX Web Development & Digital Solutions",
+  "id": "/",
+  "name": "GEENIX — Web Development & Digital Solutions Sri Lanka",
   "short_name": "GEENIX",
-  "description": "Leading web development and digital solutions company in Sri Lanka. High-speed custom websites, React/Next.js, WordPress & e-commerce.",
+  "description": "Web development company in Colombo, Sri Lanka building fast websites, WooCommerce online stores, React & Next.js apps, UI/UX design, and SEO.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "categories": ["business", "productivity"],
   "icons": [
     {
       "src": "/images/icon-192.png",

@@ -9,7 +9,6 @@
 
   <title>UI/UX &amp; Website Design Company in Sri Lanka | GEENIX</title>
   <meta name="description" content="Clean, easy-to-use UI/UX and website design in Sri Lanka. Interactive Figma previews, mobile-friendly layouts, and website redesigns built by GEENIX.">
-  <meta name="keywords" content="UI UX design Sri Lanka, website design Colombo, Figma design Sri Lanka, user friendly web design Colombo, website redesign Sri Lanka">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#09090d">
@@ -28,6 +27,7 @@
   <meta property="og:title" content="UI/UX Design Services in Sri Lanka | GEENIX">
   <meta property="og:description" content="User-centered UI/UX and website design with clickable Figma previews and clean mobile-first layouts in Sri Lanka.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="UI/UX Design Services in Sri Lanka — Figma Previews &amp; Website Design | GEENIX">
@@ -42,11 +42,13 @@
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="UI/UX Design Services in Sri Lanka — Figma Previews &amp; Website Design | GEENIX">
 
-  <link rel="icon" href="/images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -60,13 +62,18 @@
         "@type": "WebPage",
         "@id": "https://www.geenix.live/services/ui-ux-design/",
         "url": "https://www.geenix.live/services/ui-ux-design/",
-        "name": "UI/UX Design Services in Sri Lanka | GEENIX",
-        "isPartOf": {
-          "@id": "https://www.geenix.live/#website"
+        "name": "UI/UX & Website Design Company in Sri Lanka | GEENIX",
+        "description": "Clean, easy-to-use UI/UX and website design in Sri Lanka. Interactive Figma previews, mobile-friendly layouts, and website redesigns built by GEENIX.",
+        "isPartOf": { "@id": "https://www.geenix.live/#website" },
+        "about": { "@id": "https://www.geenix.live/services/ui-ux-design/#service" },
+        "mainEntity": { "@id": "https://www.geenix.live/services/ui-ux-design/#service" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
         },
-        "breadcrumb": {
-          "@id": "https://www.geenix.live/services/ui-ux-design/#breadcrumb"
-        },
+        "breadcrumb": { "@id": "https://www.geenix.live/services/ui-ux-design/#breadcrumb" },
         "inLanguage": "en",
         "datePublished": "2026-08-29",
         "dateModified": "2026-11-23"
@@ -75,38 +82,28 @@
         "@type": "BreadcrumbList",
         "@id": "https://www.geenix.live/services/ui-ux-design/#breadcrumb",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.geenix.live/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://www.geenix.live/services/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "UI/UX Design",
-            "item": "https://www.geenix.live/services/ui-ux-design/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.geenix.live/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.geenix.live/services/" },
+          { "@type": "ListItem", "position": 3, "name": "UI/UX Design", "item": "https://www.geenix.live/services/ui-ux-design/" }
         ]
       },
       {
         "@type": "Service",
-        "name": "UI/UX Design",
+        "@id": "https://www.geenix.live/services/ui-ux-design/#service",
+        "url": "https://www.geenix.live/services/ui-ux-design/",
+        "name": "UI/UX & Website Design",
         "description": "User-centered website and app design with clickable Figma previews, clean layouts, brand styling, and mobile-first responsiveness.",
-        "provider": {
-          "@id": "https://www.geenix.live/#organization"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Sri Lanka"
-        },
-        "serviceType": "UI/UX Design"
+        "provider": { "@id": "https://www.geenix.live/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "Sri Lanka" },
+          { "@type": "City", "name": "Colombo" }
+        ],
+        "serviceType": "UI/UX Design",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.geenix.live/contact/",
+          "priceCurrency": "LKR"
+        }
       },
       {
         "@type": "FAQPage",

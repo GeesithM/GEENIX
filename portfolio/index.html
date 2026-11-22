@@ -7,8 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
   <title>Web Design &amp; Development Portfolio | GEENIX Sri Lanka</title>
-  <meta name="description" content="See the types of websites, online stores, web apps, and UI/UX designs GEENIX builds for businesses in Sri Lanka and worldwide.">
-  <meta name="keywords" content="web design portfolio Sri Lanka, web development showcase Colombo, custom website examples Sri Lanka, online store portfolio Sri Lanka, GEENIX client work">
+  <meta name="description" content="Explore the fast business websites, WooCommerce online stores, React/Next.js web apps &amp; Figma designs GEENIX builds in Colombo, Sri Lanka. Free quote!">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#09090d">
@@ -25,6 +24,7 @@
   <meta property="og:title" content="Web Design &amp; Development Portfolio | GEENIX Sri Lanka">
   <meta property="og:description" content="Explore the websites, online stores, and web apps we design and build for growing businesses.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="GEENIX Portfolio — Web Development and Design Projects Sri Lanka">
@@ -37,11 +37,13 @@
   <meta name="twitter:description" content="Websites, online stores, and custom web apps built for speed and growth.">
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="GEENIX Portfolio — Web Development and Design Projects Sri Lanka">
-  <link rel="icon" href="/images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -55,8 +57,16 @@
         "@id": "https://www.geenix.live/portfolio/",
         "url": "https://www.geenix.live/portfolio/",
         "name": "Web Design & Development Portfolio | GEENIX Sri Lanka",
+        "description": "Explore the fast business websites, WooCommerce online stores, React/Next.js web apps, and Figma designs GEENIX builds in Colombo, Sri Lanka.",
         "isPartOf": { "@id": "https://www.geenix.live/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.geenix.live/images/geenix-og.jpg",
+          "width": 1200,
+          "height": 630
+        },
         "breadcrumb": { "@id": "https://www.geenix.live/portfolio/#breadcrumb" },
+        "mainEntity": { "@id": "https://www.geenix.live/portfolio/#categories" },
         "inLanguage": "en",
         "datePublished": "2026-08-29",
         "dateModified": "2026-11-23"
@@ -67,6 +77,17 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.geenix.live/" },
           { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.geenix.live/portfolio/" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://www.geenix.live/portfolio/#categories",
+        "name": "GEENIX Solution Categories",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Business & Company Websites", "url": "https://www.geenix.live/services/web-development/" },
+          { "@type": "ListItem", "position": 2, "name": "Online Stores & Retail Shops", "url": "https://www.geenix.live/services/woocommerce-development/" },
+          { "@type": "ListItem", "position": 3, "name": "Custom Web Apps & Portals", "url": "https://www.geenix.live/services/nextjs-development/" },
+          { "@type": "ListItem", "position": 4, "name": "UI/UX Designs & Website Redesigns", "url": "https://www.geenix.live/services/ui-ux-design/" }
         ]
       }
     ]
