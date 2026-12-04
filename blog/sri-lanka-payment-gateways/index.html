@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>Sri Lanka Payment Gateways: PayHere, WebXpay &amp; Koko | GEENIX</title>
   <meta name="description" content="Plain-English guide to Sri Lankan online payment gateways: PayHere, WebXpay, Genie, Koko, Mintpay, local bank IPGs, Stripe & Cash on Delivery for your store.">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#09090d">
+  <meta name="theme-color" content="#161513">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://www.geenix.live/blog/sri-lanka-payment-gateways/">
   <link rel="alternate" hreflang="en-LK" href="https://www.geenix.live/blog/sri-lanka-payment-gateways/">
@@ -50,9 +50,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
 
@@ -145,10 +143,11 @@
   <header id="hdr" class="scrolled" role="banner">
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="38" height="38" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
-        <span class="logo-text" aria-hidden="true">GEE<em>NIX</em></span>
+        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <div class="nav-actions">
+        <nav aria-label="Primary navigation">
         <ul class="nav-list" id="nav-list">
           <li><a href="/" class="nl">Home</a></li>
           <li><a href="/services/" class="nl">Services</a></li>
@@ -156,14 +155,19 @@
           <li><a href="/portfolio/" class="nl">Portfolio</a></li>
           <li><a href="/blog/" class="nl active" aria-current="page">Guides</a></li>
           <li><a href="/faq/" class="nl">FAQ</a></li>
-          <li><a href="/contact/" class="nl nl-cta">Let's Talk</a></li>
+          <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation menu" aria-controls="nav-list">
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -178,9 +182,9 @@
           <span class="current">Sri Lanka Payment Gateways</span>
         </nav>
         <div class="guide-meta-row">
-          <span><i class="fas fa-tag" aria-hidden="true"></i> Online Stores</span>
-          <span><i class="fas fa-clock" aria-hidden="true"></i> 4 min read</span>
-          <span><i class="fas fa-calendar" aria-hidden="true"></i> Updated Nov 2026</span>
+          <span>Online Stores</span>
+          <span>4 min read</span>
+          <span>Updated Nov 2026</span>
         </div>
         <h1 id="guide-heading">Sri Lanka Online Payment Gateways: PayHere, WebXpay, Koko &amp; More</h1>
         <p class="lead">Offering the payment methods Sri Lankan shoppers already trust can double your completed orders. Here is a simple overview of the most popular options and how to combine them on your online store.</p>
@@ -189,6 +193,7 @@
 
     <section class="svc-section alt" aria-labelledby="compare-heading">
       <div class="container">
+        <div class="guide-layout">
         <article class="guide-article">
           <h2 id="compare-heading">Popular Payment Options in Sri Lanka</h2>
           <p>Instead of picking just one option, most Sri Lankan stores combine card payments, installments, and Cash on Delivery so every customer feels comfortable checking out:</p>
@@ -232,7 +237,7 @@
             </table>
           </div>
 
-          <h2>The Winning Combo for Most Sri Lankan Stores</h2>
+          <h2 id="combo-heading">The Winning Combo for Most Sri Lankan Stores</h2>
           <p>Across the online stores we build on <a href="/services/woocommerce-development/">WooCommerce</a>, this combination converts best on phones:</p>
           <ul class="guide-list">
             <li><strong>1 main card gateway:</strong> PayHere or WebXpay so customers can pay smoothly with Visa, Mastercard, or LANKAQR.</li>
@@ -245,9 +250,25 @@
             <p>Sri Lankan payment providers review your live website before approving your account. Make sure your store clearly shows LKR prices, a Sri Lankan phone number and address, a Refund &amp; Return Policy, Terms &amp; Conditions, and a Privacy Policy — we set all of these pages up for you before submission.</p>
           </div>
 
-          <h2>How Long Does Gateway Setup Take?</h2>
+          <h2 id="setup-time-heading">How Long Does Gateway Setup Take?</h2>
           <p>Integrating the payment gateway into your website usually takes just 1–2 days once your merchant account is approved. Provider approval itself typically takes 3 to 10 working days depending on how quickly documents are verified. Planning your budget? Read our <a href="/blog/website-cost-sri-lanka/">Sri Lanka Website Cost Guide</a>.</p>
         </article>
+        <aside class="guide-aside" aria-label="Guide navigation">
+          <nav class="guide-toc" aria-label="Table of contents">
+            <div class="guide-toc-title">On this page</div>
+            <ul>
+              <li><a href="#compare-heading">Popular payment options</a></li>
+              <li><a href="#combo-heading">Best gateway combo</a></li>
+              <li><a href="#setup-time-heading">Approval timelines</a></li>
+            </ul>
+          </nav>
+          <div class="guide-cta-box">
+            <strong>Need a fixed LKR quote?</strong>
+            <p>Share your requirements and get a clear scope within 24 hours.</p>
+            <a href="/contact/" class="btn btn-ice btn-sm btn-full">Request a quote</a>
+          </div>
+        </aside>
+      </div>
       </div>
     </section>
 
@@ -258,7 +279,7 @@
           <details class="faq-item" open>
             <summary class="faq-summary">
               <span class="faq-question">Can I offer both card payments and Cash on Delivery together?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>Yes. Most successful Sri Lankan online stores combine PayHere or WebXpay for Visa and Mastercard payments with Koko or Mintpay for 3-month installments, plus Cash on Delivery and bank transfer.</p>
@@ -267,7 +288,7 @@
           <details class="faq-item">
             <summary class="faq-summary">
               <span class="faq-question">Do I need a registered business to get a Sri Lankan payment gateway?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>Most gateways ask for your Business Registration (BR) certificate, bank account details, NIC or passport, and a working website showing clear product prices, contact info, and refund/privacy policies.</p>
@@ -276,7 +297,7 @@
           <details class="faq-item">
             <summary class="faq-summary">
               <span class="faq-question">Can Sri Lankan stores accept overseas USD or GBP payments?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>Yes. PayHere, WebXpay, and direct bank gateways support multi-currency international Visa and Mastercard payments, and businesses with overseas entities can also connect Stripe.</p>
@@ -291,7 +312,7 @@
         <h2 id="cta-heading">Launching an Online Store in Sri Lanka?</h2>
         <p>We handle the full WooCommerce store setup, local payment gateways, and courier delivery rules so you can start taking orders smoothly.</p>
         <div class="cta-row">
-          <a href="/contact/" class="btn btn-ice">Start Your Online Store <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="/contact/" class="btn btn-ice">Start Your Online Store <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a href="/services/woocommerce-development/" class="btn btn-ghost">Online Store Services</a>
         </div>
       </div>
@@ -302,12 +323,12 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="34" height="34" loading="lazy" decoding="async" class="nav-logo-img">
-          <span class="logo-text" aria-hidden="true">GEE<em>NIX</em></span>
+          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
         <a href="https://www.geenix.live" class="foot-url" aria-label="Visit geenix.live">
-          <i class="fas fa-globe" aria-hidden="true"></i> geenix.live
+          geenix.live
         </a>
       </div>
       <nav class="foot-nav" aria-label="Footer navigation">
@@ -339,16 +360,17 @@
         <h4>Contact</h4>
         <a href="mailto:hello@geenix.live" class="fl" aria-label="Email GEENIX">hello@geenix.live</a>
         <a href="tel:+94718934434" class="fl" aria-label="Call GEENIX">+94 71 893 4434</a>
-        <span class="fl foot-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> Colombo, Sri Lanka</span>
+        <span class="fl foot-loc">Colombo, Sri Lanka</span>
       </address>
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Made with <span aria-label="love">❤️</span> &copy; <span id="fyear"></span> GEENIX. All rights reserved.</span>
+        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>All rights reserved</span>
       </div>
     </div>
   </footer>
-  <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+  <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

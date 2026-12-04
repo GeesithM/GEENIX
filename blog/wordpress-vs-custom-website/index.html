@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>WordPress vs. Custom Website (React / Next.js) | GEENIX</title>
   <meta name="description" content="Not sure whether to build with WordPress or React / Next.js? Plain-English comparison of speed, editing, SEO, and LKR cost for Sri Lankan businesses.">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#09090d">
+  <meta name="theme-color" content="#161513">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://www.geenix.live/blog/wordpress-vs-custom-website/">
   <link rel="alternate" hreflang="en-LK" href="https://www.geenix.live/blog/wordpress-vs-custom-website/">
@@ -50,9 +50,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
 
@@ -145,10 +143,11 @@
   <header id="hdr" class="scrolled" role="banner">
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="38" height="38" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
-        <span class="logo-text" aria-hidden="true">GEE<em>NIX</em></span>
+        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <div class="nav-actions">
+        <nav aria-label="Primary navigation">
         <ul class="nav-list" id="nav-list">
           <li><a href="/" class="nl">Home</a></li>
           <li><a href="/services/" class="nl">Services</a></li>
@@ -156,14 +155,19 @@
           <li><a href="/portfolio/" class="nl">Portfolio</a></li>
           <li><a href="/blog/" class="nl active" aria-current="page">Guides</a></li>
           <li><a href="/faq/" class="nl">FAQ</a></li>
-          <li><a href="/contact/" class="nl nl-cta">Let's Talk</a></li>
+          <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation menu" aria-controls="nav-list">
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -178,9 +182,9 @@
           <span class="current">WordPress vs. Custom Website</span>
         </nav>
         <div class="guide-meta-row">
-          <span><i class="fas fa-tag" aria-hidden="true"></i> Platform Guide</span>
-          <span><i class="fas fa-clock" aria-hidden="true"></i> 3 min read</span>
-          <span><i class="fas fa-calendar" aria-hidden="true"></i> Updated Nov 2026</span>
+          <span>Platform Guide</span>
+          <span>3 min read</span>
+          <span>Updated Nov 2026</span>
         </div>
         <h1 id="guide-heading">WordPress vs. Custom Website (React / Next.js): Which Should You Pick?</h1>
         <p class="lead">You do not need to be a developer to pick the right platform for your business website. Here is a simple, honest comparison based on how you plan to use your site every day.</p>
@@ -189,6 +193,7 @@
 
     <section class="svc-section alt" aria-labelledby="compare-heading">
       <div class="container">
+        <div class="guide-layout">
         <article class="guide-article">
           <h2 id="compare-heading">Side-by-Side Comparison</h2>
           <p>Both options are trusted worldwide — the best one simply depends on how often your team updates content and whether you need custom interactive features.</p>
@@ -211,7 +216,7 @@
                 <tr>
                   <td><strong>Mobile loading speed</strong></td>
                   <td>Fast when built cleanly</td>
-                  <td>Ultra-fast even on slower 4G connections</td>
+                  <td>Sub-second even on slower 4G connections</td>
                 </tr>
                 <tr>
                   <td><strong>Online stores in Sri Lanka</strong></td>
@@ -226,24 +231,24 @@
                 <tr>
                   <td><strong>Maintenance needed</strong></td>
                   <td>Periodic plugin &amp; security updates</td>
-                  <td>Very low maintenance, rock-solid stability</td>
+                  <td>Very low maintenance, dependable stability</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2>Choose WordPress If…</h2>
+          <h2 id="choose-wordpress-heading">Choose WordPress If…</h2>
           <ul class="guide-list">
             <li>You want your staff to log in and add new blog posts, photos, or store products anytime without coding.</li>
             <li>You are launching a retail <a href="/services/woocommerce-development/">online store in Sri Lanka</a> with PayHere, WebXpay, Koko, and local couriers.</li>
             <li>You want a proven business site launched cleanly in 1 to 3 weeks within a practical budget.</li>
           </ul>
 
-          <h2>Choose a Custom Website or Next.js If…</h2>
+          <h2 id="choose-custom-heading">Choose a Custom Website or Next.js If…</h2>
           <ul class="guide-list">
             <li>You want maximum speed, near-zero plugin maintenance, and top security.</li>
             <li>You are building an interactive <a href="/services/react-development/">web app, customer portal, or dashboard</a>.</li>
-            <li>Your brand wants a sleek, one-of-a-kind digital experience built on <a href="/services/nextjs-development/">Next.js</a> that grows smoothly with high traffic.</li>
+            <li>Your brand wants a custom-built digital experience built on <a href="/services/nextjs-development/">Next.js</a> that grows smoothly with high traffic.</li>
           </ul>
 
           <div class="guide-callout">
@@ -251,6 +256,22 @@
             <p>Tell us how often you plan to edit your site and what features you need. We build both <a href="/services/wordpress-development/">WordPress</a> and <a href="/services/nextjs-development/">Next.js</a> websites, so we will always recommend the simplest, most cost-effective fit for your goals.</p>
           </div>
         </article>
+        <aside class="guide-aside" aria-label="Guide navigation">
+          <nav class="guide-toc" aria-label="Table of contents">
+            <div class="guide-toc-title">On this page</div>
+            <ul>
+              <li><a href="#compare-heading">Side-by-side comparison</a></li>
+              <li><a href="#choose-wordpress-heading">When to pick WordPress</a></li>
+              <li><a href="#choose-custom-heading">When to pick Next.js</a></li>
+            </ul>
+          </nav>
+          <div class="guide-cta-box">
+            <strong>Need a fixed LKR quote?</strong>
+            <p>Share your requirements and get a clear scope within 24 hours.</p>
+            <a href="/contact/" class="btn btn-ice btn-sm btn-full">Request a quote</a>
+          </div>
+        </aside>
+      </div>
       </div>
     </section>
 
@@ -261,7 +282,7 @@
           <details class="faq-item" open>
             <summary class="faq-summary">
               <span class="faq-question">Is WordPress slower than a custom website?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>WordPress only becomes slow when overloaded with heavy templates and dozens of plugins. A cleanly built custom WordPress theme loads fast, while a custom static or Next.js website delivers the fastest possible speeds with almost zero upkeep.</p>
@@ -270,7 +291,7 @@
           <details class="faq-item">
             <summary class="faq-summary">
               <span class="faq-question">Which option ranks better on Google?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>Both clean WordPress websites and Next.js websites can rank on page one of Google. Good SEO comes down to fast mobile loading, clear page titles, helpful content, and clean site structure.</p>
@@ -279,7 +300,7 @@
           <details class="faq-item">
             <summary class="faq-summary">
               <span class="faq-question">Can I switch from WordPress to Next.js later?</span>
-              <span class="faq-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
               <p>Yes. Many growing companies start with WordPress and upgrade to Next.js later as traffic or custom features expand. Clean page redirects preserve your existing Google rankings.</p>
@@ -294,7 +315,7 @@
         <h2 id="cta-heading">Let Us Recommend the Best Setup for You</h2>
         <p>Share your goals and we will give you a straightforward recommendation with a clear timeline and LKR quote.</p>
         <div class="cta-row">
-          <a href="/contact/" class="btn btn-ice">Ask Our Team <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="/contact/" class="btn btn-ice">Ask Our Team <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a href="/blog/website-cost-sri-lanka/" class="btn btn-ghost">See 2026 Price Guide</a>
         </div>
       </div>
@@ -305,12 +326,12 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="34" height="34" loading="lazy" decoding="async" class="nav-logo-img">
-          <span class="logo-text" aria-hidden="true">GEE<em>NIX</em></span>
+          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
         <a href="https://www.geenix.live" class="foot-url" aria-label="Visit geenix.live">
-          <i class="fas fa-globe" aria-hidden="true"></i> geenix.live
+          geenix.live
         </a>
       </div>
       <nav class="foot-nav" aria-label="Footer navigation">
@@ -342,16 +363,17 @@
         <h4>Contact</h4>
         <a href="mailto:hello@geenix.live" class="fl" aria-label="Email GEENIX">hello@geenix.live</a>
         <a href="tel:+94718934434" class="fl" aria-label="Call GEENIX">+94 71 893 4434</a>
-        <span class="fl foot-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> Colombo, Sri Lanka</span>
+        <span class="fl foot-loc">Colombo, Sri Lanka</span>
       </address>
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Made with <span aria-label="love">❤️</span> &copy; <span id="fyear"></span> GEENIX. All rights reserved.</span>
+        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>All rights reserved</span>
       </div>
     </div>
   </footer>
-  <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+  <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

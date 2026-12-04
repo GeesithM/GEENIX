@@ -1,26 +1,21 @@
 /**
- * GEENIX — AI Assistant Widget  |  assets/js/chatbot.js  v5.0
+ * GEENIX — Studio Concierge Widget  |  assets/js/chatbot.js
  * ─────────────────────────────────────────────────────────────────
- * Security & UX Hardened:
- *  • ZERO hardcoded client-side API keys (eliminates secret leakage)
+ *  • Zero hardcoded client-side API keys
  *  • Optional server-side proxy endpoint support (/api/chat)
  *  • Built-in instant GEENIX Concierge knowledge engine fallback
  *  • Zero innerHTML on untrusted content (pure DOM node builder + URL allowlist)
- *  • IME-safe Enter-to-submit (guards event.isComposing & keyCode === 229)
- *  • Accessible <form>, keyboard Esc close, focus restore, mobile inert lock
+ *  • Uniform 16px 1.5-stroke inline SVG icons (zero Font Awesome dependency)
+ *  • IME-safe Enter-to-submit, Escape close, focus restore, mobile inert lock
  * ─────────────────────────────────────────────────────────────────
  */
 
 'use strict';
 
 (() => {
-  /**
-   * Optional server-side proxy URL (e.g., '/api/chat' backed by an Azure Static
-   * Web Apps Function holding GEMINI_API_KEY in server environment variables).
-   * Leave empty to run the zero-latency built-in GEENIX Concierge locally.
-   */
   const CHAT_PROXY_ENDPOINT = '';
   const MAX_HISTORY = 16;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   /* ── Curated GEENIX Knowledge Base (Local Zero-Latency Engine) ── */
   const KNOWLEDGE_RULES = [
@@ -75,7 +70,7 @@
     {
       match: /\b(portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
       reply: [
-        'We have delivered **50+ projects** with **100% client satisfaction** over **5+ years**:',
+        'Every **GEENIX** build ships with fixed LKR quotes, 40/30/30 milestones, and 100% client ownership of code and domains:',
         '- **Business & Company Websites** — Fast, clean, and easy to find on Google',
         '- **Online Stores** — WooCommerce shops with smooth mobile checkout & PayHere',
         '- **Custom Web Apps** — Interactive React & Next.js portals and dashboards',
@@ -120,12 +115,12 @@
     },
     {
       match: /\b(hi|hello|hey|ayubowan|good morning|good evening|good afternoon)\b/i,
-      reply: 'Hello! Welcome to **GEENIX**. Tell me what you want to build — a business website, online store, custom web app, or speed & SEO upgrade — and I can share timelines and LKR price ranges.',
+      reply: 'Hello — welcome to **GEENIX**. Tell me what you want to build — a business website, online store, custom web app, or speed & SEO upgrade — and I can share timelines and LKR price ranges.',
     },
   ];
 
   const DEFAULT_REPLY = [
-    'Great question! At **GEENIX**, we build fast business websites, online stores (with PayHere & WebXpay), WordPress sites, custom React/Next.js web apps, and Google SEO upgrades in Sri Lanka.',
+    'At **GEENIX**, we build fast business websites, online stores (with PayHere & WebXpay), WordPress sites, custom React/Next.js web apps, and Google SEO upgrades in Sri Lanka.',
     '',
     'For clear advice and a free fixed quote within 24 hours:',
     '- [Send us a message](/contact/)',
@@ -241,14 +236,51 @@
     return frag;
   }
 
-  /* ── Build Widget DOM Safely ──────────────────────────────────── */
-  function createIcon(className) {
-    const i = document.createElement('i');
-    i.className = className;
-    i.setAttribute('aria-hidden', 'true');
-    return i;
+  /* ── Build Uniform 1.5-Stroke SVG Icons Safely ───────────────── */
+  function createSvgIcon(name, extraClass = '', size = 16) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    const cls = extraClass ? `ico ${extraClass}` : 'ico';
+    svg.setAttribute('class', cls);
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    if (name === 'message-square') {
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z');
+      svg.append(p);
+    } else if (name === 'x') {
+      const l1 = document.createElementNS(SVG_NS, 'path');
+      l1.setAttribute('d', 'M18 6 6 18');
+      const l2 = document.createElementNS(SVG_NS, 'path');
+      l2.setAttribute('d', 'm6 6 12 12');
+      svg.append(l1, l2);
+    } else if (name === 'arrow-up') {
+      const p1 = document.createElementNS(SVG_NS, 'path');
+      p1.setAttribute('d', 'M12 19V5');
+      const p2 = document.createElementNS(SVG_NS, 'path');
+      p2.setAttribute('d', 'm5 12 7-7 7 7');
+      svg.append(p1, p2);
+    } else if (name === 'user') {
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2');
+      const c = document.createElementNS(SVG_NS, 'circle');
+      c.setAttribute('cx', '12');
+      c.setAttribute('cy', '7');
+      c.setAttribute('r', '4');
+      svg.append(p, c);
+    }
+
+    return svg;
   }
 
+  /* ── Build Widget DOM Safely ──────────────────────────────────── */
   function buildUI() {
     const trigger = document.createElement('button');
     trigger.className = 'chatbot-trigger';
@@ -257,14 +289,14 @@
     trigger.setAttribute('aria-label', 'Open GEENIX assistant');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', 'chatbot-window');
-    trigger.title = 'Ask GEENIX Assistant';
+    trigger.title = 'Ask GEENIX Concierge';
 
     const badge = document.createElement('span');
     badge.className = 'chatbot-badge';
     badge.setAttribute('aria-hidden', 'true');
     trigger.append(
-      createIcon('fas fa-comments cb-icon-chat'),
-      createIcon('fas fa-xmark cb-icon-close'),
+      createSvgIcon('message-square', 'cb-icon-chat', 18),
+      createSvgIcon('x', 'cb-icon-close', 18),
       badge
     );
 
@@ -272,7 +304,7 @@
     win.className = 'chatbot-window';
     win.id = 'chatbot-window';
     win.setAttribute('role', 'dialog');
-    win.setAttribute('aria-label', 'GEENIX Assistant');
+    win.setAttribute('aria-label', 'GEENIX Concierge');
     win.setAttribute('aria-hidden', 'true');
 
     // Header
@@ -282,7 +314,7 @@
     const avatar = document.createElement('div');
     avatar.className = 'chatbot-header-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.append(createIcon('fas fa-robot'));
+    avatar.textContent = 'G';
 
     const info = document.createElement('div');
     info.className = 'chatbot-header-info';
@@ -297,7 +329,7 @@
     dot.className = 'chatbot-status-dot';
     dot.setAttribute('aria-hidden', 'true');
     const statusText = document.createElement('span');
-    statusText.textContent = 'Online — Instant answers';
+    statusText.textContent = 'Online · Instant answers';
     status.append(dot, statusText);
     info.append(title, status);
 
@@ -306,7 +338,7 @@
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Close assistant');
     closeBtn.title = 'Close chat';
-    closeBtn.append(createIcon('fas fa-xmark'));
+    closeBtn.append(createSvgIcon('x', '', 16));
 
     header.append(avatar, info, closeBtn);
 
@@ -325,12 +357,12 @@
     const inputLabel = document.createElement('label');
     inputLabel.htmlFor = 'chatbot-input';
     inputLabel.className = 'sr-only';
-    inputLabel.textContent = 'Ask GEENIX Assistant a question';
+    inputLabel.textContent = 'Ask GEENIX Concierge a question';
 
     const input = document.createElement('textarea');
     input.className = 'chatbot-input';
     input.id = 'chatbot-input';
-    input.placeholder = 'Ask about services, pricing, timelines…';
+    input.placeholder = 'Ask about pricing, gateways, or timelines';
     input.rows = 1;
     input.maxLength = 600;
     input.enterKeyHint = 'send';
@@ -341,17 +373,17 @@
     sendBtn.type = 'submit';
     sendBtn.setAttribute('aria-label', 'Send message');
     sendBtn.disabled = true;
-    sendBtn.append(createIcon('fas fa-paper-plane'));
+    sendBtn.append(createSvgIcon('arrow-up', '', 16));
 
     form.append(inputLabel, input, sendBtn);
 
     // Footer
     const footer = document.createElement('div');
     footer.className = 'chatbot-footer';
-    footer.append('GEENIX Digital Concierge · ');
+    footer.append('GEENIX Studio · ');
     const footerLink = document.createElement('a');
     footerLink.href = '/contact/';
-    footerLink.textContent = 'Request a Custom Quote';
+    footerLink.textContent = 'Request a fixed quote';
     footer.append(footerLink);
 
     win.append(header, messages, form, footer);
@@ -360,7 +392,7 @@
     elements = { trigger, window: win, messages, form, input, sendBtn, closeBtn };
 
     addBotMessage(
-      "Hi! I'm the **GEENIX Concierge**. Ask me about our web development services, Sri Lankan payment gateways, LKR pricing ranges, or timelines.",
+      "I'm the **GEENIX Concierge**. Ask about our web development services, Sri Lankan payment gateways, LKR pricing ranges, or timelines.",
       true
     );
   }
@@ -511,7 +543,7 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'cb-msg-avatar';
-    avatar.append(createIcon('fas fa-user'));
+    avatar.append(createSvgIcon('user', '', 14));
 
     const bubble = document.createElement('div');
     bubble.className = 'cb-msg-bubble';
@@ -528,7 +560,8 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'cb-msg-avatar';
-    avatar.append(createIcon('fas fa-robot'));
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = 'G';
 
     const bubble = document.createElement('div');
     bubble.className = 'cb-msg-bubble';
@@ -574,11 +607,12 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'cb-msg-avatar';
-    avatar.append(createIcon('fas fa-robot'));
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = 'G';
 
     const dots = document.createElement('div');
     dots.className = 'cb-typing-dots';
-    dots.setAttribute('aria-label', 'GEENIX Assistant is typing');
+    dots.setAttribute('aria-label', 'GEENIX Concierge is typing');
 
     for (let i = 0; i < 3; i += 1) {
       const dot = document.createElement('span');
