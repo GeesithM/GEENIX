@@ -2,77 +2,67 @@
 
 > **Innovate. Build. Elevate Your Vision.**
 
-GEENIX is a Sri Lanka-based web development and digital solutions studio building **fast, accessible, secure, and conversion-focused digital experiences**.
+GEENIX is a Colombo-based web design and development studio in Sri Lanka building fast, accessible, self-hosted, and conversion-focused web experiences.
 
-🌐 **Website:** https://www.geenix.live/
+- **Website:** https://www.geenix.live/
 
----
+## Core Capabilities
 
-## ✨ Core Capabilities
+- **Web Development:** Custom business websites and full-stack web apps (React, Next.js, TypeScript, REST APIs)
+- **WordPress & WooCommerce:** Bloat-free custom themes, local Sri Lankan payment gateways (PayHere, WebXpay, Genie, Koko, Mintpay), and Stripe
+- **UI/UX Design:** Clickable Figma prototypes, WCAG AA dark/light design systems, and mobile-first layouts
+- **Technical SEO & Performance:** Schema.org `@graph` JSON-LD, self-hosted WOFF2 typography, zero-third-party render-blocking assets, and Core Web Vitals optimization
 
-- **Web Development:** Custom websites & full-stack apps (React, Next.js, Node.js, REST APIs)
-- **WordPress & WooCommerce:** Bloat-free custom themes, local Sri Lankan payment gateways (PayHere, WebXpay, Koko, Mintpay) & Stripe
-- **UI/UX Design:** Figma prototyping, accessible WCAG AA design systems, mobile-first UX
-- **Technical SEO & Performance:** Structured JSON-LD schema, sub-1.5s load times, Core Web Vitals optimization
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 GEENIX/
 ├── assets/
 │   ├── css/
-│   │   ├── style.css              # 2026 Dark-Luxury design tokens, layout, homepage & 404
-│   │   ├── pages.css              # Shared inner & service page layouts
-│   │   └── chatbot.css            # Deferred concierge widget styles
+│   │   ├── core.css               # Shared tokens, self-hosted fonts, header, cards, FAQ, footer & reset
+│   │   ├── home.css               # Homepage hero workbench, ribbon, services & interactive workflow
+│   │   ├── pages.css              # Inner page hero specs, capability grids, FAQ search & guide TOC
+│   │   ├── interactive.css        # Interactive Website Planner, starter chips & inquiry forms
+│   │   ├── 404.css                # 404 error page layout
+│   │   ├── command.css            # Lazy-loaded Quick Find search dialog styles
+│   │   └── chatbot.css            # Lazy-loaded GEENIX assistant dialog styles
+│   ├── fonts/                     # Self-hosted Latin WOFF2 subsets (Instrument Sans, IBM Plex Mono)
 │   └── js/
-│       ├── main.js                # Core interactions, accessible drawer, forms & scroll reveals
-│       └── chatbot.js             # Hardened, zero-key-leak GEENIX concierge assistant
-├── images/                        # Brand logos, social OG card & PWA icons
-├── services/                      # Service hub & 8 specialized service landing pages
-│   ├── index.html
-│   ├── web-development/index.html
-│   ├── nextjs-development/index.html
-│   ├── react-development/index.html
-│   ├── wordpress-development/index.html
-│   ├── woocommerce-development/index.html
-│   ├── ui-ux-design/index.html
-│   ├── seo-services/index.html
-│   └── website-performance/index.html
-├── about/index.html               # Company philosophy & workflow
-├── blog/index.html                # Engineering & SEO insights
-├── contact/index.html             # Direct channels & project inquiry form
-├── faq/index.html                 # Pricing, tech & ownership FAQ
-├── portfolio/index.html           # Featured solutions & standards
+│       ├── core.js                # Shared runtime, theme iris VT, Colombo status, drawers & lazy loaders
+│       ├── home.js                # Homepage 3-tab Sample Website showcase & workflow switcher
+│       ├── interactive.js         # Website Planner recommendations, URL sync & Web3Forms submission
+│       ├── command.js             # Lazy-loaded Quick Find global search modal
+│       └── chatbot.js             # Lazy-loaded zero-key-leak GEENIX assistant
+├── images/                        # Optimized WebP navbar emblem, JPEG social cards & PWA icons
+├── services/                      # Service hub + 8 dedicated service pages
+├── blog/                          # Guides hub + 3 Sri Lanka planning, payment & platform guides
+├── about/index.html               # Colombo studio overview & 4-step process
+├── portfolio/index.html           # Filterable examples & website capabilities
+├── contact/index.html             # Direct channels, response guarantee & inquiry form
+├── faq/index.html                 # Searchable FAQ answers & timelines
 ├── .github/workflows/             # Azure Static Web Apps CI/CD
-├── staticwebapp.config.json       # HTTP security headers, caching & 301 SEO redirects
+├── staticwebapp.config.json       # Immutable font/image caching, CSP & 301 SEO redirects
 ├── site.webmanifest               # PWA manifest
-├── robots.txt                     # Crawler directives
+├── robots.txt                     # Search & AI crawler directives
 ├── sitemap.xml                    # XML sitemap
-├── index.html                     # Homepage
+├── llms.txt                       # Machine-readable studio summary
+├── index.html                     # Flagship homepage
 └── 404.html                       # Custom 404 error page
 ```
 
----
+## Security & Performance Architecture
 
-## 🔒 Security Posture
+- **Zero Third-Party Blocking Requests:** Instrument Sans and IBM Plex Mono are self-hosted in `assets/fonts/` with font-metric fallback matching (`size-adjust` / ascent-override) and immutable 1-year cache headers.
+- **Strict `'self'` Content-Security-Policy:** `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none';` enforced both in `staticwebapp.config.json` and HTML `<meta>` tags.
+- **Page-Scoped & On-Demand Bundles:** `command.js`/`command.css` and `chatbot.js`/`chatbot.css` load only on hover, focus, keyboard shortcut, or click — keeping cold initial page payloads minimal.
+- **DOM XSS Protection:** Zero `innerHTML` or inline `.style` mutations in JavaScript; all dynamic components construct DOM nodes via `textContent` and safe attributes.
 
-- **Strict HTTP Security Headers** configured in `staticwebapp.config.json`: `Content-Security-Policy` (`script-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and `Cross-Origin-Resource-Policy`.
-- **Zero Client-Side Secrets:** No private API keys are embedded in frontend JavaScript. To connect an LLM backend to the chat widget, configure `CHAT_PROXY_ENDPOINT` in `assets/js/chatbot.js` to point to a server-side proxy (e.g., an Azure Static Web Apps managed Function at `/api/chat`).
-- **DOM XSS Protection:** All dynamic UI rendering uses safe DOM node construction (`textContent`) with strict URL scheme allowlisting rather than `innerHTML`.
-- **Subresource Integrity (SRI):** Third-party icon stylesheets are verified with SHA-512 integrity hashes and zero inline event handlers.
-
----
-
-## 📬 Contact
+## Contact
 
 - **Email:** [hello@geenix.live](mailto:hello@geenix.live)
 - **Phone / WhatsApp:** [+94 71 893 4434](tel:+94718934434)
 - **Location:** Colombo, Western Province, Sri Lanka
 
----
-
-## 📄 License
+## License
 
 Proprietary — see [LICENSE](LICENSE) for details.

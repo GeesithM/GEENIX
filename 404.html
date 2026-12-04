@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
   <title>404 — Page Not Found | GEENIX</title>
   <meta name="description" content="The page you're looking for doesn't exist. Head back to GEENIX to explore our web development and digital solutions.">
   <meta name="robots" content="noindex, nofollow">
@@ -15,17 +15,28 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
+  <link rel="stylesheet" href="/assets/css/404.css">
 </head>
 <body class="error-page">
   <main class="error-container">
-    <a href="/" class="logo-link" aria-label="GEENIX — back to homepage">
-      <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" decoding="async">
-      <span class="logo-text" aria-hidden="true">GEENIX</span>
-    </a>
+    <div class="error-top">
+      <a href="/" class="logo-link" aria-label="GEENIX — back to homepage">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" decoding="async">
+        <span class="logo-text" aria-hidden="true">GEENIX</span>
+      </a>
+      <div class="error-tools">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="error-code" aria-hidden="true">404</div>
     <h1 class="error-title">Page not found</h1>
     <p class="error-desc">
@@ -45,6 +56,6 @@
       <a href="/services/ui-ux-design/">UI/UX Design</a>
     </nav>
   </main>
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
 </body>
 </html>

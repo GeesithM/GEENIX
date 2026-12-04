@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
   <title>Contact GEENIX | Web Development Company in Sri Lanka</title>
   <meta name="description" content="Contact GEENIX in Colombo, Sri Lanka for website, online store, WordPress, Next.js &amp; SEO quotes. Call +94 71 893 4434 — we reply within 24 hours.">
   <meta name="author" content="GEENIX">
@@ -41,11 +41,10 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/interactive.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -96,7 +95,6 @@
         },
         "telephone": "+94718934434",
         "email": "hello@geenix.live",
-        "priceRange": "LKR 60,000 - LKR 400,000+",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Colombo",
@@ -136,9 +134,10 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
   <header id="hdr" class="scrolled" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
         <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
       <div class="nav-actions">
@@ -153,6 +152,10 @@
             <li><a href="/contact/" class="nl nl-cta active" aria-current="page">Let's talk</a></li>
           </ul>
         </nav>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -169,13 +172,29 @@
   <main id="main" tabindex="-1">
     <section class="svc-hero" aria-labelledby="contact-heading">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span class="sep" aria-hidden="true">›</span>
-          <span class="current">Contact</span>
-        </nav>
-        <h1 id="contact-heading">Contact GEENIX — Start Your Project</h1>
-        <p class="lead">Ready to build a new website or upgrade your current one? Tell us what you have in mind. We'll reply within 24 hours with clear advice, realistic timelines, and a free estimate.</p>
+        <div class="svc-hero-grid">
+          <div class="svc-hero-main">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span class="sep" aria-hidden="true">›</span>
+              <span class="current">Contact</span>
+            </nav>
+            <h1 id="contact-heading">Contact GEENIX — Start Your Project</h1>
+            <p class="lead">Ready to build a new website or upgrade your current one? Tell us what you have in mind. We'll reply within 24 hours with clear advice, realistic timelines, and a free estimate.</p>
+          </div>
+          <aside class="spec-card" aria-label="What to expect when messaging us">
+            <div class="spec-card-head">
+              <span>Friendly response</span>
+              <span class="spec-card-tag">Direct team</span>
+            </div>
+            <div class="spec-card-body">
+              <div class="spec-row"><span class="spec-k">Reply time</span><span class="spec-v">Within 24 hours</span></div>
+              <div class="spec-row"><span class="spec-k">Hours</span><span class="spec-v">Mon–Sat · 9 AM–6 PM</span></div>
+              <div class="spec-row"><span class="spec-k">First quote</span><span class="spec-v">Free tailored proposal</span></div>
+              <div class="spec-row"><span class="spec-k">Speak with</span><span class="spec-v">Designers &amp; builders</span></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -235,9 +254,9 @@
             <div class="next-steps-box">
               <div class="next-steps-title">What happens next</div>
               <ol class="next-steps-list">
-                <li>We review your project brief and reply within 24 hours.</li>
-                <li>We suggest the simplest platform for your budget and goals.</li>
-                <li>You receive a fixed LKR quote and milestone schedule before starting.</li>
+                <li>We read your note and reply within 24 hours.</li>
+                <li>We recommend the simplest option that fits your goals.</li>
+                <li>You get a clear written plan and timeline before starting.</li>
               </ol>
             </div>
           </div>
@@ -251,6 +270,10 @@
               <div class="hp-field" aria-hidden="true">
                 <label for="contact-botcheck">Leave empty</label>
                 <input type="text" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="scope-banner" id="contact-scope-banner" hidden>
+                <span id="contact-scope-text">Your selected plan is added to the form</span>
+                <button type="button" class="copy-btn" id="contact-scope-clear">Clear</button>
               </div>
 
               <div class="form-row">
@@ -287,29 +310,35 @@
               </div>
 
               <fieldset class="form-grp">
-                <legend>Estimated budget (optional)</legend>
-                <div class="budget-chips">
+                <legend>What would you like to build? (optional)</legend>
+                <div class="goal-chips">
                   <label class="chip-opt">
-                    <input type="radio" name="budget" value="LKR 60k–150k" class="sr-only">
-                    <span>LKR 60k–150k</span>
+                    <input type="radio" name="project_goal" value="Business website" class="sr-only">
+                    <span>Business website</span>
                   </label>
                   <label class="chip-opt">
-                    <input type="radio" name="budget" value="LKR 150k–300k" class="sr-only">
-                    <span>LKR 150k–300k</span>
+                    <input type="radio" name="project_goal" value="Online shop" class="sr-only">
+                    <span>Online shop</span>
                   </label>
                   <label class="chip-opt">
-                    <input type="radio" name="budget" value="LKR 300k+" class="sr-only">
-                    <span>LKR 300k+</span>
+                    <input type="radio" name="project_goal" value="Booking / custom app" class="sr-only">
+                    <span>Booking / web app</span>
                   </label>
                   <label class="chip-opt">
-                    <input type="radio" name="budget" value="Not sure yet" class="sr-only">
-                    <span>Not sure</span>
+                    <input type="radio" name="project_goal" value="Upgrade / not sure" class="sr-only">
+                    <span>Upgrade / not sure</span>
                   </label>
                 </div>
               </fieldset>
 
               <div class="form-grp">
-                <label for="contact-message">Project details <span class="req" aria-hidden="true">*</span></label>
+                <label for="contact-message">Tell us about your project <span class="req" aria-hidden="true">*</span></label>
+                <div class="brief-chips" role="group" aria-label="Use a quick starter message">
+                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Custom Website" data-brief="We need a clean, mobile-friendly website for our business so customers can learn about our services and contact us easily.">+ Business website</button>
+                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Online Store (WooCommerce)" data-brief="We want to sell products online with local card payments (PayHere / Koko), Cash on Delivery, and Sri Lankan courier shipping.">+ Online shop</button>
+                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Speed Optimization" data-brief="Our current website looks outdated or loads slowly on phones. We need a cleaner design and faster mobile loading.">+ Upgrade slow website</button>
+                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Next.js / React Web App" data-brief="We need an online booking system or customer portal so clients can book visits or check orders online.">+ Booking system</button>
+                </div>
                 <textarea id="contact-message" name="message" rows="5" required placeholder="Tell us a little about your business, what you'd like to build, and when you'd like to launch" aria-describedby="contact-err-message"></textarea>
                 <span class="field-err" id="contact-err-message" role="alert" aria-live="polite" hidden></span>
               </div>
@@ -332,7 +361,7 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <img src="/images/logo-96.webp" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
           <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
@@ -374,12 +403,13 @@
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>Colombo, Sri Lanka &middot; <span class="js-colombo-time">GMT+5:30</span> &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
         <span>All rights reserved</span>
       </div>
     </div>
   </footer>
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
+  <script src="/assets/js/interactive.js" defer></script>
 </body>
 </html>

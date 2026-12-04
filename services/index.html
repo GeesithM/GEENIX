@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>Web Development &amp; Digital Services in Sri Lanka | GEENIX</title>
   <meta name="description" content="Explore GEENIX web design and development services in Sri Lanka: business sites, online stores, Next.js, React, WordPress, UI/UX, SEO &amp; speed fixes.">
@@ -46,11 +46,10 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/interactive.css">
 
   <script type="application/ld+json">
   {
@@ -73,7 +72,7 @@
         "mainEntity": { "@id": "https://www.geenix.live/services/#servicelist" },
         "inLanguage": "en",
         "datePublished": "2026-08-29",
-        "dateModified": "2026-11-23"
+        "dateModified": "2026-12-05"
       },
       {
         "@type": "BreadcrumbList",
@@ -154,10 +153,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How much does a website cost in Sri Lanka?",
+            "name": "How do you quote for a website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A standard business website ranges from LKR 60,000 to LKR 150,000. Online stores with local payments like PayHere or WebXpay range from LKR 150,000 to LKR 300,000+, and custom React or Next.js web apps range from LKR 200,000 to LKR 400,000+. We always share a clear, fixed quote before starting."
+              "text": "Tell us what your business does and what pages or features you need. We share a clear, tailored written quote within 24 hours before starting — with zero hidden surprises."
             }
           },
           {
@@ -194,9 +193,10 @@
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header id="hdr" class="scrolled" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
         <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
       <div class="nav-actions">
@@ -211,6 +211,10 @@
           <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
         </nav>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -247,16 +251,16 @@
               <a href="/portfolio/" class="btn btn-ghost">See Our Work</a>
             </div>
           </div>
-          <aside class="spec-card" aria-label="Service specification summary">
+          <aside class="spec-card" aria-label="Studio service overview">
             <div class="spec-card-head">
-              <span>Studio overview</span>
-              <span class="spec-card-tag">Colombo · LK</span>
+              <span>What's included</span>
+              <span class="spec-card-tag">Colombo · Sri Lanka</span>
             </div>
             <div class="spec-card-body">
-              <div class="spec-row"><span class="spec-k">Business sites</span><span class="spec-v">LKR 60,000 – 150,000</span></div>
-              <div class="spec-row"><span class="spec-k">Online stores</span><span class="spec-v">LKR 150,000 – 300,000+</span></div>
-              <div class="spec-row"><span class="spec-k">Web apps</span><span class="spec-v">LKR 200,000 – 400,000+</span></div>
-              <div class="spec-row"><span class="spec-k">Payment split</span><span class="spec-v">40% / 30% / 30%</span></div>
+              <div class="spec-row"><span class="spec-k">Business sites</span><span class="spec-v">1–3 weeks launch</span></div>
+              <div class="spec-row"><span class="spec-k">Online shops</span><span class="spec-v">PayHere, Koko &amp; COD</span></div>
+              <div class="spec-row"><span class="spec-k">Design preview</span><span class="spec-v">See it before build</span></div>
+              <div class="spec-row"><span class="spec-k">Ownership</span><span class="spec-v">100% yours at launch</span></div>
             </div>
           </aside>
         </div>
@@ -266,10 +270,18 @@
     <section class="svc-section alt" aria-labelledby="all-services-heading">
       <div class="container">
         <h2 id="all-services-heading">How We Can Help Your Business</h2>
-        <p>Not sure which service fits your project? Browse the options below or send us a quick message and we will recommend the simplest, most cost-effective path.</p>
+        <p>Not sure which option fits your business? Browse below or try our Website Planner — we will recommend the simplest path.</p>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filter services by category">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="filter-pill" data-filter="websites" aria-pressed="false">Websites &amp; CMS</button>
+          <button type="button" class="filter-pill" data-filter="ecommerce" aria-pressed="false">Online stores</button>
+          <button type="button" class="filter-pill" data-filter="webapps" aria-pressed="false">Web apps</button>
+          <button type="button" class="filter-pill" data-filter="growth" aria-pressed="false">Design, SEO &amp; speed</button>
+        </div>
 
         <div class="feature-grid">
-          <div class="feature-card">
+          <div class="feature-card" data-cat="websites">
             <h3>Custom Web Development</h3>
             <p>Clean, modern websites built from scratch to match your brand — fast to load, safe, mobile-friendly, and designed to bring in real inquiries.</p>
             <div class="tech-stack card-tech-stack">
@@ -283,7 +295,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="webapps">
             <h3>Next.js Development</h3>
             <p>Fast custom websites and web apps built with Next.js — combining smooth app-like screens with strong Google search visibility.</p>
             <div class="tech-stack card-tech-stack">
@@ -297,7 +309,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="websites">
             <h3>WordPress Development</h3>
             <p>Custom WordPress websites that are easy for your team to update anytime — built cleanly without slow, heavy templates that break easily.</p>
             <div class="tech-stack card-tech-stack">
@@ -311,7 +323,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="ecommerce">
             <h3>Online Stores (WooCommerce)</h3>
             <p>Complete e-commerce stores with local Sri Lankan payments (PayHere, WebXpay, Koko, Mintpay, Stripe), courier setup, and simple order management.</p>
             <div class="tech-stack card-tech-stack">
@@ -325,7 +337,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="webapps">
             <h3>React Development</h3>
             <p>Interactive web apps, customer portals, booking tools, and admin dashboards that feel smooth and instant on both phones and desktops.</p>
             <div class="tech-stack card-tech-stack">
@@ -339,7 +351,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="growth">
             <h3>UI/UX &amp; Website Design</h3>
             <p>Clear, modern page layouts and clickable Figma previews so you can see exactly how your website will look and feel before we build it.</p>
             <div class="tech-stack card-tech-stack">
@@ -353,7 +365,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="growth">
             <h3>SEO Services</h3>
             <p>Honest, practical search setup that helps local Sri Lankan and international customers find your business when they search on Google.</p>
             <div class="tech-stack card-tech-stack">
@@ -367,7 +379,7 @@
             </a>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card" data-cat="growth">
             <h3>Website Speed Optimization</h3>
             <p>Make your slow website open quickly on Sri Lankan mobile data and Wi-Fi by cleaning up heavy images, scripts, and slow setups.</p>
             <div class="tech-stack card-tech-stack">
@@ -384,10 +396,101 @@
       </div>
     </section>
 
-    <section class="svc-section" aria-labelledby="why-heading">
+    <section id="finder" class="svc-section" aria-labelledby="finder-heading">
+      <div class="container">
+        <h2 id="finder-heading">Not sure what you need? Pick your main goal</h2>
+        <p>Choose what fits your business below to see our suggested setup and typical launch timeline.</p>
+        <div class="finder-shell mt-md" data-finder-mode="navigate">
+          <div class="finder-controls">
+            <fieldset class="finder-group">
+              <legend class="finder-legend">1. What would you like your website to do?</legend>
+              <div class="finder-goal-grid" role="radiogroup" aria-label="Select your main website goal">
+                <button type="button" class="finder-goal-btn is-selected" role="radio" aria-checked="true" tabindex="0" data-finder-goal="website">
+                  <strong>Promote my business</strong>
+                  <span>Companies, clinics, hotels &amp; service teams</span>
+                </button>
+                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="store">
+                  <strong>Sell products online</strong>
+                  <span>Online shops with local cards, Koko &amp; COD</span>
+                </button>
+                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="booking">
+                  <strong>Take bookings or build a portal</strong>
+                  <span>Appointments, accounts &amp; custom tools</span>
+                </button>
+                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="refresh">
+                  <strong>Upgrade my current website</strong>
+                  <span>Make an older site look modern and open faster</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="finder-group">
+              <legend class="finder-legend">2. Any helpful extras you would like? (Optional)</legend>
+              <div class="finder-extras" role="group" aria-label="Choose optional features">
+                <button type="button" class="finder-extra-btn" data-finder-extra="whatsapp" aria-pressed="false">
+                  <span>One-tap WhatsApp inquiries</span>
+                  <span class="finder-extra-tag">Optional</span>
+                </button>
+                <button type="button" class="finder-extra-btn" data-finder-extra="payments" aria-pressed="false">
+                  <span>PayHere, Koko &amp; card payments</span>
+                  <span class="finder-extra-tag">Optional</span>
+                </button>
+                <button type="button" class="finder-extra-btn" data-finder-extra="editing" aria-pressed="false">
+                  <span>Update text &amp; photos yourself</span>
+                  <span class="finder-extra-tag">Optional</span>
+                </button>
+                <button type="button" class="finder-extra-btn" data-finder-extra="multilang" aria-pressed="false">
+                  <span>Sinhala or Tamil language option</span>
+                  <span class="finder-extra-tag">Optional</span>
+                </button>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="finder-output" aria-label="Recommended website plan">
+            <div class="finder-out-head">
+              <span>Your suggested setup</span>
+              <span class="finder-out-badge">Plain-English guide</span>
+            </div>
+
+            <div class="finder-out-body">
+              <div>
+                <div class="finder-rec-lbl">Best fit for your goal</div>
+                <div class="finder-rec-title" id="finder-title" aria-live="polite">Custom Business Website</div>
+                <p class="finder-rec-desc" id="finder-desc">A clean, mobile-friendly site designed to build trust and turn visitors into calls or WhatsApp messages.</p>
+              </div>
+
+              <div class="finder-meta-row">
+                <span class="finder-meta-pill" id="finder-timeline">Typical launch: 1–3 weeks</span>
+                <span class="finder-meta-pill" id="finder-platform">Built for easy updates</span>
+              </div>
+
+              <div class="finder-inc-box">
+                <div class="finder-inc-title">What you get</div>
+                <ul class="finder-inc-list" id="finder-inc-list">
+                  <li>Design preview before coding starts</li>
+                  <li>Tested on real mobile phones and computers</li>
+                  <li>Google search basics set up from day one</li>
+                  <li>100% ownership of your domain and website</li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn btn-ice btn-full" id="finder-apply-btn">
+                Discuss this plan with us
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+
+              <p class="finder-note">We reply within 24 hours with honest advice and a clear tailored quote — no tech talk and no obligation.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-section alt" aria-labelledby="why-heading">
       <div class="container">
         <h2 id="why-heading">Why Businesses Choose GEENIX</h2>
-        <p>We keep things straightforward: clear pricing, direct communication, and websites built to work reliably every day.</p>
+        <p>We keep things straightforward: clear plans, direct communication, and websites built to work reliably every day.</p>
 
         <div class="feature-grid">
           <div class="feature-card">
@@ -403,26 +506,26 @@
             <p>Every website includes clean page titles, clear headings, mobile sizing, and Google search basics built right in from day one.</p>
           </div>
           <div class="feature-card">
-            <h3>Honest Pricing &amp; Full Ownership</h3>
-            <p>You talk directly with the team building your site, get a clear fixed quote upfront, and own 100% of your website when we finish.</p>
+            <h3>Clear Terms &amp; Full Ownership</h3>
+            <p>You talk directly with the team building your site, approve the design first, and own 100% of your website when we finish.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-section alt" aria-labelledby="process-heading">
+    <section class="svc-section" aria-labelledby="process-heading">
       <div class="container">
         <h2 id="process-heading">How We Work Together</h2>
         <p>A simple four-step process so you always know what is happening next:</p>
 
         <div class="process-steps">
           <div class="process-step">
-            <strong>Discover &amp; Plan</strong>
-            <p>We learn about your business, your customers, and what you need, then share a clear timeline and fixed quote.</p>
+            <strong>Chat &amp; Plan</strong>
+            <p>We learn about your business, your customers, and what you need, then share a clear timeline and written quote.</p>
           </div>
           <div class="process-step">
             <strong>Design Preview</strong>
-            <p>We create clean page designs in Figma so you can preview your site and request edits before we start coding.</p>
+            <p>We create clean page designs so you can preview your site and request edits before we start building.</p>
           </div>
           <div class="process-step">
             <strong>Build &amp; Review</strong>
@@ -430,23 +533,23 @@
           </div>
           <div class="process-step">
             <strong>Test &amp; Launch</strong>
-            <p>We check every form, button, and page speed score, connect your domain, set up Google basics, and launch smoothly.</p>
+            <p>We check every form, button, and mobile screen, connect your domain, set up Google basics, and launch smoothly.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="svc-section" aria-labelledby="faq-heading">
+    <section class="svc-section alt" aria-labelledby="faq-heading">
       <div class="container">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
         <div class="svc-faq">
           <details class="faq-item" open>
             <summary class="faq-summary">
-              <span class="faq-question">How much does a website cost in Sri Lanka?</span>
+              <span class="faq-question">How do you quote for a website?</span>
               <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
-              <p>A standard business website ranges from <strong>LKR 60,000 – 150,000</strong>. Online stores with local payments like PayHere or WebXpay range from <strong>LKR 150,000 – 300,000+</strong>, and custom React or Next.js web apps range from <strong>LKR 200,000 – 400,000+</strong>. We always share a clear, fixed quote before starting.</p>
+              <p>Tell us what your business does and what pages or features you need. We share a clear, tailored written quote within 24 hours before starting — with zero hidden surprises.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -480,7 +583,7 @@
       </div>
     </section>
 
-    <section class="svc-cta-banner alt" aria-labelledby="cta-heading">
+    <section class="svc-cta-banner" aria-labelledby="cta-heading">
       <div class="container">
         <h2 id="cta-heading">Ready to Start Your Project?</h2>
         <p>Tell us what you want to build and we will reply within 24 hours with clear advice and a free quote.</p>
@@ -502,7 +605,7 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <img src="/images/logo-96.webp" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
           <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
@@ -544,7 +647,7 @@
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>Colombo, Sri Lanka &middot; <span class="js-colombo-time">GMT+5:30</span> &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
         <span>All rights reserved</span>
       </div>
     </div>
@@ -554,6 +657,7 @@
     <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
   </button>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
+  <script src="/assets/js/interactive.js" defer></script>
 </body>
 </html>

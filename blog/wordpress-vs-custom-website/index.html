@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>WordPress vs. Custom Website (React / Next.js) | GEENIX</title>
-  <meta name="description" content="Not sure whether to build with WordPress or React / Next.js? Plain-English comparison of speed, editing, SEO, and LKR cost for Sri Lankan businesses.">
+  <meta name="description" content="Not sure whether to build with WordPress or React / Next.js? Plain-English comparison of speed, editing, and Google SEO for Sri Lankan businesses.">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#161513">
@@ -40,7 +40,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WordPress vs. Custom Website (React / Next.js) | GEENIX">
-  <meta name="twitter:description" content="Choose the right website platform for your budget, editing needs, and speed goals.">
+  <meta name="twitter:description" content="Choose the right website platform for your goals, editing needs, and mobile speed.">
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="WordPress vs Custom Website Guide — GEENIX Sri Lanka">
 
@@ -48,10 +48,8 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
 
   <script type="application/ld+json">
@@ -62,7 +60,7 @@
         "@type": "Article",
         "@id": "https://www.geenix.live/blog/wordpress-vs-custom-website/#article",
         "headline": "WordPress vs. Custom Website (React / Next.js): Which Should You Pick?",
-        "description": "A simple comparison of WordPress versus custom-coded React and Next.js websites covering speed, Google SEO, daily editing, and LKR cost.",
+        "description": "A simple comparison of WordPress versus custom-coded React and Next.js websites covering speed, Google SEO, and daily editing.",
         "image": {
           "@type": "ImageObject",
           "url": "https://www.geenix.live/images/geenix-og.jpg",
@@ -141,9 +139,10 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
   <header id="hdr" class="scrolled" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
         <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
       <div class="nav-actions">
@@ -158,6 +157,10 @@
           <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
         </nav>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -241,7 +244,7 @@
           <ul class="guide-list">
             <li>You want your staff to log in and add new blog posts, photos, or store products anytime without coding.</li>
             <li>You are launching a retail <a href="/services/woocommerce-development/">online store in Sri Lanka</a> with PayHere, WebXpay, Koko, and local couriers.</li>
-            <li>You want a proven business site launched cleanly in 1 to 3 weeks within a practical budget.</li>
+            <li>You want a proven business site launched cleanly in 1 to 3 weeks.</li>
           </ul>
 
           <h2 id="choose-custom-heading">Choose a Custom Website or Next.js If…</h2>
@@ -253,7 +256,7 @@
 
           <div class="guide-callout">
             <strong>Still Not Sure?</strong>
-            <p>Tell us how often you plan to edit your site and what features you need. We build both <a href="/services/wordpress-development/">WordPress</a> and <a href="/services/nextjs-development/">Next.js</a> websites, so we will always recommend the simplest, most cost-effective fit for your goals.</p>
+            <p>Tell us how often you plan to edit your site and what features you need. We build both <a href="/services/wordpress-development/">WordPress</a> and <a href="/services/nextjs-development/">Next.js</a> websites, so we will always recommend the simplest fit for your goals.</p>
           </div>
         </article>
         <aside class="guide-aside" aria-label="Guide navigation">
@@ -264,10 +267,11 @@
               <li><a href="#choose-wordpress-heading">When to pick WordPress</a></li>
               <li><a href="#choose-custom-heading">When to pick Next.js</a></li>
             </ul>
+            <button type="button" class="copy-btn guide-share-btn" data-copy="https://www.geenix.live/blog/wordpress-vs-custom-website/">Copy guide link</button>
           </nav>
           <div class="guide-cta-box">
-            <strong>Need a fixed LKR quote?</strong>
-            <p>Share your requirements and get a clear scope within 24 hours.</p>
+            <strong>Want a free tailored quote?</strong>
+            <p>Share your requirements and get a clear plan within 24 hours.</p>
             <a href="/contact/" class="btn btn-ice btn-sm btn-full">Request a quote</a>
           </div>
         </aside>
@@ -313,10 +317,10 @@
     <section class="svc-cta-banner alt" aria-labelledby="cta-heading">
       <div class="container">
         <h2 id="cta-heading">Let Us Recommend the Best Setup for You</h2>
-        <p>Share your goals and we will give you a straightforward recommendation with a clear timeline and LKR quote.</p>
+        <p>Share your goals and we will give you a straightforward recommendation with a clear timeline and quote.</p>
         <div class="cta-row">
           <a href="/contact/" class="btn btn-ice">Ask Our Team <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <a href="/blog/website-cost-sri-lanka/" class="btn btn-ghost">See 2026 Price Guide</a>
+          <a href="/blog/website-cost-sri-lanka/" class="btn btn-ghost">Website Planning Guide</a>
         </div>
       </div>
     </section>
@@ -326,7 +330,7 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <img src="/images/logo-96.webp" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
           <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
@@ -368,12 +372,12 @@
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>Colombo, Sri Lanka &middot; <span class="js-colombo-time">GMT+5:30</span> &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
         <span>All rights reserved</span>
       </div>
     </div>
   </footer>
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
 </body>
 </html>

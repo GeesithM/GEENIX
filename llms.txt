@@ -1,6 +1,6 @@
 # GEENIX — Web Development & Digital Solutions in Sri Lanka
 
-> GEENIX is a Colombo-based web design and development company in Sri Lanka building fast, mobile-friendly business websites, WooCommerce online stores (with PayHere, WebXpay, Koko, Mintpay & Stripe), WordPress sites, custom React & Next.js web apps, UI/UX design, Google SEO, and website speed optimization.
+> GEENIX is a Colombo-based web design and development company in Sri Lanka building fast, mobile-friendly business websites, WooCommerce online shops (with PayHere, WebXpay, Koko, Mintpay & Stripe), WordPress sites, booking systems, UI/UX design, Google SEO, and website speed upgrades.
 
 ## Business Details
 - **Website:** https://www.geenix.live/
@@ -9,32 +9,32 @@
 - **Phone / WhatsApp:** +94 71 893 4434
 - **Hours:** Mon – Sat, 9:00 AM – 6:00 PM (GMT+5:30, replies within 24 hours)
 
-## Transparent Sri Lanka Pricing (LKR)
-- **Business Website / Landing Page:** LKR 60,000 – 150,000 (1 – 3 weeks)
-- **Online Store (WooCommerce + PayHere / WebXpay / Koko):** LKR 150,000 – 300,000+ (3 – 6 weeks)
-- **Custom Web App (React / Next.js):** LKR 200,000 – 400,000+ (3 – 6 weeks)
-- **Payment Terms:** 40% to start / 30% on preview approval / 30% before launch — 100% client ownership.
+## What We Build
+- **Business Websites:** Clean company & clinic websites launched in 1 – 3 weeks
+- **Online Shops (WooCommerce + PayHere / WebXpay / Koko):** Mobile-friendly e-commerce stores launched in 3 – 6 weeks
+- **Booking Systems & Customer Portals:** Custom web apps built in React / Next.js in 3 – 6 weeks
+- **Design Preview First & 100% Ownership:** Clients see their design before coding and own 100% of their domain and website at launch
 
 ## Core Pages
 - [Homepage](https://www.geenix.live/)
 - [All Services](https://www.geenix.live/services/)
 - [About GEENIX](https://www.geenix.live/about/)
-- [Portfolio](https://www.geenix.live/portfolio/)
-- [FAQ & Pricing](https://www.geenix.live/faq/)
+- [Examples & Portfolio](https://www.geenix.live/portfolio/)
+- [Frequently Asked Questions](https://www.geenix.live/faq/)
 - [Contact & Free Quote](https://www.geenix.live/contact/)
 
 ## Services
-- [Custom Web Development](https://www.geenix.live/services/web-development/)
-- [Online Stores & WooCommerce](https://www.geenix.live/services/woocommerce-development/)
+- [Custom Business Websites](https://www.geenix.live/services/web-development/)
+- [Online Shops & WooCommerce](https://www.geenix.live/services/woocommerce-development/)
 - [Next.js Development](https://www.geenix.live/services/nextjs-development/)
-- [React Development](https://www.geenix.live/services/react-development/)
-- [WordPress Development](https://www.geenix.live/services/wordpress-development/)
-- [UI/UX & Website Design](https://www.geenix.live/services/ui-ux-design/)
-- [SEO Services Sri Lanka](https://www.geenix.live/services/seo-services/)
-- [Website Speed & Core Web Vitals](https://www.geenix.live/services/website-performance/)
+- [React Web Apps](https://www.geenix.live/services/react-development/)
+- [WordPress Websites](https://www.geenix.live/services/wordpress-development/)
+- [Website Design & UI/UX](https://www.geenix.live/services/ui-ux-design/)
+- [Google SEO Services](https://www.geenix.live/services/seo-services/)
+- [Website Speed Upgrades](https://www.geenix.live/services/website-performance/)
 
 ## Practical Guides
 - [All Guides](https://www.geenix.live/blog/)
-- [How Much Does a Website Cost in Sri Lanka? (2026 LKR Guide)](https://www.geenix.live/blog/website-cost-sri-lanka/)
+- [Sri Lanka Website Planning & Quote Guide](https://www.geenix.live/blog/website-cost-sri-lanka/)
 - [Sri Lanka Online Payment Gateways: PayHere, WebXpay & Koko](https://www.geenix.live/blog/sri-lanka-payment-gateways/)
-- [WordPress vs. Custom Website (React / Next.js)](https://www.geenix.live/blog/wordpress-vs-custom-website/)
+- [WordPress vs. Custom Website](https://www.geenix.live/blog/wordpress-vs-custom-website/)

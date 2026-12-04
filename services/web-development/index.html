@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>Custom Web Development Services Sri Lanka | GEENIX</title>
-  <meta name="description" content="Custom web development in Sri Lanka. GEENIX builds fast, mobile-friendly business websites, online stores &amp; web apps from LKR 60,000. Get a free quote.">
+  <meta name="description" content="Custom web development in Sri Lanka. GEENIX builds fast, mobile-friendly business websites, online stores &amp; web apps tailored to your goals. Get a free quote.">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#161513">
@@ -46,10 +46,8 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
 
   <script type="application/ld+json">
@@ -61,7 +59,7 @@
         "@id": "https://www.geenix.live/services/web-development/",
         "url": "https://www.geenix.live/services/web-development/",
         "name": "Custom Web Development Services Sri Lanka | GEENIX",
-        "description": "Custom web development in Sri Lanka. GEENIX builds fast, mobile-friendly business websites, online stores & web apps from LKR 60,000.",
+        "description": "Custom web development in Sri Lanka. GEENIX builds fast, mobile-friendly business websites, online stores & web apps tailored to your goals.",
         "isPartOf": { "@id": "https://www.geenix.live/#website" },
         "about": { "@id": "https://www.geenix.live/services/web-development/#service" },
         "mainEntity": { "@id": "https://www.geenix.live/services/web-development/#service" },
@@ -99,14 +97,7 @@
         "serviceType": "Web Development",
         "offers": {
           "@type": "Offer",
-          "url": "https://www.geenix.live/contact/",
-          "priceCurrency": "LKR",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "minPrice": 60000,
-            "maxPrice": 150000,
-            "priceCurrency": "LKR"
-          }
+          "url": "https://www.geenix.live/contact/"
         }
       },
       {
@@ -115,10 +106,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How much does web development cost in Sri Lanka?",
+            "name": "How do you quote for a custom website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A standard business website ranges from LKR 60,000 to LKR 150,000. Online stores with local payments like PayHere or WebXpay range from LKR 150,000 to LKR 300,000+, and custom React or Next.js web apps range from LKR 200,000 to LKR 400,000+. Contact GEENIX for a free consultation and fixed quote."
+              "text": "Tell us what your business needs, how many pages you would like, and any special features you want. We send a clear tailored quote within 24 hours with zero hidden fees."
             }
           },
           {
@@ -134,7 +125,7 @@
             "name": "Which platform or tools will you use for my website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We pick the best fit for your goals and budget — whether that is custom HTML/CSS/JavaScript, WordPress and WooCommerce for easy content editing, or React and Next.js for custom web apps. We explain our recommendation in plain English before we start."
+              "text": "We pick the best fit for your goals — whether that is custom HTML/CSS/JavaScript, WordPress and WooCommerce for easy content editing, or React and Next.js for custom web apps. We explain our recommendation in plain English before we start."
             }
           },
           {
@@ -155,9 +146,10 @@
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header id="hdr" class="scrolled" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
         <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
       <div class="nav-actions">
@@ -172,6 +164,10 @@
           <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
         </nav>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -210,16 +206,16 @@
               <a href="/portfolio/" class="btn btn-ghost">See Our Work</a>
             </div>
           </div>
-          <aside class="spec-card" aria-label="Service specification summary">
+          <aside class="spec-card" aria-label="Service overview">
             <div class="spec-card-head">
-              <span>Service spec</span>
-              <span class="spec-card-tag">1–3 wks</span>
+              <span>What's included</span>
+              <span class="spec-card-tag">1–3 weeks</span>
             </div>
             <div class="spec-card-body">
-              <div class="spec-row"><span class="spec-k">Typical investment</span><span class="spec-v">LKR 60,000 – 150,000</span></div>
+              <div class="spec-row"><span class="spec-k">Best for</span><span class="spec-v">Companies &amp; services</span></div>
               <div class="spec-row"><span class="spec-k">Timeline</span><span class="spec-v">1 – 3 weeks</span></div>
-              <div class="spec-row"><span class="spec-k">Design preview</span><span class="spec-v">Clickable Figma file</span></div>
-              <div class="spec-row"><span class="spec-k">Ownership</span><span class="spec-v">100% code &amp; domain</span></div>
+              <div class="spec-row"><span class="spec-k">Design step</span><span class="spec-v">Preview before build</span></div>
+              <div class="spec-row"><span class="spec-k">Ownership</span><span class="spec-v">100% yours at launch</span></div>
             </div>
           </aside>
         </div>
@@ -263,7 +259,7 @@
     <section class="svc-section" aria-labelledby="tech-heading">
       <div class="container">
         <h2 id="tech-heading">Tools We Work With</h2>
-        <p>You do not need to know the technical terms — we pick the right tools for your budget, speed goals, and how you plan to update your site.</p>
+        <p>You do not need to know the technical terms — we pick the right tools for your goals, speed, and how you plan to update your site.</p>
 
         <div class="tech-stack">
           <span class="tech-tag">React</span>
@@ -287,7 +283,7 @@
         <div class="process-steps">
           <div class="process-step">
             <strong>Discover</strong>
-            <p>We talk through your business goals, target customers, and must-have features, then agree on a clear plan and fixed price.</p>
+            <p>We talk through your business goals, target customers, and must-have features, then agree on a clear plan and timeline.</p>
           </div>
           <div class="process-step">
             <strong>Design</strong>
@@ -336,11 +332,11 @@
         <div class="svc-faq">
           <details class="faq-item" open>
             <summary class="faq-summary">
-              <span class="faq-question">How much does web development cost in Sri Lanka?</span>
+              <span class="faq-question">How do you quote for a custom website?</span>
               <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
-              <p>A standard business website ranges from <strong>LKR 60,000 – 150,000</strong>. Online stores with local payments like PayHere or WebXpay range from <strong>LKR 150,000 – 300,000+</strong>, and custom React or Next.js web apps range from <strong>LKR 200,000 – 400,000+</strong>. <a href="/contact/">Contact us</a> for a free consultation and fixed quote.</p>
+              <p>Tell us what your business needs, how many pages you would like, and any special features you want. <a href="/contact/">Contact us</a> for a free consultation and a clear tailored quote within 24 hours.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -358,7 +354,7 @@
               <span class="faq-icon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </summary>
             <div class="faq-content">
-              <p>We pick the best fit for your goals and budget — whether that is custom HTML/CSS/JavaScript, WordPress and WooCommerce for easy content editing, or React and Next.js for custom web apps. We explain our recommendation in plain English before we start.</p>
+              <p>We pick the best fit for your goals — whether that is custom HTML/CSS/JavaScript, WordPress and WooCommerce for easy content editing, or React and Next.js for custom web apps. We explain our recommendation in plain English before we start.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -419,7 +415,7 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <img src="/images/logo-96.webp" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
           <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
@@ -461,7 +457,7 @@
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>Colombo, Sri Lanka &middot; <span class="js-colombo-time">GMT+5:30</span> &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
         <span>All rights reserved</span>
       </div>
     </div>
@@ -471,6 +467,6 @@
     <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
   </button>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
 </body>
 </html>

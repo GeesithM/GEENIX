@@ -20,26 +20,36 @@
   /* ── Curated GEENIX Knowledge Base (Local Zero-Latency Engine) ── */
   const KNOWLEDGE_RULES = [
     {
-      match: /\b(price|pricing|cost|quote|budget|rate|lkr|fee|how much|charge|estimate)\b/i,
+      match: /\b(finder|choose|fit|recommend|which|suggest|plan)\b/i,
       reply: [
-        'We share clear, fixed quotes before starting — no surprise fees:',
-        '- **Business Websites:** LKR 60,000 – 150,000',
-        '- **Online Stores (WooCommerce + PayHere / WebXpay):** LKR 150,000 – 300,000+',
-        '- **Custom Web Apps (React / Next.js):** LKR 200,000 – 400,000+',
+        'Use our interactive **Website Planner** to pick your goal and see what fits your business best:',
+        '- [Open Homepage Planner](/#finder)',
+        '- [Open Services Planner](/services/#finder)',
         '',
-        'Payments split cleanly into 40% / 30% / 30% milestones, and you own 100% of your website. [Request a free quote](/contact/) or call [+94 71 893 4434](tel:+94718934434).'
+        'It recommends the right setup in plain English and lets you send the details straight to us.'
       ].join('\n'),
     },
     {
-      match: /\b(payhere|webxpay|koko|mintpay|genie|stripe|payment|gateway|ipg|checkout|ecommerce|e-commerce|woocommerce|shop|store)\b/i,
+      match: /\b(price|pricing|cost|quote|budget|rate|fee|how much|charge)\b/i,
       reply: [
-        'We build fast, easy-to-manage **online stores** tailored for Sri Lankan and international buyers:',
-        '- **Local Payments:** PayHere, WebXpay, Genie, local bank gateways & Cash on Delivery',
-        '- **Installments:** Koko & Mintpay support',
-        '- **International Cards:** Stripe & multi-currency options',
-        '- Simple mobile checkout and courier setup (PromptX, Koombiyo, Domex, DHL)',
+        'Every quote is tailored cleanly to what your business actually needs — with zero hidden fees:',
+        '- **Custom Business Websites** — Built around your pages and branding',
+        '- **Online Shops** — Connected to PayHere, WebXpay, Koko & local couriers',
+        '- **Booking Systems & Portals** — Tailored to your customer workflow',
         '',
-        'See our [Online Store Services](/services/woocommerce-development/) or [request a free quote](/contact/).'
+        'Payments split comfortably across design, preview, and launch stages, and you own 100% of your site. [Request a free quote](/contact/) or call [+94 71 893 4434](tel:+94718934434).'
+      ].join('\n'),
+    },
+    {
+      match: /\b(payhere|webxpay|koko|mintpay|genie|stripe|payment|gateway|checkout|ecommerce|e-commerce|woocommerce|shop|store)\b/i,
+      reply: [
+        'We build fast, easy-to-manage **online shops** tailored for Sri Lankan and international buyers:',
+        '- **Local Payments:** PayHere, WebXpay, Genie, local bank gateways & Cash on Delivery',
+        '- **Installments:** Koko & Mintpay 3-installment options',
+        '- **International Cards:** Multi-currency checkout for overseas buyers',
+        '- Simple mobile checkout and courier delivery rules',
+        '',
+        'See our [Online Shop Services](/services/woocommerce-development/) or [request a free quote](/contact/).'
       ].join('\n'),
     },
     {
@@ -47,10 +57,10 @@
       reply: [
         'Here is how **GEENIX** can help your business grow online:',
         '- **Business Websites** — Clean, fast websites built to bring in inquiries',
-        '- **Online Stores** — WooCommerce shops with PayHere, WebXpay, Koko & Stripe',
-        '- **Custom Web Apps** — Smooth React & Next.js portals, booking tools & dashboards',
-        '- **WordPress Websites** — Easy for your team to edit without slow templates',
-        '- **UI/UX Design, SEO & Speed** — Figma previews, Google visibility & faster mobile loading',
+        '- **Online Shops** — WooCommerce stores with PayHere, WebXpay, Koko & COD',
+        '- **Booking Pages & Portals** — Custom tools and customer dashboards',
+        '- **WordPress Websites** — Easy for your team to update without messy templates',
+        '- **Design, SEO & Speed Upgrades** — Design previews first, Google visibility & faster mobile loading',
         '',
         'Browse [All Services](/services/) or tell me what you have in mind.'
       ].join('\n'),
@@ -60,52 +70,52 @@
       reply: [
         'We pick the simplest, most reliable platform for your goals — no tech guesswork needed:',
         '- **Easy Self-Editing Sites:** Clean custom WordPress (without heavy slow templates)',
-        '- **Online Stores:** WooCommerce with local Sri Lankan & global payments',
-        '- **Custom Web Apps & Fast Modern Sites:** React, Next.js & Node.js',
-        '- **Visual Previews:** Clickable Figma designs before we start coding',
+        '- **Online Shops:** WooCommerce with local Sri Lankan & global payments',
+        '- **Custom Booking & Web Apps:** React & Next.js for smooth interactive screens',
+        '- **Visual Previews:** See your full design preview before coding starts',
         '',
-        'Explore [Next.js Development](/services/nextjs-development/) or [WordPress Development](/services/wordpress-development/).'
+        'Explore [Next.js Services](/services/nextjs-development/) or [WordPress Services](/services/wordpress-development/).'
       ].join('\n'),
     },
     {
       match: /\b(portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
       reply: [
-        'Every **GEENIX** build ships with fixed LKR quotes, 40/30/30 milestones, and 100% client ownership of code and domains:',
+        'Every **GEENIX** website includes a clear design preview first, staged milestones, and 100% client ownership at launch:',
         '- **Business & Company Websites** — Fast, clean, and easy to find on Google',
-        '- **Online Stores** — WooCommerce shops with smooth mobile checkout & PayHere',
-        '- **Custom Web Apps** — Interactive React & Next.js portals and dashboards',
-        '- **Campaign Landing Pages** — Clear messaging built to turn clicks into inquiries',
+        '- **Online Shops** — Smooth mobile checkout with PayHere, WebXpay & Koko',
+        '- **Booking Systems & Portals** — Easy appointment & customer management',
+        '- **Campaign Landing Pages** — Clear messaging built to turn clicks into WhatsApp leads',
         '',
-        'Browse our [Portfolio](/portfolio/) or [talk to our team](/contact/).'
+        'Browse our [Website Examples](/portfolio/) or [talk to our team](/contact/).'
       ].join('\n'),
     },
     {
       match: /\b(process|workflow|how do you work|steps|timeline|how long|days|weeks|delivery)\b/i,
       reply: [
         'Our simple **4-step process** keeps everything clear from start to launch:',
-        '- **01. Discover & Plan** — Understand your goals and agree on a fixed quote',
-        '- **02. Design Preview** — Preview your pages in Figma and request edits',
-        '- **03. Build & Review** — We build cleanly and share live test links',
-        '- **04. Test & Launch** — Check on real phones, set up Google basics & go live',
+        '- **01. Chat & Plan** — Agree on pages, features, and timeline',
+        '- **02. See the Design** — Preview your screens and suggest edits',
+        '- **03. Build & Test** — Try the working website on your own phone',
+        '- **04. Launch & Own It** — Go live cleanly with 100% ownership',
         '',
-        '**Typical Timelines:** 1–3 weeks for business websites, 3–6 weeks for online stores or custom web apps. [Get started here](/contact/).'
+        '**Typical Timelines:** 1–3 weeks for business websites, 3–6 weeks for online shops or custom booking portals. [Get started here](/contact/).'
       ].join('\n'),
     },
     {
-      match: /\b(seo|google|rank|speed|performance|cwv|vitals|lcp|slow|fast|pagespeed)\b/i,
+      match: /\b(seo|google|rank|speed|performance|vitals|slow|fast|pagespeed)\b/i,
       reply: [
         'Every GEENIX website is built to load fast on Sri Lankan mobile data and show up cleanly on Google:',
-        '- Fast page loading that passes **Google Core Web Vitals** on phones',
-        '- Clear page titles, descriptions, and local Sri Lankan SEO setup',
+        '- Fast page loading tuned for everyday phones',
+        '- Clear page titles, descriptions, and local Sri Lankan search setup',
         '- Lightweight images and clean code without heavy template bloat',
         '',
-        'Learn more about our [SEO Services](/services/seo-services/) or [Speed Optimization](/services/website-performance/).'
+        'Learn more about our [Google SEO Services](/services/seo-services/) or [Website Speed Upgrades](/services/website-performance/).'
       ].join('\n'),
     },
     {
       match: /\b(contact|call|phone|whatsapp|email|talk|hire|colombo|sri lanka|location|hours|meet)\b/i,
       reply: [
-        "We're based in **Colombo, Sri Lanka** (GMT+5:30) and work with businesses across Sri Lanka and worldwide:",
+        "We're based in **Colombo, Sri Lanka** (Mon – Sat) and work with businesses across Sri Lanka and worldwide:",
         '- **Email:** [hello@geenix.live](mailto:hello@geenix.live)',
         '- **Phone / WhatsApp:** [+94 71 893 4434](tel:+94718934434)',
         '- **Hours:** Mon – Sat, 9:00 AM – 6:00 PM (Replies within 24 hours)',
@@ -115,14 +125,14 @@
     },
     {
       match: /\b(hi|hello|hey|ayubowan|good morning|good evening|good afternoon)\b/i,
-      reply: 'Hello — welcome to **GEENIX**. Tell me what you want to build — a business website, online store, custom web app, or speed & SEO upgrade — and I can share timelines and LKR price ranges.',
+      reply: 'Hello — welcome to **GEENIX**. Tell me what you want to build — a business website, online shop, booking page, or website upgrade — and I can help guide you.',
     },
   ];
 
   const DEFAULT_REPLY = [
-    'At **GEENIX**, we build fast business websites, online stores (with PayHere & WebXpay), WordPress sites, custom React/Next.js web apps, and Google SEO upgrades in Sri Lanka.',
+    'At **GEENIX**, we build fast business websites, online shops (with PayHere & WebXpay), WordPress sites, booking systems, and Google SEO upgrades in Sri Lanka.',
     '',
-    'For clear advice and a free fixed quote within 24 hours:',
+    'For friendly advice and a free tailored quote within 24 hours:',
     '- [Send us a message](/contact/)',
     '- Email [hello@geenix.live](mailto:hello@geenix.live) or call [+94 71 893 4434](tel:+94718934434)',
   ].join('\n');
@@ -135,9 +145,14 @@
   function init() {
     buildUI();
     attachEvents();
+    window.addEventListener('geenix:open-chat', openChat);
     setTimeout(() => {
       elements.trigger.classList.add('show');
     }, 900);
+    if (window.__geenixOpenChatPending) {
+      window.__geenixOpenChatPending = false;
+      openChat();
+    }
   }
 
   /* ── Safe URL Validation (blocks javascript:, data:, vbscript:) ── */
@@ -282,23 +297,28 @@
 
   /* ── Build Widget DOM Safely ──────────────────────────────────── */
   function buildUI() {
-    const trigger = document.createElement('button');
-    trigger.className = 'chatbot-trigger';
-    trigger.id = 'chatbot-trigger';
-    trigger.type = 'button';
-    trigger.setAttribute('aria-label', 'Open GEENIX assistant');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-controls', 'chatbot-window');
-    trigger.title = 'Ask GEENIX Concierge';
+    let trigger = document.getElementById('chatbot-trigger');
+    if (!trigger) {
+      trigger = document.createElement('button');
+      trigger.className = 'chatbot-trigger show';
+      trigger.id = 'chatbot-trigger';
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', 'Open GEENIX assistant');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', 'chatbot-window');
+      trigger.title = 'Ask GEENIX Concierge';
 
-    const badge = document.createElement('span');
-    badge.className = 'chatbot-badge';
-    badge.setAttribute('aria-hidden', 'true');
-    trigger.append(
-      createSvgIcon('message-square', 'cb-icon-chat', 18),
-      createSvgIcon('x', 'cb-icon-close', 18),
-      badge
-    );
+      const badge = document.createElement('span');
+      badge.className = 'chatbot-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      trigger.append(
+        createSvgIcon('message-square', 'cb-icon-chat', 18),
+        createSvgIcon('x', 'cb-icon-close', 18),
+        badge
+      );
+      document.body.append(trigger);
+    }
+    trigger.dataset.ready = '1';
 
     const win = document.createElement('section');
     win.className = 'chatbot-window';
@@ -362,7 +382,7 @@
     const input = document.createElement('textarea');
     input.className = 'chatbot-input';
     input.id = 'chatbot-input';
-    input.placeholder = 'Ask about pricing, gateways, or timelines';
+    input.placeholder = 'Ask about websites, online shops, or timelines';
     input.rows = 1;
     input.maxLength = 600;
     input.enterKeyHint = 'send';
@@ -380,19 +400,19 @@
     // Footer
     const footer = document.createElement('div');
     footer.className = 'chatbot-footer';
-    footer.append('GEENIX Studio · ');
+    footer.append('GEENIX · ');
     const footerLink = document.createElement('a');
     footerLink.href = '/contact/';
-    footerLink.textContent = 'Request a fixed quote';
+    footerLink.textContent = 'Request a free quote';
     footer.append(footerLink);
 
     win.append(header, messages, form, footer);
-    document.body.append(trigger, win);
+    document.body.append(win);
 
     elements = { trigger, window: win, messages, form, input, sendBtn, closeBtn };
 
     addBotMessage(
-      "I'm the **GEENIX Concierge**. Ask about our web development services, Sri Lankan payment gateways, LKR pricing ranges, or timelines.",
+      "Welcome to **GEENIX**. Ask me about business websites, online shops with PayHere or Koko, timelines, or how to get started.",
       true
     );
   }
@@ -450,7 +470,7 @@
     isOpen = true;
     document.body.classList.add('cb-open');
     setMobileInert(true);
-    elements.trigger.classList.add('active', 'seen');
+    elements.trigger.classList.add('show', 'active', 'seen');
     elements.trigger.setAttribute('aria-expanded', 'true');
     elements.trigger.setAttribute('aria-label', 'Close GEENIX assistant');
     elements.window.classList.add('open');
@@ -571,10 +591,10 @@
       const actions = document.createElement('div');
       actions.className = 'cb-quick-actions';
       const prompts = [
-        'What services do you offer?',
-        'Website pricing in Sri Lanka',
-        'PayHere & WooCommerce',
+        'Which website fits my business?',
+        'Online shop with PayHere & Koko',
         'How does your process work?',
+        'How do I get a quote?',
       ];
 
       for (const prompt of prompts) {
@@ -637,8 +657,8 @@
 
   function autoResizeInput() {
     const el = elements.input;
-    el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 108)}px`;
+    const lineCount = el.value.split('\n').length;
+    el.rows = Math.min(4, Math.max(1, lineCount));
   }
 
   if (document.readyState === 'loading') {

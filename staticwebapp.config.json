@@ -5,16 +5,18 @@
     "exclude": [
       "/assets/*",
       "/images/*",
-      "*.{png,jpg,jpeg,gif,svg,webp,avif,css,js,ico,txt,xml,webmanifest}"
+      "*.{png,jpg,jpeg,gif,svg,webp,avif,woff2,css,js,ico,txt,xml,webmanifest}"
     ]
   },
   "mimeTypes": {
     ".webmanifest": "application/manifest+json",
+    ".woff2": "font/woff2",
+    ".webp": "image/webp",
     ".xml": "application/xml; charset=utf-8",
     ".txt": "text/plain; charset=utf-8"
   },
   "globalHeaders": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests;",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests;",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -150,9 +152,15 @@
       }
     },
     {
+      "route": "/assets/fonts/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "route": "/assets/*",
       "headers": {
-        "cache-control": "public, max-age=604800, stale-while-revalidate=86400"
+        "cache-control": "public, max-age=2592000, stale-while-revalidate=86400"
       }
     }
   ],

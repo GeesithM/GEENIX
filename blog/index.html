@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 
   <title>Website, Online Store &amp; SEO Guides for Sri Lanka | GEENIX</title>
-  <meta name="description" content="Plain-English guides for Sri Lankan businesses: website costs in LKR, PayHere vs WebXpay vs Koko, WordPress vs Next.js, website speed, and Google SEO.">
+  <meta name="description" content="Plain-English guides for Sri Lankan businesses: planning a website quote, PayHere vs WebXpay vs Koko, WordPress vs custom builds, website speed, and Google SEO.">
   <meta name="author" content="GEENIX">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#161513">
@@ -25,7 +25,7 @@
 
   <meta property="og:site_name" content="GEENIX">
   <meta property="og:title" content="Website &amp; Digital Guides for Sri Lankan Businesses | GEENIX">
-  <meta property="og:description" content="Easy-to-understand guides on website pricing in LKR, Sri Lankan payment gateways, WordPress vs Next.js, mobile speed, and Google SEO.">
+  <meta property="og:description" content="Easy-to-understand guides on planning your website, Sri Lankan payment gateways, WordPress vs Next.js, mobile speed, and Google SEO.">
   <meta property="og:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Website &amp; Digital Guides for Sri Lanka | GEENIX">
-  <meta name="twitter:description" content="Simple, practical guides on website costs in LKR, online payments, platforms, speed, and SEO in Sri Lanka.">
+  <meta name="twitter:description" content="Simple, practical guides on planning your website, online payments, platforms, speed, and SEO in Sri Lanka.">
   <meta name="twitter:image" content="https://www.geenix.live/images/geenix-og.jpg">
   <meta name="twitter:image:alt" content="GEENIX Guides — Practical Website and SEO Tips for Sri Lanka">
 
@@ -46,10 +46,8 @@
   <link rel="icon" href="/images/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/images/icon-192.png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
 
   <script type="application/ld+json">
@@ -61,7 +59,7 @@
         "@id": "https://www.geenix.live/blog/",
         "url": "https://www.geenix.live/blog/",
         "name": "Website, Online Store & SEO Guides for Sri Lanka | GEENIX",
-        "description": "Plain-English guides to help Sri Lankan businesses budget for a website, choose payment gateways, pick platforms, speed up mobile pages, and grow on Google.",
+        "description": "Plain-English guides to help Sri Lankan businesses plan a website, choose payment gateways, pick platforms, speed up mobile pages, and grow on Google.",
         "isPartOf": { "@id": "https://www.geenix.live/#website" },
         "primaryImageOfPage": {
           "@type": "ImageObject",
@@ -91,7 +89,7 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "How Much Does a Website Cost in Sri Lanka? (2026 LKR Price Guide)",
+            "name": "Sri Lanka Website Planning & Quote Guide",
             "url": "https://www.geenix.live/blog/website-cost-sri-lanka/"
           },
           {
@@ -115,9 +113,10 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
   <header id="hdr" class="scrolled" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-wrap">
       <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-        <img src="/images/geenix-logo.jpg" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
+        <img src="/images/logo-96.webp" alt="GEENIX" width="32" height="32" loading="eager" fetchpriority="high" decoding="async" class="nav-logo-img">
         <span class="logo-text" aria-hidden="true">GEENIX</span>
       </a>
       <div class="nav-actions">
@@ -132,6 +131,10 @@
           <li><a href="/contact/" class="nl nl-cta">Let's talk</a></li>
         </ul>
         </nav>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-lbl">Quick find</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -156,18 +159,18 @@
               <span class="current">Guides</span>
             </nav>
             <h1 id="blog-heading">Practical Website &amp; Digital Guides</h1>
-            <p class="lead">Plain-English advice to help Sri Lankan businesses understand website costs in LKR, set up local payment gateways, choose the right platform, improve mobile speed, and get found on Google.</p>
+            <p class="lead">Plain-English advice to help Sri Lankan businesses plan the right website, set up local payment gateways, choose the right platform, improve mobile speed, and get found on Google.</p>
           </div>
-          <aside class="spec-card" aria-label="Service specification summary">
+          <aside class="spec-card" aria-label="Quick guide overview">
             <div class="spec-card-head">
-              <span>Sri Lanka 2026</span>
-              <span class="spec-card-tag">Quick reference</span>
+              <span>Quick overview</span>
+              <span class="spec-card-tag">Sri Lanka guide</span>
             </div>
             <div class="spec-card-body">
-              <div class="spec-row"><span class="spec-k">Business site</span><span class="spec-v">LKR 60,000 – 150,000</span></div>
-              <div class="spec-row"><span class="spec-k">Online store</span><span class="spec-v">LKR 150,000 – 300,000+</span></div>
-              <div class="spec-row"><span class="spec-k">Custom web app</span><span class="spec-v">LKR 200,000 – 400,000+</span></div>
-              <div class="spec-row"><span class="spec-k">Milestones</span><span class="spec-v">40% / 30% / 30%</span></div>
+              <div class="spec-row"><span class="spec-k">Business site</span><span class="spec-v">1–3 weeks launch</span></div>
+              <div class="spec-row"><span class="spec-k">Online store</span><span class="spec-v">3–6 weeks launch</span></div>
+              <div class="spec-row"><span class="spec-k">Payments</span><span class="spec-v">PayHere, Koko &amp; COD</span></div>
+              <div class="spec-row"><span class="spec-k">Ownership</span><span class="spec-v">100% yours at launch</span></div>
             </div>
           </aside>
         </div>
@@ -181,9 +184,9 @@
 
           <article class="feature-card blog-card">
             <div>
-              <div class="blog-cat">Pricing Guide</div>
-              <h3>How Much Does a Website Cost in Sri Lanka? (2026)</h3>
-              <p>Clear LKR price ranges for business websites, online stores, and web apps — plus yearly domain costs and 5 things to check before hiring.</p>
+              <div class="blog-cat">Planning Guide</div>
+              <h3>Sri Lanka Website Planning &amp; Quote Guide</h3>
+              <p>What shapes a website quote, realistic launch timelines for business websites and online shops, plus 5 things to check before hiring.</p>
             </div>
             <div class="blog-meta">
               <span>4 min read</span>
@@ -268,7 +271,7 @@
     <div class="container foot-top">
       <div class="foot-brand">
         <a href="/" class="nav-logo" aria-label="GEENIX — back to homepage">
-          <img src="/images/geenix-logo.jpg" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
+          <img src="/images/logo-96.webp" alt="GEENIX logo" width="32" height="32" loading="lazy" decoding="async" class="nav-logo-img">
           <span class="logo-text" aria-hidden="true">GEENIX</span>
         </a>
         <p>Web development company in Sri Lanka — fast websites, online stores, and digital solutions.</p>
@@ -310,12 +313,12 @@
     </div>
     <div class="foot-bot">
       <div class="container foot-bot-in">
-        <span>Colombo, Sri Lanka &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
+        <span>Colombo, Sri Lanka &middot; <span class="js-colombo-time">GMT+5:30</span> &middot; &copy; <span id="fyear">2026</span> GEENIX</span>
         <span>All rights reserved</span>
       </div>
     </div>
   </footer>
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
 </body>
 </html>
