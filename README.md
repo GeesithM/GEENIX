@@ -1,4 +1,4 @@
-# GEENIX — Web Development & Digital Solutions
+# GEENIX - Web Development & Digital Solutions
 
 > **Innovate. Build. Elevate Your Vision.**
 
@@ -54,7 +54,7 @@ GEENIX/
 
 - **Zero Third-Party Blocking Requests:** Instrument Sans and IBM Plex Mono are self-hosted in `assets/fonts/` with font-metric fallback matching (`size-adjust` / ascent-override) and immutable 1-year cache headers.
 - **Strict `'self'` Content-Security-Policy:** `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none';` enforced both in `staticwebapp.config.json` and HTML `<meta>` tags.
-- **Page-Scoped & On-Demand Bundles:** `command.js`/`command.css` and `chatbot.js`/`chatbot.css` load only on hover, focus, keyboard shortcut, or click — keeping cold initial page payloads minimal.
+- **Page-Scoped & On-Demand Bundles:** `command.js`/`command.css` and `chatbot.js`/`chatbot.css` load only on hover, focus, keyboard shortcut, or click - keeping cold initial page payloads minimal.
 - **DOM XSS Protection:** Zero `innerHTML` or inline `.style` mutations in JavaScript; all dynamic components construct DOM nodes via `textContent` and safe attributes.
 
 ## Contact
@@ -65,4 +65,4 @@ GEENIX/
 
 ## License
 
-Proprietary — see [LICENSE](LICENSE) for details.
+Proprietary - see [LICENSE](LICENSE) for details.

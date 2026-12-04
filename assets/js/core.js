@@ -6,7 +6,7 @@
 
 (() => {
   const THEME_STORAGE_KEY = 'geenix-theme';
-  const THEME_COLORS = { dark: '#161513', light: '#f7f4ee' };
+  const THEME_COLORS = { dark: '#0b0e14', light: '#f8fafc' };
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const getSavedTheme = () => {

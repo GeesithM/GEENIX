@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Hero Sample Preview Tabs */
   const pvTabs = $$('.pv-tab[role="tab"]');
   const pvBadgeText = $('#pv-badge-text');
+  const pvUrlText = $('#pv-url-text');
   if (pvTabs.length) {
     const activateTab = (tab, moveFocus = false) => {
       pvTabs.forEach((item) => {
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (panel) panel.hidden = !active;
       });
       if (pvBadgeText && tab.dataset.badge) pvBadgeText.textContent = tab.dataset.badge;
+      if (pvUrlText && tab.dataset.url) pvUrlText.textContent = tab.dataset.url;
       if (moveFocus) tab.focus();
     };
 

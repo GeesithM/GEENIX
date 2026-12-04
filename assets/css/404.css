@@ -1,7 +1,7 @@
 /* GEENIX — 404 Error Page */
 @layer components {
   .error-page { min-block-size: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--bg-page); }
-  .error-container { max-inline-size: 480px; inline-size: 100%; padding: 32px; background: var(--bg-card); border: 1px solid var(--hairline); border-radius: var(--r-lg); }
+  .error-container { max-inline-size: 480px; inline-size: 100%; padding: 32px; background: var(--bg-card); border: 1px solid var(--hairline-strong); border-top: 3px solid var(--accent); border-radius: var(--r-lg); box-shadow: var(--shadow-elevated); }
   .error-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 24px; }
   .logo-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text-1); }
   .logo-link img { inline-size: 32px; block-size: 32px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: #12110f; }

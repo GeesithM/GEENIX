@@ -55,8 +55,8 @@
   .cb-typing-dot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--text-3); }
 
   .cb-quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 10px; }
-  .cb-quick-btn { padding: 6px 10px; min-block-size: 32px; font-size: 0.8125rem; font-weight: 500; line-height: 18px; color: var(--text-1); background: var(--bg-raised); border: 1px solid var(--hairline); border-radius: var(--r-sm); text-align: start; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-  .cb-quick-btn:hover { background: var(--bg-raised-hover); border-color: var(--hairline-strong); }
+  .cb-quick-btn { padding: 7px 12px; min-block-size: 34px; font-size: 0.8125rem; font-weight: 600; line-height: 18px; color: var(--text-1); background: var(--bg-raised); border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); text-align: start; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .cb-quick-btn:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
 
   .chatbot-input-wrap { display: flex; align-items: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--hairline); background: var(--bg-deep); flex-shrink: 0; }
   .chatbot-input { flex: 1; min-block-size: 40px; max-block-size: 108px; padding: 8px 12px; font-family: var(--ff-sans); font-size: 0.9375rem; line-height: 22px; color: var(--text-1); background: var(--bg-page); border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); resize: none; field-sizing: content; overflow-y: auto; transition: border-color var(--dur-fast) var(--ease); }
