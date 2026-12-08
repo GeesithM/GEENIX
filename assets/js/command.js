@@ -1,5 +1,5 @@
 /**
- * GEENIX — Lazy-Loaded Quick Find Search Dialog  |  assets/js/command.js
+ * GEENIX - Lazy-Loaded Quick Find Search Dialog  |  assets/js/command.js
  * Strictly CSP-safe (zero inline styles, zero innerHTML, zero prices)
  */
 'use strict';
@@ -12,7 +12,7 @@
   const hasFinderHere = Boolean(document.getElementById('finder'));
   const hasContactHere = Boolean(document.getElementById('contact'));
 
-  const createSearchIcon = () => {
+  const createSvg = (kind) => {
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('class', 'ico');
     svg.setAttribute('width', '16');
@@ -20,15 +20,31 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-width', '1.6');
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
-    const c = document.createElementNS(SVG_NS, 'circle');
-    c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '8');
-    const p = document.createElementNS(SVG_NS, 'path');
-    p.setAttribute('d', 'm21 21-4.3-4.3');
-    svg.append(c, p);
+
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      svg.append(el);
+    };
+
+    if (kind === 'search') {
+      add('circle', { cx: '11', cy: '11', r: '8' });
+      add('path', { d: 'm21 21-4.3-4.3' });
+    } else if (kind === 'Quick actions') {
+      add('polygon', { points: '13 2 3 14 12 14 11 22 21 10 12 10 13 2' });
+    } else if (kind === 'Services') {
+      add('rect', { width: '7', height: '7', x: '3', y: '3', rx: '1.5' });
+      add('rect', { width: '7', height: '7', x: '14', y: '3', rx: '1.5' });
+      add('rect', { width: '7', height: '7', x: '14', y: '14', rx: '1.5' });
+      add('rect', { width: '7', height: '7', x: '3', y: '14', rx: '1.5' });
+    } else {
+      add('path', { d: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z' });
+      add('path', { d: 'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z' });
+    }
     return svg;
   };
 
@@ -46,11 +62,11 @@
       },
     },
     {
-      title: 'Switch dark / warm paper light theme',
-      sub: 'Change the screen color theme',
+      title: 'Switch dark / light theme',
+      sub: 'Toggle Obsidian Dark and Architectural Light modes',
       tag: 'Theme',
       cat: 'Quick actions',
-      keywords: 'dark light mode appearance paper theme color',
+      keywords: 'dark light mode appearance platinum theme color',
       action: () => window.__geenixSwitchTheme?.(window.innerWidth / 2, 32),
     },
     {
@@ -71,7 +87,7 @@
     },
     {
       title: 'Message GEENIX / Request a free quote',
-      sub: 'Colombo team · reply within 24 hours',
+      sub: 'Sri Lanka team · reply within 24 hours',
       tag: 'Contact',
       cat: 'Quick actions',
       keywords: 'contact hire quote talk message form',
@@ -81,7 +97,7 @@
         else window.location.href = '/contact/';
       },
     },
-    { title: 'Open WhatsApp (+94 71 893 4434)', sub: 'Direct chat with our Colombo team', tag: 'WhatsApp', cat: 'Quick actions', keywords: 'whatsapp phone call sri lanka colombo', href: 'https://wa.me/94718934434', external: true },
+    { title: 'Open WhatsApp (+94 71 893 4434)', sub: 'Direct chat with our team', tag: 'WhatsApp', cat: 'Quick actions', keywords: 'whatsapp phone call sri lanka colombo', href: 'https://wa.me/94718934434', external: true },
     { title: 'Business Websites (Custom)', sub: 'Fast company sites built around your brand', tag: 'Service', cat: 'Services', keywords: 'business website company custom html', href: '/services/web-development/' },
     { title: 'Online Shops (WooCommerce)', sub: 'PayHere, WebXpay, Koko, Mintpay & COD', tag: 'Service', cat: 'Services', keywords: 'ecommerce online store shop woocommerce payhere koko', href: '/services/woocommerce-development/' },
     { title: 'Next.js Websites & Web Apps', sub: 'Fast modern sites & custom web apps', tag: 'Service', cat: 'Services', keywords: 'nextjs web app portal speed performance', href: '/services/nextjs-development/' },
@@ -94,7 +110,7 @@
     { title: 'Sri Lanka Website Planning Guide', sub: 'What shapes a website quote & what to check first', tag: 'Guide', cat: 'Guides', keywords: 'plan website quote blog guide sri lanka checklist', href: '/blog/website-cost-sri-lanka/' },
     { title: 'Sri Lanka Payment Gateways Guide', sub: 'Compare PayHere, WebXpay, Genie, Koko & Mintpay', tag: 'Guide', cat: 'Guides', keywords: 'payment gateway payhere webxpay koko mintpay stripe cod', href: '/blog/sri-lanka-payment-gateways/' },
     { title: 'WordPress vs. Custom Website Guide', sub: 'Compare editing, speed & daily care', tag: 'Guide', cat: 'Guides', keywords: 'wordpress vs custom react nextjs compare', href: '/blog/wordpress-vs-custom-website/' },
-    { title: 'Website Examples & Capabilities', sub: 'See what types of sites we build', tag: 'Examples', cat: 'Guides', keywords: 'portfolio examples work specimens', href: '/portfolio/' },
+    { title: 'Portfolio & Case Studies', sub: 'Explore the websites and web apps we build', tag: 'Portfolio', cat: 'Guides', keywords: 'portfolio examples work specimens case studies', href: '/portfolio/' },
     { title: 'Frequently Asked Questions', sub: 'Answers on timelines, gateways & ownership', tag: 'FAQ', cat: 'Guides', keywords: 'about studio colombo team faq questions', href: '/faq/' },
   ];
 
@@ -115,16 +131,16 @@
   input.className = 'cmd-input';
   input.id = 'cmd-input';
   input.type = 'search';
-  input.placeholder = 'Find a service, guide, or quick action...';
+  input.placeholder = 'Find a service, portfolio item, guide, or action…';
   input.setAttribute('aria-label', 'Search GEENIX website');
   input.autocomplete = 'off';
 
   const closeBtn = document.createElement('button');
   closeBtn.className = 'cmd-close';
   closeBtn.type = 'button';
-  closeBtn.textContent = 'Close';
+  closeBtn.textContent = 'Esc';
   closeBtn.setAttribute('aria-label', 'Close quick search');
-  head.append(createSearchIcon(), input, closeBtn);
+  head.append(createSvg('search'), input, closeBtn);
 
   const catsWrap = document.createElement('div');
   catsWrap.className = 'cmd-cats';
@@ -161,8 +177,9 @@
   const foot = document.createElement('div');
   foot.className = 'cmd-foot';
   const footLeft = document.createElement('span');
-  footLeft.textContent = 'Use arrow keys and Enter, or click any item';
+  footLeft.textContent = '↑↓ Navigate · ↵ Open · Esc Close';
   const footRight = document.createElement('span');
+  footRight.className = 'cmd-foot-brand';
   footRight.textContent = 'GEENIX';
   foot.append(footLeft, footRight);
 
@@ -224,21 +241,31 @@
         btn.setAttribute('role', 'option');
         btn.setAttribute('aria-selected', String(idx === 0));
 
-        const left = document.createElement('span');
-        left.className = 'cmd-item-main';
+        const leftWrap = document.createElement('span');
+        leftWrap.className = 'cmd-item-left';
+
+        const icoWrap = document.createElement('span');
+        icoWrap.className = 'cmd-item-ico';
+        icoWrap.setAttribute('aria-hidden', 'true');
+        icoWrap.append(createSvg(item.cat));
+
+        const textWrap = document.createElement('span');
+        textWrap.className = 'cmd-item-main';
         const titleEl = document.createElement('span');
         titleEl.className = 'cmd-item-title';
         titleEl.textContent = item.title;
         const subEl = document.createElement('span');
         subEl.className = 'cmd-item-sub';
         subEl.textContent = item.sub;
-        left.append(titleEl, subEl);
+        textWrap.append(titleEl, subEl);
+
+        leftWrap.append(icoWrap, textWrap);
 
         const tagEl = document.createElement('span');
         tagEl.className = 'cmd-item-tag';
         tagEl.textContent = item.tag;
 
-        btn.append(left, tagEl);
+        btn.append(leftWrap, tagEl);
         btn.addEventListener('mouseenter', () => {
           selectedIdx = idx;
           updateActiveHighlight();

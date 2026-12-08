@@ -1,5 +1,5 @@
 /**
- * GEENIX — Website Finder & Contact Forms Module  |  assets/js/interactive.js
+ * GEENIX - Website Finder & Contact Forms Module  |  assets/js/interactive.js
  * Loaded only on /, /services/, and /contact/ (Zero prices, strictly CSP-safe)
  */
 'use strict';

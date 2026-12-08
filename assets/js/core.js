@@ -1,12 +1,12 @@
 /**
- * GEENIX — Core Runtime  |  assets/js/core.js
+ * GEENIX - Core Runtime  |  assets/js/core.js
  * Strictly CSP-safe (zero inline styles, zero innerHTML)
  */
 'use strict';
 
 (() => {
   const THEME_STORAGE_KEY = 'geenix-theme';
-  const THEME_COLORS = { dark: '#0b0e14', light: '#f8fafc' };
+  const THEME_COLORS = { dark: '#060911', light: '#fafbfd' };
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const getSavedTheme = () => {
@@ -139,7 +139,7 @@
       window.location.hash = '#finder';
     }
 
-    /* Live Colombo Status */
+    /* Live Sri Lanka Status */
     const timeEls = $$('.js-colombo-time');
     const statusEls = $$('.js-colombo-status');
     const updateColomboClock = () => {
@@ -243,6 +243,10 @@
     };
     window.__geenixScrollTo = scrollToElement;
 
+    /* OS-Aware Shortcut Keycap */
+    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    $$('.cmd-kbd').forEach((el) => { el.textContent = isApple ? '⌘K' : 'Ctrl K'; });
+
     /* On-Demand Command Palette Loader */
     let cmdLoading = false;
     const loadCmd = (openWhenReady = false) => {
@@ -254,15 +258,15 @@
       if (cmdLoading) return;
       cmdLoading = true;
 
-      if (!document.querySelector('link[href$="/assets/css/command.css"]')) {
+      if (!document.querySelector('link[href*="/assets/css/command.css"]')) {
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/assets/css/command.css';
+        css.href = '/assets/css/command.css?v=2';
         document.head.appendChild(css);
       }
 
       const js = document.createElement('script');
-      js.src = '/assets/js/command.js';
+      js.src = '/assets/js/command.js?v=2';
       js.defer = true;
       document.body.appendChild(js);
     };
@@ -409,7 +413,7 @@
     /* Filter Bars */
     $$('.filter-bar').forEach((bar) => {
       const pills = $$('.filter-pill', bar);
-      const grid = bar.nextElementSibling;
+      const grid = bar.parentElement?.querySelector('[data-filter-grid]') || bar.nextElementSibling;
       if (!grid) return;
       const cards = $$('[data-cat]', grid);
       if (!pills.length || !cards.length) return;
@@ -564,22 +568,22 @@
     let chatLoading = false;
     const loadChat = (openWhenReady = false) => {
       if (openWhenReady) window.__geenixOpenChatPending = true;
-      if (document.querySelector('script[src$="/assets/js/chatbot.js"]')) {
+      if (document.querySelector('script[src*="/assets/js/chatbot.js"]')) {
         if (openWhenReady) window.dispatchEvent(new CustomEvent('geenix:open-chat'));
         return;
       }
       if (chatLoading) return;
       chatLoading = true;
 
-      if (!document.querySelector('link[href$="/assets/css/chatbot.css"]')) {
+      if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/assets/css/chatbot.css';
+        stylesheet.href = '/assets/css/chatbot.css?v=2';
         document.head.appendChild(stylesheet);
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js';
+      script.src = '/assets/js/chatbot.js?v=2';
       script.defer = true;
       document.body.appendChild(script);
     };

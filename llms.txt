@@ -1,10 +1,11 @@
-# GEENIX — Web Development & Digital Solutions in Sri Lanka
+# GEENIX - FUTURE. BUILT. | Web Development & Digital Solutions in Sri Lanka
 
-> GEENIX is a Colombo-based web design and development company in Sri Lanka building fast, mobile-friendly business websites, WooCommerce online shops (with PayHere, WebXpay, Koko, Mintpay & Stripe), WordPress sites, booking systems, UI/UX design, Google SEO, and website speed upgrades.
+> GEENIX is a digital agency in Sri Lanka building fast, futuristic, and conversion-focused business websites, WooCommerce online shops (with PayHere, WebXpay, Koko, Mintpay & Stripe), WordPress sites, booking systems, UI/UX design, Google SEO, and website speed upgrades.
 
 ## Business Details
+- **Brand Slogan:** FUTURE. BUILT.
 - **Website:** https://www.geenix.live/
-- **Location:** Colombo 00100, Western Province, Sri Lanka (serving Sri Lanka & worldwide)
+- **Location:** Sri Lanka (serving Sri Lanka & worldwide)
 - **Email:** hello@geenix.live
 - **Phone / WhatsApp:** +94 71 893 4434
 - **Hours:** Mon – Sat, 9:00 AM – 6:00 PM (GMT+5:30, replies within 24 hours)

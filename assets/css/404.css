@@ -1,17 +1,56 @@
-/* GEENIX — 404 Error Page */
+/* ==========================================================================
+   GEENIX - 404 Recovery Page
+   ========================================================================== */
 @layer components {
-  .error-page { min-block-size: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--bg-page); }
-  .error-container { max-inline-size: 480px; inline-size: 100%; padding: 32px; background: var(--bg-card); border: 1px solid var(--hairline-strong); border-top: 3px solid var(--accent); border-radius: var(--r-lg); box-shadow: var(--shadow-elevated); }
-  .error-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 24px; }
-  .logo-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text-1); }
-  .logo-link img { inline-size: 32px; block-size: 32px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: #12110f; }
+  .error-page {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(50% 45% at 50% 20%, rgba(7, 91, 223, 0.22), transparent 70%),
+      var(--bg-page);
+  }
+  .error-container {
+    max-inline-size: 520px;
+    inline-size: 100%;
+    padding: 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-elevated);
+    position: relative;
+    overflow: hidden;
+  }
+  .error-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 28px; }
+  .logo-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text-1); border-radius: var(--r-sm); }
   .error-tools { display: inline-flex; align-items: center; gap: 8px; }
-  .error-code { font-family: var(--ff-mono); font-size: 3.5rem; font-weight: 400; line-height: 1; color: var(--accent); margin-block-end: 12px; font-variant-numeric: tabular-nums; }
-  .error-title { font-size: 1.5rem; font-weight: 500; line-height: 1.2; margin-block-end: 8px; }
+  .error-code {
+    font-family: var(--ff-display);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent-text);
+    margin-block-end: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .error-title { font-size: 1.625rem; font-weight: 700; line-height: 1.2; margin-block-end: 10px; }
   .error-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--text-2); margin-block-end: 24px; }
-  .error-nav { margin-block-start: 24px; padding-block-start: 20px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 8px; }
-  .error-nav a { color: var(--text-2); font-size: 0.875rem; line-height: 20px; padding: 6px 12px; border-radius: var(--r-sm); background: var(--bg-page); border: 1px solid var(--hairline); transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-  .error-nav a:hover { color: var(--text-1); border-color: var(--hairline-strong); }
+  .error-nav { margin-block-start: 28px; padding-block-start: 20px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 8px; }
+  .error-nav a {
+    color: var(--text-2);
+    font-size: 0.875rem;
+    line-height: 20px;
+    padding: 6px 12px;
+    border-radius: var(--r-sm);
+    background: var(--bg-deep);
+    border: 1px solid var(--hairline);
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .error-nav a:hover { color: var(--accent-text); border-color: var(--accent-border); }
   @media (max-width: 420px) {
     .error-page { padding: 16px; }
     .error-container { padding: 24px 20px; }

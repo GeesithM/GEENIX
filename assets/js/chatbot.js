@@ -1,5 +1,5 @@
 /**
- * GEENIX — Studio Concierge Widget  |  assets/js/chatbot.js
+ * GEENIX - Studio Concierge Widget  |  assets/js/chatbot.js
  * ─────────────────────────────────────────────────────────────────
  *  • Zero hardcoded client-side API keys
  *  • Optional server-side proxy endpoint support (/api/chat)
@@ -32,10 +32,10 @@
     {
       match: /\b(price|pricing|cost|quote|budget|rate|fee|how much|charge)\b/i,
       reply: [
-        'Every quote is tailored cleanly to what your business actually needs — with zero hidden fees:',
-        '- **Custom Business Websites** — Built around your pages and branding',
-        '- **Online Shops** — Connected to PayHere, WebXpay, Koko & local couriers',
-        '- **Booking Systems & Portals** — Tailored to your customer workflow',
+        'Every quote is tailored cleanly to what your business actually needs - with zero hidden fees:',
+        '- **Custom Business Websites** - Built around your pages and branding',
+        '- **Online Shops** - Connected to PayHere, WebXpay, Koko & local couriers',
+        '- **Booking Systems & Portals** - Tailored to your customer workflow',
         '',
         'Payments split comfortably across design, preview, and launch stages, and you own 100% of your site. [Request a free quote](/contact/) or call [+94 71 893 4434](tel:+94718934434).'
       ].join('\n'),
@@ -56,11 +56,11 @@
       match: /\b(service|offer|build|do you do|capabilities|solution|web dev|website)\b/i,
       reply: [
         'Here is how **GEENIX** can help your business grow online:',
-        '- **Business Websites** — Clean, fast websites built to bring in inquiries',
-        '- **Online Shops** — WooCommerce stores with PayHere, WebXpay, Koko & COD',
-        '- **Booking Pages & Portals** — Custom tools and customer dashboards',
-        '- **WordPress Websites** — Easy for your team to update without messy templates',
-        '- **Design, SEO & Speed Upgrades** — Design previews first, Google visibility & faster mobile loading',
+        '- **Business Websites** - Clean, fast websites built to bring in inquiries',
+        '- **Online Shops** - WooCommerce stores with PayHere, WebXpay, Koko & COD',
+        '- **Booking Pages & Portals** - Custom tools and customer dashboards',
+        '- **WordPress Websites** - Easy for your team to update without messy templates',
+        '- **Design, SEO & Speed Upgrades** - Design previews first, Google visibility & faster mobile loading',
         '',
         'Browse [All Services](/services/) or tell me what you have in mind.'
       ].join('\n'),
@@ -68,7 +68,7 @@
     {
       match: /\b(react|next\.?js|node|stack|tech|technology|wordpress|figma|framework)\b/i,
       reply: [
-        'We pick the simplest, most reliable platform for your goals — no tech guesswork needed:',
+        'We pick the simplest, most reliable platform for your goals - no tech guesswork needed:',
         '- **Easy Self-Editing Sites:** Clean custom WordPress (without heavy slow templates)',
         '- **Online Shops:** WooCommerce with local Sri Lankan & global payments',
         '- **Custom Booking & Web Apps:** React & Next.js for smooth interactive screens',
@@ -81,10 +81,10 @@
       match: /\b(portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
       reply: [
         'Every **GEENIX** website includes a clear design preview first, staged milestones, and 100% client ownership at launch:',
-        '- **Business & Company Websites** — Fast, clean, and easy to find on Google',
-        '- **Online Shops** — Smooth mobile checkout with PayHere, WebXpay & Koko',
-        '- **Booking Systems & Portals** — Easy appointment & customer management',
-        '- **Campaign Landing Pages** — Clear messaging built to turn clicks into WhatsApp leads',
+        '- **Business & Company Websites** - Fast, clean, and easy to find on Google',
+        '- **Online Shops** - Smooth mobile checkout with PayHere, WebXpay & Koko',
+        '- **Booking Systems & Portals** - Easy appointment & customer management',
+        '- **Campaign Landing Pages** - Clear messaging built to turn clicks into WhatsApp leads',
         '',
         'Browse our [Website Examples](/portfolio/) or [talk to our team](/contact/).'
       ].join('\n'),
@@ -93,10 +93,10 @@
       match: /\b(process|workflow|how do you work|steps|timeline|how long|days|weeks|delivery)\b/i,
       reply: [
         'Our simple **4-step process** keeps everything clear from start to launch:',
-        '- **01. Chat & Plan** — Agree on pages, features, and timeline',
-        '- **02. See the Design** — Preview your screens and suggest edits',
-        '- **03. Build & Test** — Try the working website on your own phone',
-        '- **04. Launch & Own It** — Go live cleanly with 100% ownership',
+        '- **01. Chat & Plan** - Agree on pages, features, and timeline',
+        '- **02. See the Design** - Preview your screens and suggest edits',
+        '- **03. Build & Test** - Try the working website on your own phone',
+        '- **04. Launch & Own It** - Go live cleanly with 100% ownership',
         '',
         '**Typical Timelines:** 1–3 weeks for business websites, 3–6 weeks for online shops or custom booking portals. [Get started here](/contact/).'
       ].join('\n'),
@@ -115,7 +115,7 @@
     {
       match: /\b(contact|call|phone|whatsapp|email|talk|hire|colombo|sri lanka|location|hours|meet)\b/i,
       reply: [
-        "We're based in **Colombo, Sri Lanka** (Mon – Sat) and work with businesses across Sri Lanka and worldwide:",
+        "We're based in **Sri Lanka** (Mon – Sat) and work with businesses across Sri Lanka and worldwide:",
         '- **Email:** [hello@geenix.live](mailto:hello@geenix.live)',
         '- **Phone / WhatsApp:** [+94 71 893 4434](tel:+94718934434)',
         '- **Hours:** Mon – Sat, 9:00 AM – 6:00 PM (Replies within 24 hours)',
@@ -125,7 +125,7 @@
     },
     {
       match: /\b(hi|hello|hey|ayubowan|good morning|good evening|good afternoon)\b/i,
-      reply: 'Hello — welcome to **GEENIX**. Tell me what you want to build — a business website, online shop, booking page, or website upgrade — and I can help guide you.',
+      reply: 'Hello - welcome to **GEENIX**. Tell me what you want to build - a business website, online shop, booking page, or website upgrade - and I can help guide you.',
     },
   ];
 
@@ -295,6 +295,16 @@
     return svg;
   }
 
+  function createBrandMark(size = 18) {
+    const img = document.createElement('img');
+    img.src = '/images/logo-96.webp?v=2';
+    img.alt = '';
+    img.width = size;
+    img.height = size;
+    img.decoding = 'async';
+    return img;
+  }
+
   /* ── Build Widget DOM Safely ──────────────────────────────────── */
   function buildUI() {
     let trigger = document.getElementById('chatbot-trigger');
@@ -334,7 +344,7 @@
     const avatar = document.createElement('div');
     avatar.className = 'chatbot-header-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = 'G';
+    avatar.append(createBrandMark(22));
 
     const info = document.createElement('div');
     info.className = 'chatbot-header-info';
@@ -382,7 +392,7 @@
     const input = document.createElement('textarea');
     input.className = 'chatbot-input';
     input.id = 'chatbot-input';
-    input.placeholder = 'Ask about websites, online shops, or timelines';
+    input.placeholder = 'Ask about websites, online shops, or timelines…';
     input.rows = 1;
     input.maxLength = 600;
     input.enterKeyHint = 'send';
@@ -581,7 +591,7 @@
     const avatar = document.createElement('div');
     avatar.className = 'cb-msg-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = 'G';
+    avatar.append(createBrandMark(16));
 
     const bubble = document.createElement('div');
     bubble.className = 'cb-msg-bubble';
@@ -628,7 +638,7 @@
     const avatar = document.createElement('div');
     avatar.className = 'cb-msg-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = 'G';
+    avatar.append(createBrandMark(16));
 
     const dots = document.createElement('div');
     dots.className = 'cb-typing-dots';

@@ -1,5 +1,5 @@
 /**
- * GEENIX — Homepage Interactive Sample Showcase & Workflow  |  assets/js/home.js
+ * GEENIX - Homepage Interactive Sample Showcase & Workflow  |  assets/js/home.js
  * Strictly CSP-safe (zero inline styles, zero innerHTML, zero prices)
  */
 'use strict';
