@@ -276,6 +276,7 @@
       cmdTrigger.addEventListener('pointerenter', () => loadCmd(false), { once: true });
       cmdTrigger.addEventListener('focus', () => loadCmd(false), { once: true });
       cmdTrigger.addEventListener('click', () => {
+        window.__geenixCloseNav?.();
         if (window.__geenixCmd) window.__geenixCmd.open();
         else loadCmd(true);
       });
@@ -285,6 +286,7 @@
       const key = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && key === 'k') {
         e.preventDefault();
+        window.__geenixCloseNav?.();
         if (window.__geenixCmd) window.__geenixCmd.toggle();
         else loadCmd(true);
         return;
@@ -392,7 +394,10 @@
         const href = anchor.getAttribute('href');
         if (!href) return;
         const target = href === '#' ? document.documentElement : getElementByHash(href);
-        if (!target) return;
+        if (!target) {
+          closeNav();
+          return;
+        }
         e.preventDefault();
         closeNav();
         if (href === '#') window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
