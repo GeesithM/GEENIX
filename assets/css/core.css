@@ -571,6 +571,15 @@ html.theme-vt::view-transition-new(root) { z-index: 9999; }
       overflow-y: auto;
     }
     .nav-list.open { display: flex; }
+    body.nav-open .nav-logo,
+    body.nav-open .cmd-trigger,
+    body.nav-open .theme-toggle { visibility: hidden; pointer-events: none; }
+    body.nav-open .nav-toggle {
+      position: fixed;
+      inset-block-start: calc(10px + env(safe-area-inset-top, 0px));
+      inset-inline-end: calc(16px + env(safe-area-inset-right, 0px));
+      z-index: 604;
+    }
     @media (prefers-reduced-motion: no-preference) {
       .nav-list.open { animation: drawer-fade var(--dur-menu) var(--ease) both; }
     }
