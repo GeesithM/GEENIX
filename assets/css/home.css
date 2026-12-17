@@ -667,7 +667,6 @@
   @media (max-width: 520px) { .trust-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .sec { padding-top: var(--sec-py); padding-bottom: var(--sec-py); background: var(--bg-page); }
-  section.sec:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 520px; }
   .sec-alt {
     background: var(--bg-alt);
     border-top: 1px solid var(--hairline-strong);

@@ -326,8 +326,8 @@
       });
     });
 
-    /* Accessible Web3Forms Handling */
-    const ALLOWED_FORM_HOSTS = new Set(['api.web3forms.com']);
+    /* Accessible FormSubmit Handling */
+    const ALLOWED_FORM_HOSTS = new Set(['formsubmit.co']);
     const buildStatusBanner = (type) => {
       const wrap = document.createElement('div');
       wrap.className = `fstat ${type === 'success' ? 'fsucc' : 'ferr'}`;
@@ -440,7 +440,7 @@
         if (errorEl) errorEl.hidden = true;
         if (statusWrap) statusWrap.replaceChildren();
 
-        const honeypot = form.querySelector('[name="botcheck"]');
+        const honeypot = form.querySelector('[name="_honey"]');
         if (honeypot && ((honeypot.type === 'checkbox' && honeypot.checked) || (honeypot.type !== 'checkbox' && honeypot.value.trim() !== ''))) {
           showStatus('success');
           form.reset();
@@ -463,12 +463,19 @@
 
         setSubmitting(true);
         try {
-          const formData = new FormData(form);
-          for (const [key, value] of formData.entries()) {
-            if (typeof value === 'string') formData.set(key, value.trim());
+          const payload = Object.fromEntries(new FormData(form).entries());
+          for (const key of Object.keys(payload)) {
+            if (typeof payload[key] === 'string') payload[key] = payload[key].trim();
           }
-          const res = await fetch(endpointUrl.toString(), { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
+          if (typeof payload.email === 'string' && payload.email) payload._replyto = payload.email;
+          const res = await fetch(endpointUrl.toString(), {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json().catch(() => null);
+          if (data?.success !== true && data?.success !== 'true') throw new Error(data?.message || 'Submission rejected');
           showStatus('success');
           form.reset();
           if (scopeBanner) scopeBanner.hidden = true;

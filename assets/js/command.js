@@ -190,13 +190,28 @@
   let filtered = [];
   let selectedIdx = 0;
   let lastFocus = null;
+  let previousBackgroundInert = null;
+
+  const setBackgroundInert = (state) => {
+    const bttEl = document.getElementById('btt');
+    const chatTriggerEl = document.getElementById('chatbot-trigger');
+    const background = [hdr, mainEl, footerEl, bttEl, chatTriggerEl].filter(Boolean);
+    if (state) {
+      if (!previousBackgroundInert) {
+        previousBackgroundInert = new Map(background.map((el) => [el, el.inert]));
+      }
+      background.forEach((el) => { el.inert = true; });
+      return;
+    }
+    if (!previousBackgroundInert) return;
+    previousBackgroundInert.forEach((wasInert, el) => { el.inert = wasInert; });
+    previousBackgroundInert = null;
+  };
 
   const closePalette = (restoreFocus = true) => {
     if (backdrop.hidden) return;
     backdrop.hidden = true;
-    if (hdr) hdr.inert = false;
-    if (mainEl) mainEl.inert = false;
-    if (footerEl) footerEl.inert = false;
+    setBackgroundInert(false);
     if (restoreFocus && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   };
 
@@ -270,7 +285,10 @@
           selectedIdx = idx;
           updateActiveHighlight();
         });
-        btn.addEventListener('click', () => runItem(item));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          runItem(item);
+        });
         frag.append(btn);
       });
     }
@@ -280,9 +298,7 @@
   const openPalette = () => {
     window.__geenixCloseNav?.();
     lastFocus = document.activeElement;
-    if (hdr) hdr.inert = true;
-    if (mainEl) mainEl.inert = true;
-    if (footerEl) footerEl.inert = true;
+    setBackgroundInert(true);
     backdrop.hidden = false;
     input.value = '';
     activeCat = 'All';

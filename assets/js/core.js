@@ -266,7 +266,7 @@
       }
 
       const js = document.createElement('script');
-      js.src = '/assets/js/command.js?v=2';
+      js.src = '/assets/js/command.js?v=3';
       js.defer = true;
       document.body.appendChild(js);
     };
@@ -316,7 +316,7 @@
         for (const link of navHashLinks) {
           const isActive = link.getAttribute('href') === `#${currentId}`;
           link.classList.toggle('active', isActive);
-          if (isActive) link.setAttribute('aria-current', 'page');
+          if (isActive) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         }
       }
@@ -574,7 +574,9 @@
     const loadChat = (openWhenReady = false) => {
       if (openWhenReady) window.__geenixOpenChatPending = true;
       if (document.querySelector('script[src*="/assets/js/chatbot.js"]')) {
-        if (openWhenReady) window.dispatchEvent(new CustomEvent('geenix:open-chat'));
+        if (openWhenReady) {
+          setTimeout(() => window.dispatchEvent(new CustomEvent('geenix:open-chat')), 0);
+        }
         return;
       }
       if (chatLoading) return;
@@ -588,7 +590,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=2';
+      script.src = '/assets/js/chatbot.js?v=3';
       script.defer = true;
       document.body.appendChild(script);
     };

@@ -141,6 +141,8 @@
   let isLoading = false;
   let conversationHistory = [];
   let elements = {};
+  const mobileChatMq = window.matchMedia('(max-width: 640px)');
+  let mainInertByChat = false;
 
   function init() {
     buildUI();
@@ -467,16 +469,26 @@
         closeChat();
       }
     });
+
+    mobileChatMq.addEventListener('change', (e) => {
+      if (isOpen) setMobileInert(e.matches);
+    });
   }
 
   function setMobileInert(state) {
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      const main = document.getElementById('main');
-      if (main) main.inert = state;
+    const main = document.getElementById('main');
+    if (!main) return;
+    if (state && mobileChatMq.matches) {
+      main.inert = true;
+      mainInertByChat = true;
+    } else if (!state && mainInertByChat) {
+      main.inert = false;
+      mainInertByChat = false;
     }
   }
 
   function openChat() {
+    if (isOpen) return;
     isOpen = true;
     document.body.classList.add('cb-open');
     setMobileInert(true);
