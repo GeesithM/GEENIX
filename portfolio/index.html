@@ -43,8 +43,9 @@
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/core.css?v=5">
+  <link rel="stylesheet" href="/assets/css/core.css?v=6">
   <link rel="stylesheet" href="/assets/css/pages.css?v=3">
+  <link rel="stylesheet" href="/assets/css/demos.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,7 +138,7 @@
             <p class="lead">Inspect the production website systems, Sri Lankan online shops, UI/UX design prototypes, and custom booking portals we architect for growing businesses.</p>
             <div class="cta-row">
               <a href="/contact/" class="btn btn-ice">Discuss Your Project <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-              <a href="/services/" class="btn btn-ghost">Explore Services</a>
+              <a href="#demos" class="btn btn-ghost">Try Live Demo</a>
             </div>
           </div>
           <aside class="spec-card" aria-label="Quality standard across every project">
@@ -271,7 +272,379 @@
       </div>
     </section>
 
-    <section class="svc-section" aria-labelledby="standards-heading">
+    <section id="demos" class="svc-section" aria-labelledby="demos-heading">
+      <div class="container demo-grid">
+        <div class="demo-context">
+          <h2 id="demos-heading">Try a Live Interactive Example</h2>
+          <p>Switch tabs in the interactive preview to test how a GEENIX business website, online store checkout, and 24/7 appointment booking system feel for your customers.</p>
+          <div class="demo-highlights" role="group" aria-label="Choose a live demo preview">
+            <button type="button" class="demo-hi-item is-active" data-demo-target="pv-tab-biz" aria-pressed="true">
+              <span class="trust-ico" aria-hidden="true">
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </span>
+              <div>
+                <strong>Business Website</strong>
+                <span>Switch services and test an instant client inquiry flow.</span>
+              </div>
+            </button>
+            <button type="button" class="demo-hi-item" data-demo-target="pv-tab-shop" aria-pressed="false">
+              <span class="trust-ico" aria-hidden="true">
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </span>
+              <div>
+                <strong>Online Shop</strong>
+                <span>Adjust quantities, choose PayHere, Koko, or COD, and place a sample order.</span>
+              </div>
+            </button>
+            <button type="button" class="demo-hi-item" data-demo-target="pv-tab-book" aria-pressed="false">
+              <span class="trust-ico" aria-hidden="true">
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              </span>
+              <div>
+                <strong>Booking Portal</strong>
+                <span>Select session duration, pick a time slot, and confirm an instant booking.</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-preview" aria-label="Try interactive sample websites built by GEENIX">
+          <div class="pv-bar">
+            <div class="pv-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="pv-tabs" role="tablist" aria-label="Choose a sample website to try">
+              <button
+                type="button"
+                class="pv-tab"
+                id="pv-tab-biz"
+                role="tab"
+                aria-selected="true"
+                aria-controls="pv-panel-biz"
+                tabindex="0"
+                data-badge="Live sample - tap to try"
+                data-url="Live Preview · Business Website"
+              >Business site</button>
+              <button
+                type="button"
+                class="pv-tab"
+                id="pv-tab-shop"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pv-panel-shop"
+                tabindex="-1"
+                data-badge="Live sample - tap to try"
+                data-url="Live Preview · Online Shop"
+              >Online shop</button>
+              <button
+                type="button"
+                class="pv-tab"
+                id="pv-tab-book"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pv-panel-book"
+                tabindex="-1"
+                data-badge="Live sample - tap to try"
+                data-url="Live Preview · Booking Portal"
+              >Booking page</button>
+            </div>
+            <span class="pv-try-badge">
+              <span class="pv-dot" aria-hidden="true"></span>
+              <span id="pv-badge-text">Live sample - tap to try</span>
+            </span>
+          </div>
+          <div class="pv-urlbar">
+            <span class="pv-url">
+              <svg class="ico pv-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="pv-url-text">Live Preview &middot; Business Website</span>
+            </span>
+            <span>Interactive demo</span>
+          </div>
+
+          <div id="pv-panel-biz" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-biz">
+            <div class="pv-body">
+              <div class="pv-live" id="pv-biz-live">
+                <div class="pv-mini-hero">
+                  <div class="pv-order-head">
+                    <span>Family Dental Clinic &middot; Sri Lanka</span>
+                    <span class="pv-tag-pill">Mobile friendly</span>
+                  </div>
+                  <div class="pv-row">
+                    <strong id="pv-biz-title">General Checkups &amp; Family Care</strong>
+                  </div>
+                  <p class="pv-card-note" id="pv-biz-desc">
+                    Friendly routine checkups, cleanings, and clear treatment advice for adults and children across Sri Lanka.
+                  </p>
+                </div>
+
+                <div class="pv-methods mt-xs">
+                  <span class="pv-methods-label">Tap a service tab as a customer would:</span>
+                  <div class="pv-seg pv-seg-3" role="group" aria-label="Sample business services">
+                    <button
+                      type="button"
+                      class="pv-seg-btn is-selected"
+                      id="pv-biz-general"
+                      data-biz-title="General Checkups &amp; Family Care"
+                      data-biz-desc="Friendly routine checkups, cleanings, and clear treatment advice for adults and children across Sri Lanka."
+                      data-biz-summary="Selected: General Care · Visitors can message you on WhatsApp or email in one tap"
+                      aria-pressed="true"
+                    >General care</button>
+                    <button
+                      type="button"
+                      class="pv-seg-btn"
+                      id="pv-biz-cosmetic"
+                      data-biz-title="Smile Care &amp; Aligners"
+                      data-biz-desc="Natural-looking whitening and gentle teeth alignment explained clearly before anyone books."
+                      data-biz-summary="Selected: Cosmetic Care · Clear before-and-after info builds customer confidence"
+                      aria-pressed="false"
+                    >Cosmetic care</button>
+                    <button
+                      type="button"
+                      class="pv-seg-btn"
+                      id="pv-biz-urgent"
+                      data-biz-title="Same-Day Urgent Care"
+                      data-biz-desc="Priority appointments for sudden tooth pain - easy directions and one-tap calling on mobile."
+                      data-biz-summary="Selected: Urgent Visit · Direct Call &amp; WhatsApp buttons stay easy to reach"
+                      aria-pressed="false"
+                    >Urgent visit</button>
+                  </div>
+                </div>
+
+                <div class="pv-summary-bar mt-xs" id="pv-biz-summary" aria-live="polite">
+                  Selected: General Care &middot; Visitors can message you on WhatsApp or email in one tap
+                </div>
+
+                <button type="button" class="pv-action-btn mt-xs" id="pv-biz-btn">
+                  Try &ldquo;Send quick message&rdquo;
+                </button>
+              </div>
+
+              <div class="pv-receipt" id="pv-biz-receipt" hidden>
+                <div class="pv-receipt-badge">
+                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Sample customer message sent</span>
+                </div>
+                <strong class="pv-receipt-title">Inquiries arrive straight on your WhatsApp or email</strong>
+                <p class="pv-receipt-detail" id="pv-biz-receipt-detail">Visitors see what you offer, trust your business, and reach out right from their phone without hunting for a number.</p>
+                <button type="button" class="pv-reset-btn" id="pv-biz-reset">Back to sample site</button>
+              </div>
+            </div>
+            <div class="pv-foot">
+              <span>Built for phones &amp; computers</span>
+              <span>Easy to edit yourself</span>
+            </div>
+          </div>
+
+          <div id="pv-panel-shop" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-shop" hidden>
+            <div class="pv-body">
+              <div class="pv-live" id="pv-store-live">
+                <div class="pv-seg" role="group" aria-label="Choose sample product">
+                  <button
+                    type="button"
+                    class="pv-seg-btn is-selected"
+                    data-shop-item="Ceylon Tea Gift Box"
+                    aria-pressed="true"
+                  >Ceylon Tea Gift Box</button>
+                  <button
+                    type="button"
+                    class="pv-seg-btn"
+                    data-shop-item="Cinnamon Care Set"
+                    aria-pressed="false"
+                  >Cinnamon Care Set</button>
+                </div>
+
+                <div class="pv-order mt-xs">
+                  <div class="pv-order-head">
+                    <span>Artisan Tea &amp; Gift Shop</span>
+                    <span class="pv-tag-pill">Open 24/7</span>
+                  </div>
+                  <div class="pv-row pv-row-ctrl">
+                    <span id="pv-shop-item-name">Ceylon Tea Gift Box</span>
+                    <div class="pv-row-actions">
+                      <div class="pv-stepper" role="group" aria-label="Item quantity">
+                        <button type="button" class="pv-step-btn" id="pv-qty-dec" aria-label="Decrease quantity" disabled>-</button>
+                        <span class="pv-qty" id="pv-qty-val">1</span>
+                        <button type="button" class="pv-step-btn" id="pv-qty-inc" aria-label="Increase quantity">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pv-row pv-total">
+                    <span>Islandwide delivery or local store pickup included</span>
+                  </div>
+                </div>
+
+                <div class="pv-methods mt-xs" role="radiogroup" aria-label="Customer payment method">
+                  <span class="pv-methods-label">How your customers can pay:</span>
+                  <button
+                    type="button"
+                    class="pv-method is-selected"
+                    role="radio"
+                    aria-checked="true"
+                    tabindex="0"
+                    data-method-name="Card or LANKAQR Pay"
+                  >
+                    <span class="pv-method-info">
+                      <span class="pv-radio" aria-hidden="true"></span>
+                      <span class="pv-method-name">Card or LANKAQR Pay</span>
+                    </span>
+                    <span class="pv-method-meta">Visa, Mastercard &amp; PayHere</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pv-method"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="-1"
+                    data-method-name="3 Easy Installments"
+                  >
+                    <span class="pv-method-info">
+                      <span class="pv-radio" aria-hidden="true"></span>
+                      <span class="pv-method-name">3 Easy Installments</span>
+                    </span>
+                    <span class="pv-method-meta">Split with Koko or Mintpay</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pv-method"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="-1"
+                    data-method-name="Cash on Delivery"
+                  >
+                    <span class="pv-method-info">
+                      <span class="pv-radio" aria-hidden="true"></span>
+                      <span class="pv-method-name">Cash on Delivery</span>
+                    </span>
+                    <span class="pv-method-meta">Pay courier on arrival</span>
+                  </button>
+                </div>
+
+                <div class="pv-summary-bar mt-xs" id="pv-checkout-summary" aria-live="polite">
+                  Sample cart: 1 &times; Ceylon Tea Gift Box &middot; Customer pays via Card or LANKAQR Pay
+                </div>
+
+                <button type="button" class="pv-action-btn mt-xs" id="pv-checkout-btn">
+                  Try placing sample order
+                </button>
+              </div>
+
+              <div class="pv-receipt" id="pv-store-receipt" hidden>
+                <div class="pv-receipt-badge">
+                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Sample order placed</span>
+                </div>
+                <strong class="pv-receipt-title">Your shop tracks stock and notifies you right away</strong>
+                <p class="pv-receipt-detail" id="pv-receipt-detail">1 &times; Ceylon Tea Gift Box &middot; Customer paid via Card or LANKAQR Pay &middot; Ready for courier dispatch</p>
+                <button type="button" class="pv-reset-btn" id="pv-store-reset">Try another option</button>
+              </div>
+            </div>
+            <div class="pv-foot">
+              <span>Local cards, installments &amp; COD</span>
+              <span>Simple order tracking</span>
+            </div>
+          </div>
+
+          <div id="pv-panel-book" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-book" hidden>
+            <div class="pv-body">
+              <div class="pv-live" id="pv-app-live">
+                <div class="pv-seg" role="group" aria-label="Choose session type">
+                  <button
+                    type="button"
+                    class="pv-seg-btn is-selected"
+                    id="pv-svc-consult"
+                    data-svc-name="1-on-1 Consultation · 30 mins"
+                    aria-pressed="true"
+                  >1-on-1 Consultation</button>
+                  <button
+                    type="button"
+                    class="pv-seg-btn"
+                    id="pv-svc-full"
+                    data-svc-name="Full Wellness Session · 60 mins"
+                    aria-pressed="false"
+                  >Full Wellness Session</button>
+                </div>
+
+                <div class="pv-order mt-xs">
+                  <div class="pv-order-head">
+                    <span>Wellness &amp; Care Studio</span>
+                    <span class="pv-tag-pill">Books 24/7</span>
+                  </div>
+                  <div class="pv-row">
+                    <span id="pv-app-svc-name">1-on-1 Consultation &middot; 30 mins</span>
+                  </div>
+                  <div class="pv-row pv-total">
+                    <span>Automatic customer confirmation &amp; reminder included</span>
+                  </div>
+                </div>
+
+                <div class="pv-methods mt-xs" role="radiogroup" aria-label="Available appointment times">
+                  <span class="pv-methods-label">Pick a sample appointment time:</span>
+                  <div class="pv-slots">
+                    <button
+                      type="button"
+                      class="pv-slot is-selected"
+                      role="radio"
+                      aria-checked="true"
+                      tabindex="0"
+                      data-slot-label="Today · 10:30 AM"
+                    >
+                      <strong>Today</strong>
+                      <span>10:30 AM</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="pv-slot"
+                      role="radio"
+                      aria-checked="false"
+                      tabindex="-1"
+                      data-slot-label="Tomorrow · 2:30 PM"
+                    >
+                      <strong>Tomorrow</strong>
+                      <span>2:30 PM</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="pv-slot"
+                      role="radio"
+                      aria-checked="false"
+                      tabindex="-1"
+                      data-slot-label="Saturday · 11:00 AM"
+                    >
+                      <strong>Saturday</strong>
+                      <span>11:00 AM</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pv-summary-bar mt-xs" id="pv-booking-summary" aria-live="polite">
+                  Chosen time: 1-on-1 Consultation &middot; 30 mins on Today &middot; 10:30 AM
+                </div>
+
+                <button type="button" class="pv-action-btn mt-xs" id="pv-book-btn">
+                  Try booking this time
+                </button>
+              </div>
+
+              <div class="pv-receipt" id="pv-app-receipt" hidden>
+                <div class="pv-receipt-badge">
+                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>Sample booking confirmed</span>
+                </div>
+                <strong class="pv-receipt-title">Customers reserve slots without back-and-forth calls</strong>
+                <p class="pv-receipt-detail" id="pv-book-receipt-detail">1-on-1 Consultation &middot; 30 mins saved for Today &middot; 10:30 AM</p>
+                <button type="button" class="pv-reset-btn" id="pv-book-reset">Pick another time</button>
+              </div>
+            </div>
+            <div class="pv-foot">
+              <span>Great for salons, clinics &amp; services</span>
+              <span>Saves phone time</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="svc-section alt" aria-labelledby="standards-heading">
       <div class="container">
         <h2 id="standards-heading">Included With Every Project</h2>
         <p>Every website architecture we deliver meets these baseline engineering standards:</p>
@@ -292,7 +665,7 @@
       </div>
     </section>
 
-    <section class="svc-cta-banner alt" aria-labelledby="cta-heading">
+    <section class="svc-cta-banner" aria-labelledby="cta-heading">
       <div class="container">
         <h2 id="cta-heading">Have a Project in Mind?</h2>
         <p>Tell us what you want to build and we'll recommend the cleanest architecture and timeline for your business.</p>
@@ -356,6 +729,7 @@
     </div>
   </footer>
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/core.js?v=5" defer></script>
+  <script src="/assets/js/core.js?v=6" defer></script>
+  <script src="/assets/js/demos.js?v=1" defer></script>
 </body>
 </html>

@@ -8,7 +8,6 @@
   const THEME_STORAGE_KEY = 'geenix-theme';
   const THEME_COLORS = { dark: '#060911', light: '#fafbfd' };
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const WHATSAPP_URL = 'https://wa.me/94718934434';
 
   const getSavedTheme = () => {
     try {
@@ -63,21 +62,29 @@
     }
   };
 
-  const createWhatsAppIcon = () => {
+  const createTriggerIcon = (name) => {
     const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'ico');
+    svg.setAttribute('class', name === 'x' ? 'ico cb-icon-close' : 'ico cb-icon-chat');
     svg.setAttribute('width', '18');
     svg.setAttribute('height', '18');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-width', '1.5');
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z');
-    svg.append(path);
+    if (name === 'x') {
+      const l1 = document.createElementNS(SVG_NS, 'path');
+      l1.setAttribute('d', 'M18 6 6 18');
+      const l2 = document.createElementNS(SVG_NS, 'path');
+      l2.setAttribute('d', 'm6 6 12 12');
+      svg.append(l1, l2);
+    } else {
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z');
+      svg.append(p);
+    }
     return svg;
   };
 
@@ -488,23 +495,55 @@
       revealEls.forEach((el) => el.classList.add('revealed'));
     }
 
-    /* Clean Direct WhatsApp Floating Button */
-    if (!document.body.classList.contains('error-page') && !$('#wa-float')) {
-      const waLink = document.createElement('a');
-      waLink.id = 'wa-float';
-      waLink.className = 'wa-float';
-      waLink.href = WHATSAPP_URL;
-      waLink.target = '_blank';
-      waLink.rel = 'noopener noreferrer';
-      waLink.setAttribute('aria-label', 'Chat with GEENIX on WhatsApp');
-      waLink.title = 'Chat on WhatsApp';
+    /* Lazy-Loaded Floating AI Concierge (GEENIX Concierge) */
+    let chatLoading = false;
+    const loadChat = (openWhenReady = false) => {
+      if (openWhenReady) window.__geenixOpenChatPending = true;
+      if (document.querySelector('script[src*="/assets/js/chatbot.js"]')) {
+        if (openWhenReady) {
+          setTimeout(() => window.dispatchEvent(new CustomEvent('geenix:open-chat')), 0);
+        }
+        return;
+      }
+      if (chatLoading) return;
+      chatLoading = true;
 
-      const lbl = document.createElement('span');
-      lbl.className = 'wa-float-lbl';
-      lbl.textContent = 'WhatsApp';
+      if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
+        const stylesheet = document.createElement('link');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.href = '/assets/css/chatbot.css?v=3';
+        document.head.appendChild(stylesheet);
+      }
 
-      waLink.append(createWhatsAppIcon(), lbl);
-      document.body.append(waLink);
+      const script = document.createElement('script');
+      script.src = '/assets/js/chatbot.js?v=4';
+      script.defer = true;
+      document.body.appendChild(script);
+    };
+    window.__geenixLoadChat = loadChat;
+
+    if (!document.body.classList.contains('error-page') && !$('#chatbot-trigger')) {
+      const trigger = document.createElement('button');
+      trigger.className = 'chatbot-trigger';
+      trigger.id = 'chatbot-trigger';
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', 'Open GEENIX assistant');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', 'chatbot-window');
+      trigger.title = 'Ask GEENIX Concierge';
+
+      const badge = document.createElement('span');
+      badge.className = 'chatbot-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      trigger.append(createTriggerIcon('message-square'), createTriggerIcon('x'), badge);
+      document.body.append(trigger);
+
+      setTimeout(() => trigger.classList.add('show'), 450);
+      trigger.addEventListener('pointerenter', () => loadChat(false), { once: true });
+      trigger.addEventListener('focus', () => loadChat(false), { once: true });
+      trigger.addEventListener('click', () => {
+        if (!trigger.dataset.ready) loadChat(true);
+      });
     }
   });
 })();
