@@ -8,6 +8,7 @@
   const THEME_STORAGE_KEY = 'geenix-theme';
   const THEME_COLORS = { dark: '#060911', light: '#fafbfd' };
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const WHATSAPP_URL = 'https://wa.me/94718934434';
 
   const getSavedTheme = () => {
     try {
@@ -62,29 +63,21 @@
     }
   };
 
-  const createTriggerIcon = (name) => {
+  const createWhatsAppIcon = () => {
     const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', name === 'x' ? 'ico cb-icon-close' : 'ico cb-icon-chat');
+    svg.setAttribute('class', 'ico');
     svg.setAttribute('width', '18');
     svg.setAttribute('height', '18');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-width', '1.8');
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
-    if (name === 'x') {
-      const l1 = document.createElementNS(SVG_NS, 'path');
-      l1.setAttribute('d', 'M18 6 6 18');
-      const l2 = document.createElementNS(SVG_NS, 'path');
-      l2.setAttribute('d', 'm6 6 12 12');
-      svg.append(l1, l2);
-    } else {
-      const p = document.createElementNS(SVG_NS, 'path');
-      p.setAttribute('d', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z');
-      svg.append(p);
-    }
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z');
+    svg.append(path);
     return svg;
   };
 
@@ -119,19 +112,17 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = $('#hdr');
     const themeToggle = $('#theme-toggle');
-    const cmdTrigger = $('#cmd-trigger');
     const navToggle = $('#nav-toggle');
     const navList = $('#nav-list');
     const mainEl = $('#main');
     const footerEl = $('footer');
     const btt = $('#btt');
     const fyear = $('#fyear');
-    const navHashLinks = $$('.nl[href^="#"]');
     const sections = $$('section[id]');
 
     const HDR_OFFSET = 80;
     const SCROLL_GLASS = 36;
-    const SCROLL_BTT = 340;
+    const SCROLL_BTT = 700;
     const isInnerScrolledHeader = hdr?.classList.contains('scrolled') && !sections.some((s) => s.id === 'home');
 
     /* Legacy #estimator hash redirect to #finder */
@@ -243,83 +234,11 @@
     };
     window.__geenixScrollTo = scrollToElement;
 
-    /* OS-Aware Shortcut Keycap */
-    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
-    $$('.cmd-kbd').forEach((el) => { el.textContent = isApple ? '⌘K' : 'Ctrl K'; });
-
-    /* On-Demand Command Palette Loader */
-    let cmdLoading = false;
-    const loadCmd = (openWhenReady = false) => {
-      if (openWhenReady) window.__geenixOpenCmdPending = true;
-      if (window.__geenixCmd) {
-        if (openWhenReady) window.__geenixCmd.open();
-        return;
-      }
-      if (cmdLoading) return;
-      cmdLoading = true;
-
-      if (!document.querySelector('link[href*="/assets/css/command.css"]')) {
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = '/assets/css/command.css?v=2';
-        document.head.appendChild(css);
-      }
-
-      const js = document.createElement('script');
-      js.src = '/assets/js/command.js?v=3';
-      js.defer = true;
-      document.body.appendChild(js);
-    };
-    window.__geenixLoadCmd = loadCmd;
-
-    if (cmdTrigger) {
-      cmdTrigger.addEventListener('pointerenter', () => loadCmd(false), { once: true });
-      cmdTrigger.addEventListener('focus', () => loadCmd(false), { once: true });
-      cmdTrigger.addEventListener('click', () => {
-        window.__geenixCloseNav?.();
-        if (window.__geenixCmd) window.__geenixCmd.open();
-        else loadCmd(true);
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && key === 'k') {
-        e.preventDefault();
-        window.__geenixCloseNav?.();
-        if (window.__geenixCmd) window.__geenixCmd.toggle();
-        else loadCmd(true);
-        return;
-      }
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const tag = document.activeElement?.tagName;
-        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
-        if (!isTyping) {
-          e.preventDefault();
-          if (window.__geenixCmd) window.__geenixCmd.open();
-          else loadCmd(true);
-        }
-      }
-    });
-
-    /* Header Scroll State & Scroll-Spy */
+    /* Header Scroll State & Back-to-Top */
     const handleScroll = rafThrottle(() => {
       const y = window.scrollY;
       if (hdr && !isInnerScrolledHeader) hdr.classList.toggle('scrolled', y > SCROLL_GLASS);
-      btt?.classList.toggle('show', y > SCROLL_BTT);
-
-      if (navHashLinks.length && sections.length) {
-        let currentId = sections[0]?.id || '';
-        for (const section of sections) {
-          if (y >= section.offsetTop - HDR_OFFSET - 32) currentId = section.id;
-        }
-        for (const link of navHashLinks) {
-          const isActive = link.getAttribute('href') === `#${currentId}`;
-          link.classList.toggle('active', isActive);
-          if (isActive) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        }
-      }
+      if (btt) btt.classList.toggle('show', y > SCROLL_BTT);
     });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -569,55 +488,23 @@
       revealEls.forEach((el) => el.classList.add('revealed'));
     }
 
-    /* Zero-Cost Concierge Trigger & On-Demand Script Loader */
-    let chatLoading = false;
-    const loadChat = (openWhenReady = false) => {
-      if (openWhenReady) window.__geenixOpenChatPending = true;
-      if (document.querySelector('script[src*="/assets/js/chatbot.js"]')) {
-        if (openWhenReady) {
-          setTimeout(() => window.dispatchEvent(new CustomEvent('geenix:open-chat')), 0);
-        }
-        return;
-      }
-      if (chatLoading) return;
-      chatLoading = true;
+    /* Clean Direct WhatsApp Floating Button */
+    if (!document.body.classList.contains('error-page') && !$('#wa-float')) {
+      const waLink = document.createElement('a');
+      waLink.id = 'wa-float';
+      waLink.className = 'wa-float';
+      waLink.href = WHATSAPP_URL;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.setAttribute('aria-label', 'Chat with GEENIX on WhatsApp');
+      waLink.title = 'Chat on WhatsApp';
 
-      if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
-        const stylesheet = document.createElement('link');
-        stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/assets/css/chatbot.css?v=2';
-        document.head.appendChild(stylesheet);
-      }
+      const lbl = document.createElement('span');
+      lbl.className = 'wa-float-lbl';
+      lbl.textContent = 'WhatsApp';
 
-      const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=3';
-      script.defer = true;
-      document.body.appendChild(script);
-    };
-    window.__geenixLoadChat = loadChat;
-
-    if (!document.body.classList.contains('error-page')) {
-      const trigger = document.createElement('button');
-      trigger.className = 'chatbot-trigger';
-      trigger.id = 'chatbot-trigger';
-      trigger.type = 'button';
-      trigger.setAttribute('aria-label', 'Open GEENIX assistant');
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.setAttribute('aria-controls', 'chatbot-window');
-      trigger.title = 'Ask GEENIX Concierge';
-
-      const badge = document.createElement('span');
-      badge.className = 'chatbot-badge';
-      badge.setAttribute('aria-hidden', 'true');
-      trigger.append(createTriggerIcon('message-square'), createTriggerIcon('x'), badge);
-      document.body.append(trigger);
-
-      setTimeout(() => trigger.classList.add('show'), 900);
-      trigger.addEventListener('pointerenter', () => loadChat(false), { once: true });
-      trigger.addEventListener('focus', () => loadChat(false), { once: true });
-      trigger.addEventListener('click', () => {
-        if (!trigger.dataset.ready) loadChat(true);
-      });
+      waLink.append(createWhatsAppIcon(), lbl);
+      document.body.append(waLink);
     }
   });
 })();

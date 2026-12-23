@@ -55,10 +55,10 @@
 
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/images/hero-architecture.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/core.css?v=4">
-  <link rel="stylesheet" href="/assets/css/home.css?v=3">
-  <link rel="stylesheet" href="/assets/css/interactive.css?v=2">
+  <link rel="preload" as="image" href="/images/portfolio-business.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/css/core.css?v=5">
+  <link rel="stylesheet" href="/assets/css/home.css?v=4">
+  <link rel="stylesheet" href="/assets/css/interactive.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -298,7 +298,8 @@
         >
         <img
           src="/images/logo-horizontal-light.webp?v=2"
-          alt="" aria-hidden="true"
+          alt=""
+          aria-hidden="true"
           width="154"
           height="33"
           loading="eager"
@@ -311,51 +312,20 @@
       <div class="nav-actions">
         <nav aria-label="Primary navigation">
           <ul class="nav-list" id="nav-list">
-            <li><a href="/"          class="nl active" aria-current="page">Home</a></li>
             <li><a href="/services/" class="nl">Services</a></li>
             <li><a href="/portfolio/" class="nl">Portfolio</a></li>
-            <li><a href="/about/"    class="nl">About</a></li>
-            <li><a href="/blog/"     class="nl">Guides</a></li>
-            <li><a href="/faq/"      class="nl">FAQ</a></li>
-            <li><a href="#contact"   class="nl nl-cta">Start a Project</a></li>
+            <li><a href="/about/" class="nl">About</a></li>
+            <li><a href="/faq/" class="nl">FAQ</a></li>
+            <li><a href="#contact" class="nl nl-cta">Start a Project</a></li>
           </ul>
         </nav>
-        <button
-          class="cmd-trigger"
-          id="cmd-trigger"
-          type="button"
-          aria-label="Quick search"
-          title="Quick find (Ctrl+K)"
-        >
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <span class="cmd-trigger-lbl">Search</span>
-          <span class="cmd-kbd" aria-hidden="true">⌘K</span>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Switch to light theme"
-          aria-pressed="false"
-          title="Switch to light theme"
-        >
-          <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-          </svg>
-          <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-label="Open navigation menu"
-          aria-controls="nav-list"
-        >
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation menu" aria-controls="nav-list">
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
           <span class="bar" aria-hidden="true"></span>
@@ -365,1085 +335,306 @@
   </header>
 
   <main id="main" tabindex="-1">
-
-    <!-- 01. HERO SECTION -->
     <section id="home" class="hero" aria-labelledby="hero-heading">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="hero-status">
+          <div class="hero-status">
             <span class="hero-live-dot" aria-hidden="true"></span>
-            <span>Sri Lanka &middot; <span class="js-colombo-status">Open Mon–Sat</span></span>
-          </p>
-          <h1 id="hero-heading">
-            Modern Websites That <span class="hl">Grow Your Business.</span>
-          </h1>
-          <p class="hero-p">
-            We design and build fast business websites, online shops, and booking systems. See your design before we build, launch fast on mobile, and keep 100% ownership.
-          </p>
+            <span>Sri Lanka &middot; <span class="js-colombo-status">Open today &middot; Replies within 24h</span></span>
+          </div>
+          <h1 id="hero-heading">Modern Websites That <span class="hl">Grow Your Business.</span></h1>
+          <p class="hero-p">We design and build fast business websites, online shops, and booking systems. See your design before we build, launch fast on mobile, and keep 100% ownership.</p>
           <div class="hero-btns">
-            <a href="#contact" class="btn btn-ice">
-              Start a Project
-              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-              </svg>
-            </a>
-            <a href="#demos" class="btn btn-ghost">Try Live Examples</a>
-          </div>
-        </div>
-
-        <aside class="hero-stage" aria-label="GEENIX engineering architecture overview">
-          <div class="hero-stage-card">
-            <div class="stage-bar">
-              <div class="stage-brand">
-                <img src="/images/logo-96.webp?v=2" alt="" width="20" height="20" decoding="async">
-                <span>GEENIX · FUTURE. BUILT.</span>
-              </div>
-              <span class="stage-pill">Sri Lanka &amp; Global</span>
-            </div>
-            <div class="stage-body">
-              <div class="stage-visual-wrap">
-                <img
-                  src="/images/hero-architecture.webp"
-                  alt="GEENIX abstract 3D dark obsidian glass and electric cyan architectural ribbon symbolizing modern web engineering"
-                  width="1200"
-                  height="900"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  class="stage-visual-img"
-                >
-                <div class="stage-visual-overlay">
-                  <span class="stage-visual-tag">Responsive Digital Architecture</span>
-                  <span class="stage-visual-meta">Preview &rarr; Approve &rarr; Launch</span>
-                </div>
-              </div>
-            </div>
-            <div class="stage-foot">
-              <span>Zero bloat &middot; Clean Google SEO foundation</span>
-              <a href="#demos" class="stage-foot-link">
-                Try live demos
-                <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 02. TRUST INDICATORS -->
-    <div class="tech-ribbon" aria-label="Verified GEENIX studio guarantees">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <span class="trust-ico" aria-hidden="true">
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-          </span>
-          <div>
-            <strong>Visual Design Preview</strong>
-            <span>Approve layouts before build begins</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-ico" aria-hidden="true">
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </span>
-          <div>
-            <strong>Built for Mobile Speed</strong>
-            <span>Fast loading on 4G mobile data</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-ico" aria-hidden="true">
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-          </span>
-          <div>
-            <strong>Local &amp; Global Payments</strong>
-            <span>PayHere, WebXpay, Koko &amp; Stripe</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-ico" aria-hidden="true">
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <div>
-            <strong>100% Client Ownership</strong>
-            <span>Zero lock-in, full code &amp; domain</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03. SERVICES OVERVIEW -->
-    <section id="services" class="sec" aria-labelledby="services-heading">
-      <div class="container">
-        <header class="sec-hd js-reveal">
-          <h2 id="services-heading">What We Build for Your Business</h2>
-          <p>Simple, fast websites and online shops designed to bring you more calls, WhatsApp messages, and orders.</p>
-        </header>
-
-        <div class="svc-featured" role="list">
-          <article class="svc-card js-reveal" role="listitem">
-            <div class="svc-card-top">
-              <span class="icon-box" aria-hidden="true">
-                <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <span class="svc-tag">Company Sites &middot; 1–3 weeks</span>
-            </div>
-            <h3><a href="/services/web-development/">Business Websites</a></h3>
-            <p>Authoritative websites for companies, clinics, hospitality brands, and service firms - crafted to build trust instantly on phones and convert visitors into inquiries.</p>
-            <ul class="svc-checks">
-              <li>Mobile-first layouts tested on real devices</li>
-              <li>One-tap WhatsApp, phone &amp; quote actions</li>
-              <li>Clean WordPress or custom HTML updates</li>
-            </ul>
-            <div class="svc-links">
-              <a href="/services/web-development/">
-                Custom Websites
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="/services/wordpress-development/">
-                WordPress
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="svc-card svc-card-featured js-reveal" role="listitem">
-            <div class="svc-card-top">
-              <span class="icon-box" aria-hidden="true">
-                <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              </span>
-              <span class="svc-tag">E-Commerce &middot; 3–6 weeks</span>
-            </div>
-            <h3><a href="/services/woocommerce-development/">Online Shops (WooCommerce)</a></h3>
-            <p>High-converting online stores engineered for Sri Lankan and overseas buyers with PayHere, WebXpay, Genie, Koko, Mintpay, Stripe, and Cash on Delivery.</p>
-            <ul class="svc-checks">
-              <li>Card, LANKAQR, 3-installment &amp; COD checkout</li>
-              <li>Islandwide courier rates &amp; order tracking</li>
-              <li>Simple stock management for your staff</li>
-            </ul>
-            <div class="svc-links">
-              <a href="/services/woocommerce-development/">
-                Explore Online Shops
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="svc-card js-reveal" role="listitem">
-            <div class="svc-card-top">
-              <span class="icon-box" aria-hidden="true">
-                <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-              </span>
-              <span class="svc-tag">Web Apps &middot; 3–6 weeks</span>
-            </div>
-            <h3><a href="/services/nextjs-development/">Booking &amp; Web Apps</a></h3>
-            <p>Custom React and Next.js applications - appointment booking systems, client portals, and operational dashboards built for sub-second interaction speed.</p>
-            <ul class="svc-checks">
-              <li>24/7 appointment &amp; slot booking engines</li>
-              <li>Automated email confirmations &amp; alerts</li>
-              <li>Scalable dashboards &amp; API integrations</li>
-            </ul>
-            <div class="svc-links">
-              <a href="/services/nextjs-development/">
-                Next.js Sites
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="/services/react-development/">
-                React Apps
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="svc-secondary" role="list">
-          <a href="/services/ui-ux-design/" class="svc-mini js-reveal" role="listitem">
-            <div class="svc-mini-head">
-              <div class="svc-mini-title-wrap">
-                <span class="icon-box" aria-hidden="true">
-                  <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                </span>
-                <h3>UI/UX &amp; Website Redesigns</h3>
-              </div>
-              <svg class="ico svc-mini-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-            <p>Interactive Figma screen previews and design systems so you approve the full visual direction before coding begins.</p>
-          </a>
-
-          <a href="/services/seo-services/" class="svc-mini js-reveal" role="listitem">
-            <div class="svc-mini-head">
-              <div class="svc-mini-title-wrap">
-                <span class="icon-box" aria-hidden="true">
-                  <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                </span>
-                <h3>Technical &amp; Local SEO</h3>
-              </div>
-              <svg class="ico svc-mini-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-            <p>Clean semantic structure, Schema.org data, and Sri Lankan &amp; global keyword optimization to attract high-intent Google buyers.</p>
-          </a>
-
-          <a href="/services/website-performance/" class="svc-mini js-reveal" role="listitem">
-            <div class="svc-mini-head">
-              <div class="svc-mini-title-wrap">
-                <span class="icon-box" aria-hidden="true">
-                  <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </span>
-                <h3>Speed &amp; Core Web Vitals</h3>
-              </div>
-              <svg class="ico svc-mini-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-            <p>Eliminate heavy scripts, unoptimized imagery, and slow templates so your site opens rapidly on mobile data connections.</p>
-          </a>
-        </div>
-
-        <div class="svc-all-wrap js-reveal">
-          <a href="/services/" class="btn btn-ghost">
-            Explore All 8 Services
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="#finder" class="btn btn-ghost">Open Website Planner</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. FEATURED PORTFOLIO SHOWCASE -->
-    <section id="portfolio" class="sec sec-alt" aria-labelledby="portfolio-heading">
-      <div class="container">
-        <header class="sec-hd js-reveal">
-          <h2 id="portfolio-heading">Websites &amp; Systems We Build</h2>
-          <p>Every website is custom-designed for phones first, easy for your staff to update, and built to load fast.</p>
-        </header>
-
-        <div class="port-grid" role="list">
-          <article class="port-card port-wide js-reveal" role="listitem">
-            <div class="port-visual">
-              <img
-                src="/images/portfolio-business.webp"
-                alt="Dark-mode corporate and clinic website architecture displayed across desktop and mobile devices"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
-                class="port-visual-img"
-              >
-              <span class="port-visual-badge">Mobile First</span>
-            </div>
-            <div class="port-meta">
-              <span>Business Websites</span>
-              <span class="port-time">1–3 weeks</span>
-            </div>
-            <h3>Corporate, Clinic &amp; Hospitality Websites</h3>
-            <p>Clean, high-trust digital flagships designed around your customer journey so visitors immediately grasp your value and reach your team on WhatsApp or phone.</p>
-            <div class="port-specs">
-              <span>Design preview first &middot; Easy editing &middot; SEO ready</span>
-              <a href="/services/web-development/" class="port-link">Details &rarr;</a>
-            </div>
-          </article>
-
-          <article class="port-card port-narrow js-reveal" role="listitem">
-            <div class="port-visual">
-              <img
-                src="/images/portfolio-uiux.webp"
-                alt="Futuristic modular UI/UX design system and campaign landing architecture with cyan and royal blue accents"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
-                class="port-visual-img"
-              >
-              <span class="port-visual-badge">Figma Prototype</span>
-            </div>
-            <div class="port-meta">
-              <span>Campaign &amp; UI/UX Design</span>
-              <span class="port-time">1–2 weeks</span>
-            </div>
-            <h3>Campaign &amp; Product Launch Pages</h3>
-            <p>Dedicated landing experiences engineered for paid campaigns and product launches with sharp visual hierarchy and direct lead capture.</p>
-            <div class="port-specs">
-              <span>Figma prototype &middot; Fast mobile load</span>
-              <a href="/services/ui-ux-design/" class="port-link">Details &rarr;</a>
-            </div>
-          </article>
-
-          <article class="port-card port-narrow js-reveal" role="listitem">
-            <div class="port-visual">
-              <img
-                src="/images/portfolio-ecommerce.webp"
-                alt="Dark-mode Sri Lanka WooCommerce online storefront showcase on desktop and mobile with streamlined checkout"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
-                class="port-visual-img"
-              >
-              <span class="port-visual-badge">PayHere · Koko · COD</span>
-            </div>
-            <div class="port-meta">
-              <span>Online Stores</span>
-              <span class="port-time">3–6 weeks</span>
-            </div>
-            <h3>WooCommerce &amp; Custom Retail Stores</h3>
-            <p>Full-featured online shops built for fast product filtering on phones, trusted Sri Lankan payment gateways, and streamlined courier fulfillment.</p>
-            <div class="port-specs">
-              <span>Stock alerts &middot; Local cards &amp; COD</span>
-              <a href="/services/woocommerce-development/" class="port-link">Details &rarr;</a>
-            </div>
-          </article>
-
-          <article class="port-card port-wide js-reveal" role="listitem">
-            <div class="port-visual">
-              <img
-                src="/images/portfolio-webapp.webp"
-                alt="Interactive React and Next.js booking platform and analytics dashboard interface in dark navy and electric cyan"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
-                class="port-visual-img"
-              >
-              <span class="port-visual-badge">Live Scheduling</span>
-            </div>
-            <div class="port-meta">
-              <span>Custom Web Apps</span>
-              <span class="port-time">3–6 weeks</span>
-            </div>
-            <h3>Booking Platforms &amp; Customer Portals</h3>
-            <p>Interactive React and Next.js systems that let clients reserve appointments, manage accounts, and track orders without manual spreadsheets.</p>
-            <div class="port-specs">
-              <span>React &amp; Next.js &middot; Online schedule &amp; staff views</span>
-              <a href="/services/react-development/" class="port-link">Details &rarr;</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="svc-all-wrap js-reveal">
-          <a href="/portfolio/" class="btn btn-ghost">
-            Explore Full Portfolio
-            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. INTERACTIVE WEBSITE DEMONSTRATIONS -->
-    <section id="demos" class="sec" aria-labelledby="demos-heading">
-      <div class="container demo-grid">
-        <div class="demo-context js-reveal">
-          <h2 id="demos-heading">Try a Live Interactive Example</h2>
-          <p>Switch tabs in the interactive preview to test how a GEENIX business website, online store checkout, and 24/7 appointment booking system feel for your customers.</p>
-          <div class="demo-highlights">
-            <div class="demo-hi-item">
-              <span class="trust-ico" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-              </span>
-              <div>
-                <strong>Business Website (serendibdental.lk)</strong>
-                <span>Switch services and test an instant client inquiry flow.</span>
-              </div>
-            </div>
-            <div class="demo-hi-item">
-              <span class="trust-ico" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              </span>
-              <div>
-                <strong>Online Shop (ceylonspice.lk)</strong>
-                <span>Adjust quantities, choose PayHere, Koko, or COD, and place a sample order.</span>
-              </div>
-            </div>
-            <div class="demo-hi-item">
-              <span class="trust-ico" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              </span>
-              <div>
-                <strong>Booking Portal (lankawellness.lk)</strong>
-                <span>Select session duration, pick a time slot, and confirm an instant booking.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="hero-preview js-reveal" aria-label="Try interactive sample websites built by GEENIX">
-          <div class="pv-bar">
-            <div class="pv-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="pv-tabs" role="tablist" aria-label="Choose a sample website to try">
-              <button
-                type="button"
-                class="pv-tab"
-                id="pv-tab-biz"
-                role="tab"
-                aria-selected="true"
-                aria-controls="pv-panel-biz"
-                tabindex="0"
-                data-badge="Live sample - tap to try"
-                data-url="serendibdental.lk"
-              >Business site</button>
-              <button
-                type="button"
-                class="pv-tab"
-                id="pv-tab-shop"
-                role="tab"
-                aria-selected="false"
-                aria-controls="pv-panel-shop"
-                tabindex="-1"
-                data-badge="Live sample - tap to try"
-                data-url="ceylonspice.lk"
-              >Online shop</button>
-              <button
-                type="button"
-                class="pv-tab"
-                id="pv-tab-book"
-                role="tab"
-                aria-selected="false"
-                aria-controls="pv-panel-book"
-                tabindex="-1"
-                data-badge="Live sample - tap to try"
-                data-url="lankawellness.lk"
-              >Booking page</button>
-            </div>
-            <span class="pv-try-badge">
-              <span class="pv-dot" aria-hidden="true"></span>
-              <span id="pv-badge-text">Live sample - tap to try</span>
-            </span>
-          </div>
-          <div class="pv-urlbar">
-            <span class="pv-url">
-              <svg class="ico pv-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span id="pv-url-text">serendibdental.lk</span>
-            </span>
-            <span>Interactive sample</span>
-          </div>
-
-          <!-- Sample 1: Business Site -->
-          <div id="pv-panel-biz" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-biz">
-            <div class="pv-body">
-              <div class="pv-live" id="pv-biz-live">
-                <div class="pv-mini-hero">
-                  <div class="pv-order-head">
-                    <span>Serendib Dental &amp; Family Care &middot; Sri Lanka</span>
-                    <span class="pv-tag-pill">Mobile friendly</span>
-                  </div>
-                  <div class="pv-row">
-                    <strong id="pv-biz-title">General Checkups &amp; Family Care</strong>
-                  </div>
-                  <p class="pv-card-note" id="pv-biz-desc">
-                    Friendly routine checkups, cleanings, and clear treatment advice for adults and children across Sri Lanka.
-                  </p>
-                </div>
-
-                <div class="pv-methods mt-xs">
-                  <span class="pv-methods-label">Tap a service tab as a customer would:</span>
-                  <div class="pv-seg pv-seg-3" role="group" aria-label="Sample business services">
-                    <button
-                      type="button"
-                      class="pv-seg-btn is-selected"
-                      id="pv-biz-general"
-                      data-biz-title="General Checkups &amp; Family Care"
-                      data-biz-desc="Friendly routine checkups, cleanings, and clear treatment advice for adults and children across Sri Lanka."
-                      data-biz-summary="Selected: General Care · Visitors can message you on WhatsApp or email in one tap"
-                      aria-pressed="true"
-                    >General care</button>
-                    <button
-                      type="button"
-                      class="pv-seg-btn"
-                      id="pv-biz-cosmetic"
-                      data-biz-title="Smile Care &amp; Aligners"
-                      data-biz-desc="Natural-looking whitening and gentle teeth alignment explained clearly before anyone books."
-                      data-biz-summary="Selected: Cosmetic Care · Clear before-and-after info builds customer confidence"
-                      aria-pressed="false"
-                    >Cosmetic care</button>
-                    <button
-                      type="button"
-                      class="pv-seg-btn"
-                      id="pv-biz-urgent"
-                      data-biz-title="Same-Day Urgent Care"
-                      data-biz-desc="Priority appointments for sudden tooth pain - easy directions and one-tap calling on mobile."
-                      data-biz-summary="Selected: Urgent Visit · Direct Call &amp; WhatsApp buttons stay easy to reach"
-                      aria-pressed="false"
-                    >Urgent visit</button>
-                  </div>
-                </div>
-
-                <div class="pv-summary-bar mt-xs" id="pv-biz-summary" aria-live="polite">
-                  Selected: General Care &middot; Visitors can message you on WhatsApp or email in one tap
-                </div>
-
-                <button type="button" class="pv-action-btn mt-xs" id="pv-biz-btn">
-                  Try “Send quick message”
-                </button>
-              </div>
-
-              <div class="pv-receipt" id="pv-biz-receipt" hidden>
-                <div class="pv-receipt-badge">
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span>Sample customer message sent</span>
-                </div>
-                <strong class="pv-receipt-title">Inquiries arrive straight on your WhatsApp or email</strong>
-                <p class="pv-receipt-detail" id="pv-biz-receipt-detail">Visitors see what you offer, trust your business, and reach out right from their phone without hunting for a number.</p>
-                <button type="button" class="pv-reset-btn" id="pv-biz-reset">Back to sample site</button>
-              </div>
-            </div>
-            <div class="pv-foot">
-              <span>Built for phones &amp; computers</span>
-              <span>Easy to edit yourself</span>
-            </div>
-          </div>
-
-          <!-- Sample 2: Online Shop -->
-          <div id="pv-panel-shop" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-shop" hidden>
-            <div class="pv-body">
-              <div class="pv-live" id="pv-store-live">
-                <div class="pv-seg" role="group" aria-label="Choose sample product">
-                  <button
-                    type="button"
-                    class="pv-seg-btn is-selected"
-                    data-shop-item="Ceylon Tea Gift Box"
-                    aria-pressed="true"
-                  >Ceylon Tea Gift Box</button>
-                  <button
-                    type="button"
-                    class="pv-seg-btn"
-                    data-shop-item="Cinnamon Care Set"
-                    aria-pressed="false"
-                  >Cinnamon Care Set</button>
-                </div>
-
-                <div class="pv-order mt-xs">
-                  <div class="pv-order-head">
-                    <span>Ceylon Spice &amp; Gift Co.</span>
-                    <span class="pv-tag-pill">Open 24/7</span>
-                  </div>
-                  <div class="pv-row pv-row-ctrl">
-                    <span id="pv-shop-item-name">Ceylon Tea Gift Box</span>
-                    <div class="pv-row-actions">
-                      <div class="pv-stepper" role="group" aria-label="Item quantity">
-                        <button type="button" class="pv-step-btn" id="pv-qty-dec" aria-label="Decrease quantity" disabled>-</button>
-                        <span class="pv-qty" id="pv-qty-val">1</span>
-                        <button type="button" class="pv-step-btn" id="pv-qty-inc" aria-label="Increase quantity">+</button>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="pv-row pv-total">
-                    <span>Islandwide delivery or local store pickup included</span>
-                  </div>
-                </div>
-
-                <div class="pv-methods mt-xs" role="radiogroup" aria-label="Customer payment method">
-                  <span class="pv-methods-label">How your customers can pay:</span>
-                  <button
-                    type="button"
-                    class="pv-method is-selected"
-                    role="radio"
-                    aria-checked="true"
-                    tabindex="0"
-                    data-method-name="Card or LANKAQR Pay"
-                  >
-                    <span class="pv-method-info">
-                      <span class="pv-radio" aria-hidden="true"></span>
-                      <span class="pv-method-name">Card or LANKAQR Pay</span>
-                    </span>
-                    <span class="pv-method-meta">Visa, Mastercard &amp; PayHere</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="pv-method"
-                    role="radio"
-                    aria-checked="false"
-                    tabindex="-1"
-                    data-method-name="3 Easy Installments"
-                  >
-                    <span class="pv-method-info">
-                      <span class="pv-radio" aria-hidden="true"></span>
-                      <span class="pv-method-name">3 Easy Installments</span>
-                    </span>
-                    <span class="pv-method-meta">Split with Koko or Mintpay</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="pv-method"
-                    role="radio"
-                    aria-checked="false"
-                    tabindex="-1"
-                    data-method-name="Cash on Delivery"
-                  >
-                    <span class="pv-method-info">
-                      <span class="pv-radio" aria-hidden="true"></span>
-                      <span class="pv-method-name">Cash on Delivery</span>
-                    </span>
-                    <span class="pv-method-meta">Pay courier on arrival</span>
-                  </button>
-                </div>
-
-                <div class="pv-summary-bar mt-xs" id="pv-checkout-summary" aria-live="polite">
-                  Sample cart: 1 &times; Ceylon Tea Gift Box &middot; Customer pays via Card or LANKAQR Pay
-                </div>
-
-                <button type="button" class="pv-action-btn mt-xs" id="pv-checkout-btn">
-                  Try placing sample order
-                </button>
-              </div>
-
-              <div class="pv-receipt" id="pv-store-receipt" hidden>
-                <div class="pv-receipt-badge">
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span>Sample order placed</span>
-                </div>
-                <strong class="pv-receipt-title">Your shop tracks stock and notifies you right away</strong>
-                <p class="pv-receipt-detail" id="pv-receipt-detail">1 &times; Ceylon Tea Gift Box &middot; Customer paid via Card or LANKAQR Pay &middot; Ready for courier dispatch</p>
-                <button type="button" class="pv-reset-btn" id="pv-store-reset">Try another option</button>
-              </div>
-            </div>
-            <div class="pv-foot">
-              <span>Local cards, installments &amp; COD</span>
-              <span>Simple order tracking</span>
-            </div>
-          </div>
-
-          <!-- Sample 3: Booking Page -->
-          <div id="pv-panel-book" class="pv-panel" role="tabpanel" aria-labelledby="pv-tab-book" hidden>
-            <div class="pv-body">
-              <div class="pv-live" id="pv-app-live">
-                <div class="pv-seg" role="group" aria-label="Choose session type">
-                  <button
-                    type="button"
-                    class="pv-seg-btn is-selected"
-                    id="pv-svc-consult"
-                    data-svc-name="1-on-1 Consultation · 30 mins"
-                    aria-pressed="true"
-                  >1-on-1 Consultation</button>
-                  <button
-                    type="button"
-                    class="pv-seg-btn"
-                    id="pv-svc-full"
-                    data-svc-name="Full Wellness Session · 60 mins"
-                    aria-pressed="false"
-                  >Full Wellness Session</button>
-                </div>
-
-                <div class="pv-order mt-xs">
-                  <div class="pv-order-head">
-                    <span>Lanka Wellness Studio</span>
-                    <span class="pv-tag-pill">Books 24/7</span>
-                  </div>
-                  <div class="pv-row">
-                    <span id="pv-app-svc-name">1-on-1 Consultation &middot; 30 mins</span>
-                  </div>
-                  <div class="pv-row pv-total">
-                    <span>Automatic customer confirmation &amp; reminder included</span>
-                  </div>
-                </div>
-
-                <div class="pv-methods mt-xs" role="radiogroup" aria-label="Available appointment times">
-                  <span class="pv-methods-label">Pick a sample appointment time:</span>
-                  <div class="pv-slots">
-                    <button
-                      type="button"
-                      class="pv-slot is-selected"
-                      role="radio"
-                      aria-checked="true"
-                      tabindex="0"
-                      data-slot-label="Today · 10:30 AM"
-                    >
-                      <strong>Today</strong>
-                      <span>10:30 AM</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="pv-slot"
-                      role="radio"
-                      aria-checked="false"
-                      tabindex="-1"
-                      data-slot-label="Tomorrow · 2:30 PM"
-                    >
-                      <strong>Tomorrow</strong>
-                      <span>2:30 PM</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="pv-slot"
-                      role="radio"
-                      aria-checked="false"
-                      tabindex="-1"
-                      data-slot-label="Saturday · 11:00 AM"
-                    >
-                      <strong>Saturday</strong>
-                      <span>11:00 AM</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="pv-summary-bar mt-xs" id="pv-booking-summary" aria-live="polite">
-                  Chosen time: 1-on-1 Consultation &middot; 30 mins on Today &middot; 10:30 AM
-                </div>
-
-                <button type="button" class="pv-action-btn mt-xs" id="pv-book-btn">
-                  Try booking this time
-                </button>
-              </div>
-
-              <div class="pv-receipt" id="pv-app-receipt" hidden>
-                <div class="pv-receipt-badge">
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span>Sample booking confirmed</span>
-                </div>
-                <strong class="pv-receipt-title">Customers reserve slots without back-and-forth calls</strong>
-                <p class="pv-receipt-detail" id="pv-book-receipt-detail">1-on-1 Consultation &middot; 30 mins saved for Today &middot; 10:30 AM</p>
-                <button type="button" class="pv-reset-btn" id="pv-book-reset">Pick another time</button>
-              </div>
-            </div>
-            <div class="pv-foot">
-              <span>Great for salons, clinics &amp; services</span>
-              <span>Saves phone time</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 06. INTERACTIVE WEBSITE PLANNER -->
-    <section id="finder" class="sec sec-alt" aria-labelledby="finder-heading">
-      <div class="container">
-        <header class="sec-hd js-reveal">
-          <h2 id="finder-heading">Interactive Website Planner</h2>
-          <p>Select your business goal and optional features - see the exact architecture, timeline, and deliverables recommended for your project.</p>
-        </header>
-
-        <div class="finder-shell js-reveal" data-finder-mode="inline">
-          <div class="finder-controls">
-            <fieldset class="finder-group">
-              <legend class="finder-legend">1. What would you like your website to do?</legend>
-              <div class="finder-goal-grid" role="radiogroup" aria-label="Select your main website goal">
-                <button type="button" class="finder-goal-btn is-selected" role="radio" aria-checked="true" tabindex="0" data-finder-goal="website">
-                  <strong>Promote my business</strong>
-                  <span>Companies, clinics, hotels &amp; service teams</span>
-                </button>
-                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="store">
-                  <strong>Sell products online</strong>
-                  <span>Online shops with local cards, Koko &amp; COD</span>
-                </button>
-                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="booking">
-                  <strong>Take bookings or build a portal</strong>
-                  <span>Appointments, accounts &amp; custom tools</span>
-                </button>
-                <button type="button" class="finder-goal-btn" role="radio" aria-checked="false" tabindex="-1" data-finder-goal="refresh">
-                  <strong>Upgrade my current website</strong>
-                  <span>Make an older site look modern and open faster</span>
-                </button>
-              </div>
-            </fieldset>
-
-            <fieldset class="finder-group">
-              <legend class="finder-legend">2. Any helpful extras you would like? (Optional)</legend>
-              <div class="finder-extras" role="group" aria-label="Choose optional features">
-                <button type="button" class="finder-extra-btn" data-finder-extra="whatsapp" aria-pressed="false">
-                  <span>One-tap WhatsApp inquiries</span>
-                  <span class="finder-extra-tag">Optional</span>
-                </button>
-                <button type="button" class="finder-extra-btn" data-finder-extra="payments" aria-pressed="false">
-                  <span>PayHere, Koko &amp; card payments</span>
-                  <span class="finder-extra-tag">Optional</span>
-                </button>
-                <button type="button" class="finder-extra-btn" data-finder-extra="editing" aria-pressed="false">
-                  <span>Update text &amp; photos yourself</span>
-                  <span class="finder-extra-tag">Optional</span>
-                </button>
-                <button type="button" class="finder-extra-btn" data-finder-extra="multilang" aria-pressed="false">
-                  <span>Sinhala or Tamil language option</span>
-                  <span class="finder-extra-tag">Optional</span>
-                </button>
-              </div>
-            </fieldset>
-          </div>
-
-          <aside class="finder-output" aria-label="Recommended website plan">
-            <div class="finder-out-head">
-              <span>Your suggested setup</span>
-              <span class="finder-out-badge">Tailored blueprint</span>
-            </div>
-
-            <div class="finder-out-body">
-              <div>
-                <div class="finder-rec-lbl">Best fit for your goal</div>
-                <div class="finder-rec-title" id="finder-title" aria-live="polite">Custom Business Website</div>
-                <p class="finder-rec-desc" id="finder-desc">A clean, mobile-friendly site designed to build trust and turn visitors into calls or WhatsApp messages.</p>
-              </div>
-
-              <div class="finder-meta-row">
-                <span class="finder-meta-pill" id="finder-timeline">Typical launch: 1–3 weeks</span>
-                <span class="finder-meta-pill" id="finder-platform">Built for easy updates</span>
-              </div>
-
-              <div class="finder-inc-box">
-                <div class="finder-inc-title">What you get</div>
-                <ul class="finder-inc-list" id="finder-inc-list">
-                  <li>Design preview before coding starts</li>
-                  <li>Tested on real mobile phones and computers</li>
-                  <li>Google search basics set up from day one</li>
-                  <li>100% ownership of your domain and website</li>
-                </ul>
-              </div>
-
-              <button type="button" class="btn btn-ice btn-full" id="finder-apply-btn">
-                Discuss this plan with us
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-
-              <p class="finder-note">We reply within 24 hours with honest advice and a clear tailored quote - no tech jargon and no obligation.</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 08. DEVELOPMENT PROCESS -->
-    <section id="about" class="sec sec-alt" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-txt js-reveal">
-          <h2 id="about-heading">How It Works - 4 Simple Steps</h2>
-          <p>We are a digital design and engineering team in Sri Lanka building fast, dependable websites for businesses nationwide and worldwide.</p>
-          <p>You collaborate directly with the makers designing and coding your site, inspect real working previews on your phone, and receive full ownership at launch.</p>
-          <div class="cta-row mt-md">
             <a href="#contact" class="btn btn-ice">
               Start a Project
               <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="/about/" class="btn btn-ghost">About GEENIX</a>
+            <a href="https://wa.me/94718934434" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
 
-        <div class="milestone-panel js-reveal" aria-label="Four simple steps to launch your website">
-          <div class="milestone-head">
-            <span>Select a stage to inspect deliverables</span>
-            <span>4 clear stages</span>
-          </div>
-          <button
-            type="button"
-            class="milestone-row is-active"
-            aria-pressed="true"
-            data-artifact-stage="Step 01 · What you receive"
-            data-artifact-title="Clear project plan &amp; written quote"
-            data-artifact-desc="We chat about your business, agree on the exact pages and features you need, and share a clear timeline and written quote before starting."
+        <figure class="hero-frame">
+          <img
+            src="/images/portfolio-business.webp"
+            alt="Responsive business website displayed on desktop monitor and mobile phone"
+            width="1200"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="hero-frame-img"
           >
-            <span class="ms-idx">01</span>
-            <span class="ms-body">
-              <strong>Chat &amp; Plan</strong>
-              <span>Agree on pages, features, and launch timeline</span>
-            </span>
-            <span class="ms-tag">Written plan</span>
-          </button>
-          <button
-            type="button"
-            class="milestone-row"
-            aria-pressed="false"
-            data-artifact-stage="Step 02 · What you receive"
-            data-artifact-title="Visual page design to review first"
-            data-artifact-desc="See how your site will look on mobile phones and laptops before we write any code - request changes easily until everything feels right."
-          >
-            <span class="ms-idx">02</span>
-            <span class="ms-body">
-              <strong>See the Design</strong>
-              <span>Preview your screens and share feedback</span>
-            </span>
-            <span class="ms-tag">Your approval</span>
-          </button>
-          <button
-            type="button"
-            class="milestone-row"
-            aria-pressed="false"
-            data-artifact-stage="Step 03 · What you receive"
-            data-artifact-title="Private test link to try on your phone"
-            data-artifact-desc="Tap through real pages, test WhatsApp buttons, contact forms, or sample online shop orders yourself before anyone else sees the site."
-          >
-            <span class="ms-idx">03</span>
-            <span class="ms-body">
-              <strong>Build &amp; Test</strong>
-              <span>Try the working website on a private link</span>
-            </span>
-            <span class="ms-tag">Live preview</span>
-          </button>
-          <button
-            type="button"
-            class="milestone-row"
-            aria-pressed="false"
-            data-artifact-stage="Step 04 · What you receive"
-            data-artifact-title="Live website &amp; 100% ownership handover"
-            data-artifact-desc="We publish on your domain, verify everything works cleanly on mobile, set up Google basics, and hand over all accounts and training."
-          >
-            <span class="ms-idx">04</span>
-            <span class="ms-body">
-              <strong>Launch &amp; Own It</strong>
-              <span>Go live cleanly with full ownership</span>
-            </span>
-            <span class="ms-tag">100% yours</span>
-          </button>
-          <div class="ms-artifact" aria-live="polite">
-            <span class="ms-artifact-lbl" id="ms-artifact-stage">Step 01 &middot; What you receive</span>
-            <strong id="ms-artifact-title">Clear project plan &amp; written quote</strong>
-            <p id="ms-artifact-desc">We chat about your business, agree on the exact pages and features you need, and share a clear timeline and written quote before starting.</p>
-          </div>
-        </div>
+          <figcaption class="hero-frame-cap">Design preview before coding &middot; Built for phones first &middot; 100% ownership</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 09. FAQ PREVIEW -->
-    <section id="faq" class="sec" aria-labelledby="faq-heading">
+    <div class="trust-bar" aria-label="What every website includes">
+      <div class="container trust-strip">
+        <div class="trust-cell">
+          <strong>Design Preview First</strong>
+          <span>Approve layouts before build begins</span>
+        </div>
+        <div class="trust-cell">
+          <strong>Fast on Mobile Data</strong>
+          <span>Lightweight code built for 4G</span>
+        </div>
+        <div class="trust-cell">
+          <strong>Sri Lankan Payments</strong>
+          <span>PayHere, WebXpay, Koko &amp; Stripe</span>
+        </div>
+        <div class="trust-cell">
+          <strong>100% Ownership</strong>
+          <span>Full code, domain &amp; zero lock-in</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="services" class="sec" aria-labelledby="services-heading">
       <div class="container">
         <header class="sec-hd js-reveal">
-          <h2 id="faq-heading">Common Questions</h2>
-          <p>Straightforward answers about project quotes, timelines, Sri Lankan payment gateways, and full ownership.</p>
+          <h2 id="services-heading">What We Build</h2>
+          <p>Simple, fast websites designed to bring you more calls, WhatsApp messages, and orders.</p>
         </header>
 
-        <div class="faq-list js-reveal">
-          <details class="faq-item" open>
-            <summary class="faq-summary">
-              <span class="faq-question">What types of websites does GEENIX build?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>We build custom business websites, easy-to-edit WordPress sites, WooCommerce online shops with local Sri Lankan payment options, React/Next.js booking portals, Google SEO improvements, and speed upgrades for slow websites.</p>
+        <div class="svc-grid">
+          <article class="svc-tile js-reveal">
+            <div class="svc-tile-head">
+              <h3>Business Websites</h3>
+              <span class="svc-tile-time">1&ndash;3 weeks</span>
             </div>
-          </details>
+            <p>Clean company, clinic, and hospitality websites built for phones first, easy for your staff to update, and structured for Google from day one.</p>
+            <a href="/services/web-development/" class="svc-tile-link">
+              Business websites
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
 
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-question">How do I get a quote for my website?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>Tell us what your business does and what features you need. We reply within 24 hours with a tailored written quote based on your exact pages and goals - zero guesswork and staged milestone payments. Read our <a href="/blog/website-cost-sri-lanka/">Website Planning Guide</a> or <a href="#contact">message us below</a>.</p>
+          <article class="svc-tile js-reveal">
+            <div class="svc-tile-head">
+              <h3>Online Shops</h3>
+              <span class="svc-tile-time">3&ndash;6 weeks</span>
             </div>
-          </details>
+            <p>WooCommerce retail stores with PayHere, WebXpay, Koko, Mintpay, and Cash on Delivery checkout plus simple stock and courier setup.</p>
+            <a href="/services/woocommerce-development/" class="svc-tile-link">
+              Online shops
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
 
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-question">Can you add Sri Lankan payment gateways like PayHere, WebXpay, and Koko?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>Yes. We connect PayHere, WebXpay, Genie, local bank card gateways, and installment options like Koko and Mintpay, plus Stripe and Cash on Delivery. See our <a href="/blog/sri-lanka-payment-gateways/">Sri Lanka Payment Gateways Guide</a>.</p>
+          <article class="svc-tile js-reveal">
+            <div class="svc-tile-head">
+              <h3>Booking &amp; Web Apps</h3>
+              <span class="svc-tile-time">3&ndash;6 weeks</span>
             </div>
-          </details>
+            <p>Custom React and Next.js booking systems, client portals, and dashboards that replace manual spreadsheets and endless phone tag.</p>
+            <a href="/services/nextjs-development/" class="svc-tile-link">
+              Web apps &amp; portals
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
 
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-question">How long does it take to build and launch a website?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>A standard business website takes about 1 to 3 weeks. Larger online shops or custom booking portals usually take 3 to 6 weeks depending on features and how quickly photos and details are ready.</p>
+          <article class="svc-tile js-reveal">
+            <div class="svc-tile-head">
+              <h3>Redesign, SEO &amp; Speed</h3>
+              <span class="svc-tile-time">1&ndash;2 weeks</span>
             </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-question">Will my website work well on mobile phones and show up on Google?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>Yes. Every site we build is tested on real phones so layouts stay sharp, pages load fast on mobile data, and Google search fundamentals are configured cleanly from day one.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span class="faq-question">Will I own 100% of my website when it finishes?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </summary>
-            <div class="faq-content">
-              <p>Yes. Your domain name, website source files, design assets, and accounts belong completely to your business at launch - with zero lock-in.</p>
-            </div>
-          </details>
+            <p>UI/UX makeovers, local Google SEO setup, and mobile speed upgrades to turn slow or outdated websites into fast, clear storefronts.</p>
+            <a href="/services/ui-ux-design/" class="svc-tile-link">
+              UI/UX &amp; upgrades
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
         </div>
 
-        <div class="svc-all-wrap js-reveal">
-          <a href="/faq/" class="btn btn-ghost">
-            View All Questions
+        <div class="sec-foot-links js-reveal">
+          <a href="/services/" class="inline-link">
+            Explore all 8 services
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="/services/#finder" class="inline-link inline-link-muted">
+            Not sure what fits? Open the Website Planner
             <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 10. FINAL CONVERSION & INQUIRY SECTION -->
+    <section id="portfolio" class="sec sec-alt" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <header class="sec-hd js-reveal">
+          <h2 id="portfolio-heading">Built for Clarity &amp; Speed</h2>
+          <p>See the types of websites and web apps we craft for growing Sri Lankan and international businesses.</p>
+        </header>
+
+        <div class="work-grid">
+          <article class="work-card js-reveal">
+            <a href="/services/woocommerce-development/" class="work-media">
+              <img
+                src="/images/portfolio-ecommerce.webp"
+                alt="Online store checkout interface on desktop and smartphone"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="work-img"
+              >
+            </a>
+            <div class="work-body">
+              <span class="work-cat">Online Stores</span>
+              <h3>Retail &amp; Local Checkout</h3>
+              <p>Fast mobile storefronts wired for PayHere, WebXpay, Koko, Mintpay, and Cash on Delivery.</p>
+              <a href="/services/woocommerce-development/" class="inline-link">
+                Details
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card js-reveal">
+            <a href="/services/nextjs-development/" class="work-media">
+              <img
+                src="/images/portfolio-webapp.webp"
+                alt="Booking portal and dashboard web application interface"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="work-img"
+              >
+            </a>
+            <div class="work-body">
+              <span class="work-cat">Web Apps &amp; Portals</span>
+              <h3>Bookings &amp; Client Dashboards</h3>
+              <p>Custom React and Next.js systems that let customers book appointments and track requests 24/7.</p>
+              <a href="/services/nextjs-development/" class="inline-link">
+                Details
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card js-reveal">
+            <a href="/services/ui-ux-design/" class="work-media">
+              <img
+                src="/images/portfolio-uiux.webp"
+                alt="Modern UI/UX design layouts and responsive wireframes"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="work-img"
+              >
+            </a>
+            <div class="work-body">
+              <span class="work-cat">UI/UX &amp; Redesigns</span>
+              <h3>Modern Brand Flagships</h3>
+              <p>Clean page designs reviewed before coding begins, engineered for fast 4G loading.</p>
+              <a href="/services/ui-ux-design/" class="inline-link">
+                Details
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="sec-foot-links js-reveal">
+          <a href="/portfolio/" class="inline-link">
+            Explore full portfolio
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="sec" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="sec-hd js-reveal">
+          <h2 id="about-heading">How It Works</h2>
+          <p>Work directly with the designers and developers building your site in four clear steps.</p>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-item js-reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Chat &amp; Plan</h3>
+            <p>Agree on pages, features, launch timeline, and a clear written quote before starting.</p>
+          </li>
+          <li class="step-item js-reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>See the Design</h3>
+            <p>Preview your screens and approve the look and feel before any code is written.</p>
+          </li>
+          <li class="step-item js-reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Build &amp; Test</h3>
+            <p>Try the working website on your own phone via a private preview link.</p>
+          </li>
+          <li class="step-item js-reveal">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Launch &amp; Own It</h3>
+            <p>Go live smoothly with 100% ownership of your domain, files, and accounts.</p>
+          </li>
+        </ol>
+
+        <div class="sec-foot-links js-reveal">
+          <a href="/about/" class="inline-link">
+            About GEENIX
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="/faq/" class="inline-link inline-link-muted">
+            Common questions (FAQ)
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="sec sec-alt" aria-labelledby="contact-heading">
       <div class="container">
         <header class="sec-hd js-reveal">
-          <h2 id="contact-heading">Start Your Website Today</h2>
-          <p>Share your website goal or existing URL - our team replies within 24 hours with honest advice and a clear tailored plan.</p>
+          <h2 id="contact-heading">Start Your Project</h2>
+          <p>Tell us what you want to build or send a quick WhatsApp message. We reply within 24 hours.</p>
         </header>
 
-        <div class="contact-grid">
-          <div class="cinfo js-reveal">
-            <h3>Direct Studio Channels</h3>
-            <p>Speak directly with the designers and developers building your website. We work Mon–Sat and respond within 24 hours.</p>
+        <div class="contact-grid-home">
+          <div class="direct-channels js-reveal">
+            <a href="https://wa.me/94718934434" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full">
+              Chat on WhatsApp
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+
             <address>
-              <ul class="cinfo-list" aria-label="Contact information">
+              <ul class="direct-list" aria-label="Contact information">
                 <li>
-                  <div class="ci-ico" aria-hidden="true">
-                    <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  </div>
-                  <div class="ci-content">
-                    <span class="ci-lbl">Email</span>
-                    <div class="ci-val-row">
-                      <a href="mailto:hello@geenix.live" aria-label="Send email to hello@geenix.live">hello@geenix.live</a>
-                      <button type="button" class="copy-btn" data-copy="hello@geenix.live" aria-label="Copy email address">Copy</button>
-                    </div>
+                  <span class="direct-lbl">Phone / WhatsApp</span>
+                  <div class="direct-val">
+                    <a href="tel:+94718934434" aria-label="Call GEENIX on +94 71 893 4434">+94 71 893 4434</a>
                   </div>
                 </li>
                 <li>
-                  <div class="ci-ico" aria-hidden="true">
-                    <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  </div>
-                  <div class="ci-content">
-                    <span class="ci-lbl">Phone / WhatsApp</span>
-                    <div class="ci-val-row">
-                      <a href="tel:+94718934434" aria-label="Call GEENIX on +94 71 893 4434">+94 71 893 4434</a>
-                      <a href="https://wa.me/94718934434" target="_blank" rel="noopener noreferrer" class="ci-sub-link">Chat on WhatsApp</a>
-                    </div>
+                  <span class="direct-lbl">Email</span>
+                  <div class="direct-val">
+                    <a href="mailto:hello@geenix.live" aria-label="Send email to hello@geenix.live">hello@geenix.live</a>
+                    <button type="button" class="copy-btn" data-copy="hello@geenix.live" aria-label="Copy email address">Copy</button>
                   </div>
                 </li>
                 <li>
-                  <div class="ci-ico" aria-hidden="true">
-                    <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  </div>
-                  <div class="ci-content">
-                    <span class="ci-lbl">Hours &amp; reply</span>
-                    <span>Mon – Sat, 9:00 AM – 6:00 PM (Reply within 24h)</span>
+                  <span class="direct-lbl">Hours</span>
+                  <div class="direct-val">
+                    <span>Mon&ndash;Sat, 9:00 AM &ndash; 6:00 PM IST</span>
                   </div>
                 </li>
                 <li>
-                  <div class="ci-ico" aria-hidden="true">
-                    <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  </div>
-                  <div class="ci-content">
-                    <span class="ci-lbl">Studio Location</span>
-                    <span>Sri Lanka</span>
+                  <span class="direct-lbl">Location</span>
+                  <div class="direct-val">
+                    <span>Sri Lanka (serving local &amp; global clients)</span>
                   </div>
                 </li>
               </ul>
             </address>
-            <div class="cta-row mt-md">
-              <a href="https://wa.me/94718934434" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-                Chat on WhatsApp
-                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="/contact/" class="btn btn-ghost">Full Inquiry Form</a>
-            </div>
           </div>
 
           <form
@@ -1454,18 +645,14 @@
             novalidate
             aria-labelledby="contact-heading"
           >
+            <input type="hidden" name="_subject" value="New Website Inquiry via geenix.live">
             <input type="hidden" name="_url" value="https://geenix.live/">
             <input type="text" name="_honey" class="hp-field" tabindex="-1" aria-hidden="true" aria-label="Leave empty" autocomplete="off">
-
-            <div class="scope-banner" id="cform-scope-banner" hidden>
-              <span id="cform-scope-text">Your selected plan is attached</span>
-              <button type="button" class="copy-btn" id="cform-scope-clear">Clear</button>
-            </div>
 
             <div class="form-row">
               <div class="fg">
                 <label for="fn">Name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="fn" name="name" placeholder="Your name…" required autocomplete="name" enterkeyhint="next" aria-describedby="fn-err" minlength="2" maxlength="80">
+                <input type="text" id="fn" name="name" placeholder="Your name" required autocomplete="name" enterkeyhint="next" aria-describedby="fn-err" minlength="2" maxlength="80">
                 <span id="fn-err" class="field-err" role="alert" aria-live="polite" hidden></span>
               </div>
               <div class="fg">
@@ -1473,11 +660,6 @@
                 <input type="email" id="fe" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="fe-err" maxlength="100">
                 <span id="fe-err" class="field-err" role="alert" aria-live="polite" hidden></span>
               </div>
-            </div>
-
-            <div class="fg">
-              <label for="fs">Subject</label>
-              <input type="text" id="fs" name="_subject" placeholder="Business website, online shop, or website upgrade…" autocomplete="off" enterkeyhint="next" maxlength="120">
             </div>
 
             <fieldset class="fg">
@@ -1504,13 +686,7 @@
 
             <div class="fg">
               <label for="fm">Message <span class="req" aria-hidden="true">*</span></label>
-              <div class="brief-chips" role="group" aria-label="Use a quick starter message">
-                <button type="button" class="brief-chip" data-brief-target="fm" data-brief-subject="New business website inquiry" data-brief="We need a clean, mobile-friendly website for our business so customers can learn about our services and contact us easily.">+ Business website</button>
-                <button type="button" class="brief-chip" data-brief-target="fm" data-brief-subject="Online shop inquiry" data-brief="We want to sell products online with local card payments (PayHere / Koko), Cash on Delivery, and Sri Lankan courier shipping.">+ Online shop</button>
-                <button type="button" class="brief-chip" data-brief-target="fm" data-brief-subject="Website redesign &amp; speed upgrade" data-brief="Our current website looks outdated or loads slowly on phones. We would like a fresh design and faster mobile loading.">+ Upgrade slow website</button>
-                <button type="button" class="brief-chip" data-brief-target="fm" data-brief-subject="Online booking or portal inquiry" data-brief="We need an online booking system or customer portal so clients can schedule visits or check their orders online.">+ Booking system</button>
-              </div>
-              <textarea id="fm" name="message" rows="5" placeholder="Tell us about your business, goals, and timeline…" required aria-describedby="fm-err" minlength="10" maxlength="2000"></textarea>
+              <textarea id="fm" name="message" rows="4" placeholder="Tell us about your business, goals, and timeline…" required aria-describedby="fm-err" minlength="10" maxlength="2000"></textarea>
               <span id="fm-err" class="field-err" role="alert" aria-live="polite" hidden></span>
             </div>
 
@@ -1537,7 +713,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <footer role="contentinfo">
@@ -1566,27 +741,27 @@
       <nav class="foot-nav" aria-label="Footer navigation">
         <div class="foot-hd">Navigate</div>
         <ul class="foot-nav-list">
-          <li><a href="/"           class="fl">Home</a></li>
-          <li><a href="/services/"  class="fl">Services</a></li>
+          <li><a href="/" class="fl">Home</a></li>
+          <li><a href="/services/" class="fl">Services</a></li>
           <li><a href="/portfolio/" class="fl">Portfolio</a></li>
-          <li><a href="/about/"     class="fl">About</a></li>
-          <li><a href="/blog/"      class="fl">Guides</a></li>
-          <li><a href="/faq/"       class="fl">FAQ</a></li>
-          <li><a href="/contact/"   class="fl">Contact</a></li>
+          <li><a href="/about/" class="fl">About</a></li>
+          <li><a href="/blog/" class="fl">Guides</a></li>
+          <li><a href="/faq/" class="fl">FAQ</a></li>
+          <li><a href="/contact/" class="fl">Contact</a></li>
         </ul>
       </nav>
 
       <nav class="foot-nav" aria-label="Services navigation">
         <div class="foot-hd">Services</div>
         <ul class="foot-nav-list">
-          <li><a href="/services/web-development/"         class="fl">Business Websites</a></li>
+          <li><a href="/services/web-development/" class="fl">Business Websites</a></li>
           <li><a href="/services/woocommerce-development/" class="fl">Online Shops</a></li>
-          <li><a href="/services/nextjs-development/"      class="fl">Next.js Websites</a></li>
-          <li><a href="/services/react-development/"       class="fl">React Web Apps</a></li>
-          <li><a href="/services/wordpress-development/"   class="fl">WordPress Websites</a></li>
-          <li><a href="/services/ui-ux-design/"            class="fl">UI/UX &amp; Redesigns</a></li>
-          <li><a href="/services/seo-services/"            class="fl">Google SEO</a></li>
-          <li><a href="/services/website-performance/"     class="fl">Speed Upgrades</a></li>
+          <li><a href="/services/nextjs-development/" class="fl">Next.js Websites</a></li>
+          <li><a href="/services/react-development/" class="fl">React Web Apps</a></li>
+          <li><a href="/services/wordpress-development/" class="fl">WordPress Websites</a></li>
+          <li><a href="/services/ui-ux-design/" class="fl">UI/UX &amp; Redesigns</a></li>
+          <li><a href="/services/seo-services/" class="fl">Google SEO</a></li>
+          <li><a href="/services/website-performance/" class="fl">Speed Upgrades</a></li>
         </ul>
       </nav>
 
@@ -1607,12 +782,7 @@
     </div>
   </footer>
 
-  <button id="btt" type="button" aria-label="Back to top of page" title="Back to top">
-    <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-  </button>
-
-  <script src="/assets/js/core.js?v=4" defer></script>
-  <script src="/assets/js/home.js?v=2" defer></script>
-  <script src="/assets/js/interactive.js?v=3" defer></script>
+  <script src="/assets/js/core.js?v=5" defer></script>
+  <script src="/assets/js/interactive.js?v=4" defer></script>
 </body>
 </html>

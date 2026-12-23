@@ -225,52 +225,14 @@
 
       applyBtn?.addEventListener('click', () => {
         const plan = buildPlan(activeGoal, selectedExtras);
-        if ((finderShell.dataset.finderMode || 'inline') === 'navigate') {
-          const params = new URLSearchParams({ goal: activeGoal });
-          const extras = Array.from(selectedExtras).filter((k) => !plan.includedExtras.includes(k));
-          if (extras.length) params.set('extras', extras.join(','));
-          window.location.href = `/contact/?${params.toString()}#contact-form`;
-          return;
-        }
-
-        const targetForm = $('#cform');
-        const subjectInput = $('#fs');
-        const messageInput = $('#fm');
-        const banner = $('#cform-scope-banner');
-        const bannerText = $('#cform-scope-text');
-
-        const radio = targetForm?.querySelector(`input[name="project_goal"][value="${plan.goalChip}"]`);
-        if (radio) radio.checked = true;
-        if (subjectInput) subjectInput.value = `Website inquiry: ${plan.title}`;
-        if (messageInput) {
-          const lines = [
-            `What we need: ${plan.title}`,
-            `Ideal timeframe: ${plan.timeline.replace('Typical launch: ', '')}`,
-          ];
-          if (plan.pickedExtras.length) lines.push(`Helpful extras: ${plan.pickedExtras.join(', ')}`);
-          lines.push('', 'Tell us a little about your business: ');
-          messageInput.value = lines.join('\n');
-          messageInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        if (banner) banner.hidden = false;
-        if (bannerText) bannerText.textContent = `${plan.title} added to your message`;
-
-        const contactSection = $('#contact');
-        if (contactSection && window.__geenixScrollTo) {
-          window.__geenixScrollTo(contactSection, '#contact');
-          setTimeout(() => $('#fn')?.focus({ preventScroll: true }), 260);
-        }
+        const params = new URLSearchParams({ goal: activeGoal });
+        const extras = Array.from(selectedExtras).filter((k) => !plan.includedExtras.includes(k));
+        if (extras.length) params.set('extras', extras.join(','));
+        window.location.href = `/contact/?${params.toString()}#contact-form`;
       });
 
       updateFinder();
     }
-
-    $('#cform-scope-clear')?.addEventListener('click', () => {
-      const banner = $('#cform-scope-banner');
-      if (banner) banner.hidden = true;
-      if ($('#fm')) $('#fm').value = '';
-      if ($('#fs')) $('#fs').value = '';
-    });
 
     /* Hydrate /contact/ Page from Website Finder */
     const contactPageForm = $('#contact-form');
@@ -309,22 +271,6 @@
         if ($('#contact-message')) $('#contact-message').value = '';
       });
     }
-
-    /* Quick-Brief Starter Chips */
-    $$('.brief-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const targetId = chip.dataset.briefTarget;
-        const text = chip.dataset.brief;
-        if (!targetId || !text) return;
-        const area = document.getElementById(targetId);
-        if (!area) return;
-        area.value = text;
-        area.dispatchEvent(new Event('input', { bubbles: true }));
-        if (chip.dataset.briefSubject && $('#fs')) $('#fs').value = chip.dataset.briefSubject;
-        if (chip.dataset.briefService && $('#contact-service')) $('#contact-service').value = chip.dataset.briefService;
-        area.focus();
-      });
-    });
 
     /* Accessible FormSubmit Handling */
     const ALLOWED_FORM_HOSTS = new Set(['formsubmit.co']);
