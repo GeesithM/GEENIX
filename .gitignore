@@ -34,3 +34,8 @@ build/
 .env
 .env.local
 .env.*.local
+
+# Local Agent & Design Tooling
+.agent/
+.agents/
+.impeccable/

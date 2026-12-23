@@ -148,7 +148,7 @@
           timeZone: 'Asia/Colombo',
           hour: '2-digit',
           minute: '2-digit',
-          hour12: false,
+          hourCycle: 'h23',
         }).format(now);
         const day = new Intl.DateTimeFormat('en-US', {
           timeZone: 'Asia/Colombo',
@@ -175,6 +175,7 @@
     };
     syncThemeToggle(currentTheme);
 
+    let vtToken = 0;
     const switchThemeWithIris = (originX, originY) => {
       const next = currentTheme === 'light' ? 'dark' : 'light';
       if (!document.startViewTransition || prefersReducedMotion) {
@@ -183,6 +184,7 @@
         return;
       }
 
+      const token = ++vtToken;
       const x = typeof originX === 'number' && originX > 0 ? originX : window.innerWidth - 48;
       const y = typeof originY === 'number' && originY > 0 ? originY : 32;
       const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
@@ -216,9 +218,23 @@
         .catch(() => {});
 
       transition.finished.finally(() => {
-        document.documentElement.classList.remove('theme-vt');
+        if (token === vtToken) {
+          document.documentElement.classList.remove('theme-vt');
+        }
       });
     };
+
+    const syncThemeFromStorage = () => {
+      const saved = getSavedTheme();
+      if (saved !== currentTheme) {
+        currentTheme = applyTheme(saved, false);
+        syncThemeToggle(currentTheme);
+      }
+    };
+    window.addEventListener('pageshow', syncThemeFromStorage);
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_STORAGE_KEY) syncThemeFromStorage();
+    });
 
     window.__geenixSwitchTheme = switchThemeWithIris;
 
@@ -255,9 +271,13 @@
     /* Accessible Mobile Nav Drawer */
     let closeNav = () => {};
     if (navToggle && navList) {
+      const navLogo = $('.nav-logo', hdr || document);
       const setOutsideInert = (state) => {
         if (mainEl) mainEl.inert = state;
         if (footerEl) footerEl.inert = state;
+        if (btt) btt.inert = state;
+        const cbTrigger = $('#chatbot-trigger');
+        if (cbTrigger) cbTrigger.inert = state;
       };
       const getFocusableNavItems = () =>
         $$('a[href], button:not([disabled])', navList).filter((el) => !el.closest('[hidden]'));
@@ -272,7 +292,7 @@
           return;
         }
         if (e.key === 'Tab') {
-          const focusables = [navToggle, ...getFocusableNavItems()];
+          const focusables = [navLogo, themeToggle, navToggle, ...getFocusableNavItems()].filter(Boolean);
           if (!focusables.length) return;
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
@@ -484,8 +504,15 @@
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=5';
+      script.src = '/assets/js/chatbot.js?v=6';
       script.defer = true;
+      script.onload = () => {
+        chatLoading = false;
+      };
+      script.onerror = () => {
+        chatLoading = false;
+        script.remove();
+      };
       document.body.appendChild(script);
     };
     window.__geenixLoadChat = loadChat;

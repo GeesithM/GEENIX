@@ -171,17 +171,30 @@
     }
   }
 
-  /* ── Safe URL Validation (blocks javascript:, data:, vbscript:) ── */
-  function isSafeHref(rawUrl) {
+  /* ── Safe URL Validation (strictly blocks //, \, control chars, http:, javascript:, data:, vbscript:) ── */
+  function parseSafeHref(rawUrl) {
     const trimmed = String(rawUrl || '').trim();
-    if (!trimmed) return false;
-    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
-    if (trimmed.startsWith('#')) return true;
+    if (!trimmed) return null;
+    if (/[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.includes('\\') || trimmed.startsWith('//')) {
+      return null;
+    }
+    if (/^\/(?!\/)[^\s\\]*$/.test(trimmed)) {
+      return { href: trimmed, external: false };
+    }
+    if (/^#[A-Za-z0-9_-]+$/.test(trimmed)) {
+      return { href: trimmed, external: false };
+    }
     try {
-      const parsed = new URL(trimmed, window.location.origin);
-      return ['https:', 'http:', 'mailto:', 'tel:'].includes(parsed.protocol);
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:') {
+        return { href: parsed.href, external: parsed.origin !== window.location.origin };
+      }
+      if (parsed.protocol === 'mailto:' || parsed.protocol === 'tel:') {
+        return { href: parsed.href, external: false };
+      }
+      return null;
     } catch {
-      return false;
+      return null;
     }
   }
 
@@ -207,12 +220,12 @@
         parent.append(code);
       } else if (token.startsWith('[')) {
         const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
-        if (linkMatch && isSafeHref(linkMatch[2])) {
+        const safe = linkMatch ? parseSafeHref(linkMatch[2]) : null;
+        if (linkMatch && safe) {
           const a = document.createElement('a');
-          const href = linkMatch[2].trim();
-          a.href = href;
+          a.href = safe.href;
           a.textContent = linkMatch[1];
-          if (/^https?:\/\//i.test(href)) {
+          if (safe.external) {
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
           }
@@ -277,7 +290,7 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-width', '1.75');
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
@@ -474,8 +487,30 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
         closeChat();
+        return;
+      }
+      if (e.key === 'Tab' && mobileChatMq.matches) {
+        const focusables = Array.from(
+          elements.window.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!elements.window.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -499,6 +534,8 @@
       document.getElementById('main'),
       document.getElementById('hdr'),
       document.querySelector('footer'),
+      document.getElementById('btt'),
+      elements.trigger,
     ].filter(Boolean);
 
     if (state && mobileChatMq.matches) {
@@ -576,18 +613,38 @@
     try {
       let replyText = '';
 
-      if (CHAT_PROXY_ENDPOINT) {
-        const res = await fetch(CHAT_PROXY_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ messages: conversationHistory }),
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data?.reply === 'string' && data.reply.trim()) {
-            replyText = data.reply.trim();
+      const proxySafe =
+        typeof CHAT_PROXY_ENDPOINT === 'string' &&
+        CHAT_PROXY_ENDPOINT.trim() !== '' &&
+        (() => {
+          const ep = CHAT_PROXY_ENDPOINT.trim();
+          if (/^\/(?!\/)[^\s\\]*$/.test(ep)) return true;
+          try {
+            return new URL(ep).protocol === 'https:';
+          } catch {
+            return false;
           }
+        })();
+
+      if (proxySafe) {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+        try {
+          const res = await fetch(CHAT_PROXY_ENDPOINT.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ messages: conversationHistory }),
+            signal: controller ? controller.signal : undefined,
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data?.reply === 'string' && data.reply.trim()) {
+              replyText = data.reply.trim();
+            }
+          }
+        } finally {
+          if (timeoutId !== null) clearTimeout(timeoutId);
         }
       }
 

@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       shop: 'pv-tab-shop',
       book: 'pv-tab-book',
     };
-    const initialTabId = demoParam ? demoMap[demoParam] : null;
+    const initialTabId = demoParam && Object.hasOwn(demoMap, demoParam) ? demoMap[demoParam] : null;
     if (initialTabId) {
       const initialTab = document.getElementById(initialTabId);
       if (initialTab) activateTab(initialTab, false);

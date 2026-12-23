@@ -84,7 +84,7 @@
   };
 
   const buildPlan = (goalKey, extraSet) => {
-    const cfg = GOALS[goalKey] || GOALS.website;
+    const cfg = Object.hasOwn(GOALS, goalKey) ? GOALS[goalKey] : GOALS.website;
     const pickedExtras = [];
     const bullets = [...cfg.bullets];
     let hasLongExtra = false;
@@ -241,15 +241,15 @@
       const qGoal = params.get('goal');
       const qExtras = (params.get('extras') || '').split(',').filter(Boolean);
 
-      if (qGoal && GOALS[qGoal]) {
-        const plan = buildPlan(qGoal, new Set(qExtras.filter((k) => Boolean(EXTRAS[k]))));
+      if (qGoal && Object.hasOwn(GOALS, qGoal)) {
+        const plan = buildPlan(qGoal, new Set(qExtras.filter((k) => Object.hasOwn(EXTRAS, k))));
         const serviceSelect = $('#contact-service');
         const msgArea = $('#contact-message');
         const banner = $('#contact-scope-banner');
         const bannerText = $('#contact-scope-text');
 
         if (serviceSelect) serviceSelect.value = plan.serviceOpt;
-        const radio = contactPageForm.querySelector(`input[name="project_goal"][value="${plan.goalChip}"]`);
+        const radio = $$('input[name="project_goal"]', contactPageForm).find((r) => r.value === plan.goalChip);
         if (radio) radio.checked = true;
 
         if (msgArea) {
@@ -269,6 +269,9 @@
         const banner = $('#contact-scope-banner');
         if (banner) banner.hidden = true;
         if ($('#contact-message')) $('#contact-message').value = '';
+        if (window.location.search && history.replaceState) {
+          history.replaceState(null, '', window.location.pathname + window.location.hash);
+        }
       });
     }
 
@@ -302,7 +305,7 @@
 
     const initContactForm = ({ form, fieldMap, submitBtn, defaultLabel, successEl, errorEl, statusWrap, scopeBanner }) => {
       if (!form || !submitBtn) return;
-      let lastSubmitTime = 0;
+      let lastSuccessSubmitTime = 0;
       const fields = Object.keys(fieldMap).map((id) => document.getElementById(id)).filter((el) => el && form.contains(el));
 
       const validateField = (field) => {
@@ -382,6 +385,13 @@
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (submitBtn.disabled) return;
+
+        if (lastSuccessSubmitTime && Date.now() - lastSuccessSubmitTime < 5000) {
+          showStatus('success');
+          return;
+        }
+
         if (successEl) successEl.hidden = true;
         if (errorEl) errorEl.hidden = true;
         if (statusWrap) statusWrap.replaceChildren();
@@ -394,10 +404,6 @@
         }
         if (!validateAll()) return;
 
-        const now = Date.now();
-        if (now - lastSubmitTime < 5000) return;
-        lastSubmitTime = now;
-
         let endpointUrl;
         try {
           endpointUrl = new URL(form.action);
@@ -408,6 +414,8 @@
         }
 
         setSubmitting(true);
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
         try {
           const payload = Object.fromEntries(new FormData(form).entries());
           for (const key of Object.keys(payload)) {
@@ -418,10 +426,12 @@
             method: 'POST',
             body: JSON.stringify(payload),
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            signal: controller ? controller.signal : undefined,
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json().catch(() => null);
           if (data?.success !== true && data?.success !== 'true') throw new Error(data?.message || 'Submission rejected');
+          lastSuccessSubmitTime = Date.now();
           showStatus('success');
           form.reset();
           if (scopeBanner) scopeBanner.hidden = true;
@@ -429,6 +439,7 @@
         } catch {
           showStatus('error');
         } finally {
+          if (timeoutId !== null) clearTimeout(timeoutId);
           setSubmitting(false);
         }
       });
@@ -442,7 +453,6 @@
         defaultLabel: 'Send message',
         successEl: $('#fsucc'),
         errorEl: $('#ferr'),
-        scopeBanner: $('#cform-scope-banner'),
         fieldMap: {
           fn: { errId: 'fn-err', required: true, minLength: 2, maxLength: 80, messages: { required: 'Please enter your name.', minLength: 'Name must be at least 2 characters.' } },
           fe: { errId: 'fe-err', required: true, maxLength: 100, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, messages: { required: 'Please enter your email address.', pattern: 'Please enter a valid email address.' } },
@@ -461,6 +471,7 @@
         fieldMap: {
           'contact-name': { errId: 'contact-err-name', required: true, minLength: 2, maxLength: 80, messages: { required: 'Please enter your full name.', minLength: 'Name must be at least 2 characters.' } },
           'contact-email': { errId: 'contact-err-email', required: true, maxLength: 100, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, messages: { required: 'Please enter your email address.', pattern: 'Please enter a valid email address.' } },
+          'contact-phone': { errId: 'contact-err-phone', required: false, maxLength: 30, pattern: /^[+\d\s().-]{6,30}$/, messages: { pattern: 'Please enter a valid phone or WhatsApp number.' } },
           'contact-message': { errId: 'contact-err-message', required: true, minLength: 10, maxLength: 2000, messages: { required: 'Please share your project details.', minLength: 'Please enter at least 10 characters.' } },
         },
       });
