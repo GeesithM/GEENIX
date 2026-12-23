@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-08T02:34:35.883Z",
+        "reason": "User confirmed in prompt Section 04 TYPOGRAPHY: Primary heading font Space Grotesk"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T02:34:36.000Z",
+        "reason": "User confirmed in prompt Section 04 TYPOGRAPHY: Body and UI font Inter"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T17:00:47.060Z",
+        "reason": "Confident false positive on pre-existing full-bleed image container .stage-visual-wrap (L404); overlaid text in .stage-visual-overlay already has inset-block-end: 12px, inset-inline: 14px, and pill padding."
+      }
+    ]
+  }
+}

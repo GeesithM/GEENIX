@@ -929,20 +929,11 @@ html.theme-vt::view-transition-new(root) { z-index: 9999; }
   }
   .foot-top {
     display: grid;
-    grid-template-columns: 1.55fr 1fr 1.15fr 1.15fr;
+    grid-template-columns: 1.55fr 1fr 1.15fr;
     gap: 36px;
     padding-block: 72px 48px;
   }
   .foot-brand .nav-logo { margin-block-end: 14px; display: inline-flex; }
-  .foot-tagline {
-    font-family: var(--ff-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--accent-text);
-    text-transform: uppercase;
-    margin-block-end: 8px;
-  }
   .foot-brand > p {
     font-size: 0.875rem;
     line-height: 1.65;
@@ -950,7 +941,7 @@ html.theme-vt::view-transition-new(root) { z-index: 9999; }
     max-inline-size: 34ch;
     margin-block-end: 16px;
   }
-  .foot-hd, .foot-nav h4, .foot-ct h4 {
+  .foot-hd, .foot-nav h4 {
     font-family: var(--ff-display);
     font-size: 0.875rem;
     font-weight: 700;
@@ -960,7 +951,7 @@ html.theme-vt::view-transition-new(root) { z-index: 9999; }
     color: var(--text-1);
     margin-block-end: 14px;
   }
-  .foot-nav-list, .foot-ct { display: flex; flex-direction: column; gap: 8px; }
+  .foot-nav-list { display: flex; flex-direction: column; gap: 8px; }
   .fl {
     font-size: 0.875rem;
     line-height: 20px;
@@ -971,18 +962,17 @@ html.theme-vt::view-transition-new(root) { z-index: 9999; }
     transition: color var(--dur-fast) var(--ease);
   }
   .fl:hover { color: var(--accent-text); }
-  .foot-loc { color: var(--text-3); }
   .foot-url { font-family: var(--ff-mono); font-size: 0.8125rem; line-height: 18px; color: var(--accent-text); font-weight: 500; }
   .foot-bot { border-top: 1px solid var(--hairline); padding-top: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
   .foot-bot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .foot-bot-in span { font-family: var(--ff-mono); font-size: 0.75rem; line-height: 16px; color: var(--text-3); font-variant-numeric: tabular-nums; }
   @media (max-width: 960px) {
-    .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
     .foot-brand { grid-column: 1 / -1; }
   }
   @media (max-width: 600px) {
     .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 48px 32px; }
-    .foot-brand, .foot-ct { grid-column: 1 / -1; }
+    .foot-brand { grid-column: 1 / -1; }
   }
   @media (max-width: 400px) { .foot-top { grid-template-columns: minmax(0, 1fr); } }
 
