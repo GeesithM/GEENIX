@@ -111,7 +111,7 @@
     border-radius: var(--r-sm);
   }
   .pv-tab {
-    min-block-size: 32px;
+    min-block-size: 36px;
     padding: 4px 12px;
     border-radius: 6px;
     font-family: var(--ff-sans);
@@ -373,7 +373,7 @@
   }
   .pv-seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pv-seg-btn {
-    min-block-size: 34px;
+    min-block-size: 36px;
     padding: 6px 8px;
     border-radius: 6px;
     font-size: 0.8125rem;

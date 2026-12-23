@@ -132,15 +132,18 @@
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
     flex-shrink: 0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    line-height: 0;
     color: var(--accent-text);
   }
+  .ci-ico > .ico { display: block; margin: auto; }
   .ci-content { flex: 1; min-inline-size: 0; }
   .ci-lbl { display: block; font-family: var(--ff-sans); font-size: 0.75rem; font-weight: 600; line-height: 16px; color: var(--text-3); margin-block-end: 3px; }
   .ci-val-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .cinfo-list a, .cinfo-list span:not(.ci-lbl) { font-size: 0.9375rem; font-weight: 500; line-height: 22px; color: var(--text-1); }
+  .cinfo-list a, .ci-content > span:not(.ci-lbl), .ci-val-row > span { font-size: 0.9375rem; font-weight: 500; line-height: 22px; color: var(--text-1); }
+  .cinfo-list a { display: inline-flex; align-items: center; min-block-size: 32px; }
   .cinfo-list a:hover { color: var(--accent-text); }
   .ci-sub-link {
     padding: 4px 10px;

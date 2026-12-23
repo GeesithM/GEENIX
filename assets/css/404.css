@@ -10,7 +10,12 @@
     justify-content: center;
     padding: 24px;
     background:
-      radial-gradient(50% 45% at 50% 20%, rgba(7, 91, 223, 0.22), transparent 70%),
+      radial-gradient(50% 45% at 50% 20%, rgba(37, 99, 235, 0.12), transparent 70%),
+      var(--bg-page);
+  }
+  html[data-theme="light"] .error-page {
+    background:
+      radial-gradient(50% 45% at 50% 20%, rgba(37, 99, 235, 0.06), transparent 70%),
       var(--bg-page);
   }
   .error-container {

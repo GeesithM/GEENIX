@@ -70,7 +70,7 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-width', '1.75');
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
@@ -263,7 +263,7 @@
         $$('a[href], button:not([disabled])', navList).filter((el) => !el.closest('[hidden]'));
 
       const handleOutsideClick = (e) => {
-        if (!navList.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+        if (!navList.contains(e.target) && !navToggle.contains(e.target) && !themeToggle?.contains(e.target)) closeNav();
       };
       const handleNavKeyDown = (e) => {
         if (e.key === 'Escape') {
@@ -463,38 +463,6 @@
       });
     }
 
-    /* Progressive Below-the-Fold Reveal (Zero initial opacity:0 above the fold) */
-    const autoReveal = $$('.feature-card, .process-step, .related-link, .svc-cta-banner')
-      .filter((el) => !el.classList.contains('js-reveal'));
-    autoReveal.forEach((el) => el.classList.add('js-reveal'));
-
-    const revealEls = $$('.js-reveal');
-    const initialHashTarget = getElementByHash(window.location.hash);
-
-    if (!prefersReducedMotion && !initialHashTarget && revealEls.length && 'IntersectionObserver' in window) {
-      const revealObs = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('is-queued');
-            entry.target.classList.add('revealed');
-            revealObs.unobserve(entry.target);
-          }
-        }
-      }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
-
-      revealEls.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top >= window.innerHeight * 0.98) {
-          el.classList.add('is-queued');
-          revealObs.observe(el);
-        } else {
-          el.classList.add('revealed');
-        }
-      });
-    } else {
-      revealEls.forEach((el) => el.classList.add('revealed'));
-    }
-
     /* Lazy-Loaded Floating AI Concierge (GEENIX Concierge) */
     let chatLoading = false;
     const loadChat = (openWhenReady = false) => {
@@ -511,12 +479,12 @@
       if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/assets/css/chatbot.css?v=3';
+        stylesheet.href = '/assets/css/chatbot.css?v=4';
         document.head.appendChild(stylesheet);
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=4';
+      script.src = '/assets/js/chatbot.js?v=5';
       script.defer = true;
       document.body.appendChild(script);
     };

@@ -90,14 +90,15 @@
       ].join('\n'),
     },
     {
-      match: /\b(demo|demos|live example|interactive|portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
+      match: /\b(portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
       reply: [
-        'Try our interactive website demos right in your browser or browse our portfolio:',
-        '- **Business Website** - Switch services and test a quick inquiry flow',
-        '- **Online Shop** - Adjust quantities and test PayHere, Koko, or COD checkout',
-        '- **Booking Portal** - Pick a session type and reserve an appointment slot',
+        'Here is what we showcase across our **GEENIX Portfolio**:',
+        '- **Business & Company Websites** - Clean mobile-first flagships built for speed and Google SEO',
+        '- **Online Stores** - WooCommerce shops with PayHere, WebXpay, Koko, Mintpay & COD checkout',
+        '- **UI/UX Redesigns** - Figma prototypes approved before a single line of code is written',
+        '- **Bookings & Custom Web Apps** - React & Next.js portals and dashboards',
         '',
-        '[Try Live Interactive Demos](/portfolio/#demos) or [Browse Portfolio](/portfolio/).'
+        'Explore the [Portfolio](/portfolio/) or [try our interactive demos](/portfolio/#demos).'
       ].join('\n'),
     },
     {
@@ -407,7 +408,7 @@
     const input = document.createElement('textarea');
     input.className = 'chatbot-input';
     input.id = 'chatbot-input';
-    input.placeholder = 'Ask about websites, online shops, or timelines…';
+    input.placeholder = 'Ask about websites, shops, or quotes…';
     input.rows = 1;
     input.maxLength = 600;
     input.enterKeyHint = 'send';

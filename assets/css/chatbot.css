@@ -72,14 +72,14 @@
   .cb-quick-btn:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
 
   .chatbot-input-wrap { flex-shrink: 0; display: flex; align-items: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--hairline-strong); background: var(--bg-deep); }
-  .chatbot-input { flex: 1; min-block-size: 40px; max-block-size: 108px; padding: 8px 12px; font-family: var(--ff-sans); font-size: 0.9375rem; line-height: 22px; color: var(--text-1); background: var(--bg-card); border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); resize: none; field-sizing: content; overflow-y: auto; transition: border-color var(--dur-fast) var(--ease); }
+  .chatbot-input { flex: 1; min-block-size: 42px; max-block-size: 108px; padding: 9px 12px; font-family: var(--ff-sans); font-size: 0.9375rem; line-height: 22px; color: var(--text-1); background: var(--bg-card); border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); resize: none; field-sizing: content; overflow-y: auto; transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
   .chatbot-input::placeholder { color: var(--text-3); }
-  .chatbot-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .chatbot-input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-  .chatbot-send { inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); background: var(--btn-primary-bg); color: var(--btn-primary-fg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+  .chatbot-send { inline-size: 42px; block-size: 42px; border-radius: var(--r-sm); background: var(--btn-primary-bg); color: var(--btn-primary-fg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
   .chatbot-send:hover { background: var(--btn-primary-hover); }
   .chatbot-send:active { transform: scale(0.98); }
-  .chatbot-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .chatbot-send:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
 
   .chatbot-footer { flex-shrink: 0; padding: 8px 16px; text-align: center; font-family: var(--ff-sans); font-size: 0.75rem; line-height: 16px; color: var(--text-3); background: var(--bg-deep); border-top: 1px solid var(--hairline); }
   .chatbot-footer a { color: var(--accent-text); }
