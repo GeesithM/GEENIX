@@ -1,6 +1,6 @@
 /**
- * GEENIX - Homepage Interactive Sample Showcase & Workflow  |  assets/js/home.js
- * Strictly CSP-safe (zero inline styles, zero innerHTML, zero prices)
+ * GEENIX - Interactive Mini-Browser Live Demos  |  assets/js/demos.js
+ * Loaded only on /portfolio/ | Strictly CSP-safe (zero inline styles, zero innerHTML, zero prices)
  */
 'use strict';
 
@@ -8,12 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* Hero Sample Preview Tabs */
+  /* Mini-Browser Demo Tabs + Left Selector Cards */
   const pvTabs = $$('.pv-tab[role="tab"]');
+  const demoCards = $$('.demo-hi-item[data-demo-target]');
   const pvBadgeText = $('#pv-badge-text');
   const pvUrlText = $('#pv-url-text');
+
   if (pvTabs.length) {
     const activateTab = (tab, moveFocus = false) => {
+      if (!tab) return;
       pvTabs.forEach((item) => {
         const active = item === tab;
         item.setAttribute('aria-selected', String(active));
@@ -21,6 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const panelId = item.getAttribute('aria-controls');
         const panel = panelId ? document.getElementById(panelId) : null;
         if (panel) panel.hidden = !active;
+      });
+      demoCards.forEach((card) => {
+        const active = card.dataset.demoTarget === tab.id;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-pressed', String(active));
       });
       if (pvBadgeText && tab.dataset.badge) pvBadgeText.textContent = tab.dataset.badge;
       if (pvUrlText && tab.dataset.url) pvUrlText.textContent = tab.dataset.url;
@@ -37,6 +45,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+
+    demoCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const targetId = card.dataset.demoTarget;
+        const targetTab = targetId ? document.getElementById(targetId) : null;
+        if (targetTab) activateTab(targetTab, false);
+      });
+    });
+
+    /* Deep-link support (?demo=biz|shop|book) */
+    const demoParam = new URLSearchParams(window.location.search).get('demo');
+    const demoMap = {
+      biz: 'pv-tab-biz',
+      shop: 'pv-tab-shop',
+      book: 'pv-tab-book',
+    };
+    const initialTabId = demoParam ? demoMap[demoParam] : null;
+    if (initialTabId) {
+      const initialTab = document.getElementById(initialTabId);
+      if (initialTab) activateTab(initialTab, false);
+    }
   }
 
   /* Sample 1: Business Site Preview */
@@ -244,36 +273,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     syncApp();
-  }
-
-  /* Interactive 4-Step Workflow */
-  const milestoneRows = $$('.milestone-panel button.milestone-row');
-  const msStageEl = $('#ms-artifact-stage');
-  const msTitleEl = $('#ms-artifact-title');
-  const msDescEl = $('#ms-artifact-desc');
-
-  if (milestoneRows.length && msTitleEl && msDescEl) {
-    const activateStage = (selected, moveFocus = false) => {
-      milestoneRows.forEach((row) => {
-        const on = row === selected;
-        row.classList.toggle('is-active', on);
-        row.setAttribute('aria-pressed', String(on));
-      });
-      if (msStageEl && selected.dataset.artifactStage) msStageEl.textContent = selected.dataset.artifactStage;
-      if (selected.dataset.artifactTitle) msTitleEl.textContent = selected.dataset.artifactTitle;
-      if (selected.dataset.artifactDesc) msDescEl.textContent = selected.dataset.artifactDesc;
-      if (moveFocus) selected.focus();
-    };
-
-    milestoneRows.forEach((row, idx) => {
-      row.addEventListener('click', () => activateStage(row));
-      row.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          const dir = e.key === 'ArrowDown' ? 1 : -1;
-          activateStage(milestoneRows[(idx + dir + milestoneRows.length) % milestoneRows.length], true);
-        }
-      });
-    });
   }
 });

@@ -14,17 +14,29 @@
 
 (() => {
   const CHAT_PROXY_ENDPOINT = '';
+  const WHATSAPP_URL = 'https://wa.me/94718934434';
   const MAX_HISTORY = 16;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   /* ── Curated GEENIX Knowledge Base (Local Zero-Latency Engine) ── */
   const KNOWLEDGE_RULES = [
     {
+      match: /\b(demo|demos|live example|live examples|live preview|interactive)\b/i,
+      reply: [
+        'Try our interactive website demos right in your browser or browse our portfolio:',
+        '- **Business Website** - Switch services and test a quick inquiry flow',
+        '- **Online Shop** - Adjust quantities and test PayHere, Koko, or COD checkout',
+        '- **Booking Portal** - Pick a session type and reserve an appointment slot',
+        '',
+        '[Try Live Interactive Demos](/portfolio/#demos) or [Browse Portfolio](/portfolio/).'
+      ].join('\n'),
+    },
+    {
       match: /\b(finder|choose|fit|recommend|which|suggest|plan)\b/i,
       reply: [
         'Use our interactive **Website Planner** to pick your goal and see what fits your business best:',
-        '- [Open Homepage Planner](/#finder)',
-        '- [Open Services Planner](/services/#finder)',
+        '- [Open Website Planner](/services/#finder)',
+        '- [Try Live Interactive Demos](/portfolio/#demos)',
         '',
         'It recommends the right setup in plain English and lets you send the details straight to us.'
       ].join('\n'),
@@ -49,7 +61,7 @@
         '- **International Cards:** Multi-currency checkout for overseas buyers',
         '- Simple mobile checkout and courier delivery rules',
         '',
-        'See our [Online Shop Services](/services/woocommerce-development/) or [request a free quote](/contact/).'
+        'See our [Online Shop Services](/services/woocommerce-development/) or [try the online shop demo](/portfolio/?demo=shop#demos).'
       ].join('\n'),
     },
     {
@@ -78,15 +90,14 @@
       ].join('\n'),
     },
     {
-      match: /\b(portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
+      match: /\b(demo|demos|live example|interactive|portfolio|work|projects|examples|case stud|showcase|experience)\b/i,
       reply: [
-        'Every **GEENIX** website includes a clear design preview first, staged milestones, and 100% client ownership at launch:',
-        '- **Business & Company Websites** - Fast, clean, and easy to find on Google',
-        '- **Online Shops** - Smooth mobile checkout with PayHere, WebXpay & Koko',
-        '- **Booking Systems & Portals** - Easy appointment & customer management',
-        '- **Campaign Landing Pages** - Clear messaging built to turn clicks into WhatsApp leads',
+        'Try our interactive website demos right in your browser or browse our portfolio:',
+        '- **Business Website** - Switch services and test a quick inquiry flow',
+        '- **Online Shop** - Adjust quantities and test PayHere, Koko, or COD checkout',
+        '- **Booking Portal** - Pick a session type and reserve an appointment slot',
         '',
-        'Browse our [Website Examples](/portfolio/) or [talk to our team](/contact/).'
+        '[Try Live Interactive Demos](/portfolio/#demos) or [Browse Portfolio](/portfolio/).'
       ].join('\n'),
     },
     {
@@ -116,8 +127,9 @@
       match: /\b(contact|call|phone|whatsapp|email|talk|hire|colombo|sri lanka|location|hours|meet)\b/i,
       reply: [
         "We're based in **Sri Lanka** (Mon – Sat) and work with businesses across Sri Lanka and worldwide:",
+        '- **WhatsApp:** [Chat on WhatsApp](https://wa.me/94718934434)',
         '- **Email:** [hello@geenix.live](mailto:hello@geenix.live)',
-        '- **Phone / WhatsApp:** [+94 71 893 4434](tel:+94718934434)',
+        '- **Phone:** [+94 71 893 4434](tel:+94718934434)',
         '- **Hours:** Mon – Sat, 9:00 AM – 6:00 PM (Replies within 24 hours)',
         '',
         'Send us a quick message on our [Contact Page](/contact/).'
@@ -134,6 +146,7 @@
     '',
     'For friendly advice and a free tailored quote within 24 hours:',
     '- [Send us a message](/contact/)',
+    '- [Chat on WhatsApp](https://wa.me/94718934434)',
     '- Email [hello@geenix.live](mailto:hello@geenix.live) or call [+94 71 893 4434](tel:+94718934434)',
   ].join('\n');
 
@@ -142,7 +155,7 @@
   let conversationHistory = [];
   let elements = {};
   const mobileChatMq = window.matchMedia('(max-width: 640px)');
-  let mainInertByChat = false;
+  const inertedByChat = new Set();
 
   function init() {
     buildUI();
@@ -150,7 +163,7 @@
     window.addEventListener('geenix:open-chat', openChat);
     setTimeout(() => {
       elements.trigger.classList.add('show');
-    }, 900);
+    }, 450);
     if (window.__geenixOpenChatPending) {
       window.__geenixOpenChatPending = false;
       openChat();
@@ -415,8 +428,13 @@
     footer.append('GEENIX · ');
     const footerLink = document.createElement('a');
     footerLink.href = '/contact/';
-    footerLink.textContent = 'Request a free quote';
-    footer.append(footerLink);
+    footerLink.textContent = 'Free quote';
+    const waLink = document.createElement('a');
+    waLink.href = WHATSAPP_URL;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.textContent = 'WhatsApp';
+    footer.append(footerLink, ' · ', waLink);
 
     win.append(header, messages, form, footer);
     document.body.append(win);
@@ -424,7 +442,7 @@
     elements = { trigger, window: win, messages, form, input, sendBtn, closeBtn };
 
     addBotMessage(
-      "Welcome to **GEENIX**. Ask me about business websites, online shops with PayHere or Koko, timelines, or how to get started.",
+      "Welcome to **GEENIX**. Ask me about business websites, online shops with PayHere or Koko, live demos, timelines, or how to get started.",
       true
     );
   }
@@ -476,19 +494,30 @@
   }
 
   function setMobileInert(state) {
-    const main = document.getElementById('main');
-    if (!main) return;
+    const targets = [
+      document.getElementById('main'),
+      document.getElementById('hdr'),
+      document.querySelector('footer'),
+    ].filter(Boolean);
+
     if (state && mobileChatMq.matches) {
-      main.inert = true;
-      mainInertByChat = true;
-    } else if (!state && mainInertByChat) {
-      main.inert = false;
-      mainInertByChat = false;
+      targets.forEach((el) => {
+        if (!el.inert) {
+          el.inert = true;
+          inertedByChat.add(el);
+        }
+      });
+    } else {
+      inertedByChat.forEach((el) => {
+        el.inert = false;
+      });
+      inertedByChat.clear();
     }
   }
 
   function openChat() {
     if (isOpen) return;
+    window.__geenixCloseNav?.();
     isOpen = true;
     document.body.classList.add('cb-open');
     setMobileInert(true);
@@ -614,8 +643,8 @@
       actions.className = 'cb-quick-actions';
       const prompts = [
         'Which website fits my business?',
+        'Try live website demos',
         'Online shop with PayHere & Koko',
-        'How does your process work?',
         'How do I get a quote?',
       ];
 

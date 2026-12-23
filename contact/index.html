@@ -43,9 +43,9 @@
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/core.css?v=4">
+  <link rel="stylesheet" href="/assets/css/core.css?v=6">
   <link rel="stylesheet" href="/assets/css/pages.css?v=3">
-  <link rel="stylesheet" href="/assets/css/interactive.css?v=2">
+  <link rel="stylesheet" href="/assets/css/interactive.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -141,20 +141,13 @@
       <div class="nav-actions">
         <nav aria-label="Primary navigation">
           <ul class="nav-list" id="nav-list">
-            <li><a href="/" class="nl">Home</a></li>
-            <li><a href="/services/" class="nl">Services</a></li>
-            <li><a href="/portfolio/" class="nl">Portfolio</a></li>
-            <li><a href="/about/" class="nl">About</a></li>
-            <li><a href="/blog/" class="nl">Guides</a></li>
-            <li><a href="/faq/" class="nl">FAQ</a></li>
-            <li><a href="/contact/" class="nl nl-cta active" aria-current="page">Start a Project</a></li>
-          </ul>
+          <li><a href="/services/" class="nl">Services</a></li>
+          <li><a href="/portfolio/" class="nl">Portfolio</a></li>
+          <li><a href="/about/" class="nl">About</a></li>
+          <li><a href="/faq/" class="nl">FAQ</a></li>
+          <li><a href="/contact/" class="nl nl-cta active" aria-current="page">Start a Project</a></li>
+        </ul>
         </nav>
-        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick search" title="Quick find (Ctrl+K)">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="cmd-trigger-lbl">Search</span>
-          <span class="cmd-kbd" aria-hidden="true">⌘K</span>
-        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
           <svg class="ico ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="ico ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -225,7 +218,6 @@
                     <span class="ci-lbl">Phone / WhatsApp</span>
                     <div class="ci-val-row">
                       <a href="tel:+94718934434" aria-label="Call GEENIX on +94 71 893 4434">+94 71 893 4434</a>
-                      <a href="https://wa.me/94718934434" target="_blank" rel="noopener noreferrer" class="ci-sub-link">Chat on WhatsApp</a>
                     </div>
                   </div>
                 </li>
@@ -284,12 +276,12 @@
               <div class="form-row">
                 <div class="form-grp">
                   <label for="contact-name">Your full name <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="contact-name" name="name" required placeholder="e.g. Kasun Perera…" autocomplete="name" enterkeyhint="next" aria-describedby="contact-err-name">
+                  <input type="text" id="contact-name" name="name" required placeholder="Your full name" autocomplete="name" enterkeyhint="next" aria-describedby="contact-err-name">
                   <span class="field-err" id="contact-err-name" role="alert" aria-live="polite" hidden></span>
                 </div>
                 <div class="form-grp">
                   <label for="contact-email">Email address <span class="req" aria-hidden="true">*</span></label>
-                  <input type="email" id="contact-email" name="email" required placeholder="e.g. name@company.com" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="contact-err-email">
+                  <input type="email" id="contact-email" name="email" required placeholder="Your email address" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="contact-err-email">
                   <span class="field-err" id="contact-err-email" role="alert" aria-live="polite" hidden></span>
                 </div>
               </div>
@@ -297,7 +289,7 @@
               <div class="form-row">
                 <div class="form-grp">
                   <label for="contact-phone">Phone / WhatsApp (optional)</label>
-                  <input type="tel" id="contact-phone" name="phone" placeholder="e.g. +94 77 123 4567" autocomplete="tel" inputmode="tel" enterkeyhint="next">
+                  <input type="tel" id="contact-phone" name="phone" placeholder="Your phone or WhatsApp number" autocomplete="tel" inputmode="tel" enterkeyhint="next">
                 </div>
                 <div class="form-grp">
                   <label for="contact-service">What do you need?</label>
@@ -314,36 +306,8 @@
                 </div>
               </div>
 
-              <fieldset class="form-grp">
-                <legend>What would you like to build? (optional)</legend>
-                <div class="goal-chips">
-                  <label class="chip-opt" for="contact-goal-website">
-                    <input type="radio" id="contact-goal-website" name="project_goal" value="Business website" class="sr-only">
-                    <span>Business website</span>
-                  </label>
-                  <label class="chip-opt" for="contact-goal-store">
-                    <input type="radio" id="contact-goal-store" name="project_goal" value="Online shop" class="sr-only">
-                    <span>Online shop</span>
-                  </label>
-                  <label class="chip-opt" for="contact-goal-booking">
-                    <input type="radio" id="contact-goal-booking" name="project_goal" value="Booking / custom app" class="sr-only">
-                    <span>Booking / web app</span>
-                  </label>
-                  <label class="chip-opt" for="contact-goal-upgrade">
-                    <input type="radio" id="contact-goal-upgrade" name="project_goal" value="Upgrade / not sure" class="sr-only">
-                    <span>Upgrade / not sure</span>
-                  </label>
-                </div>
-              </fieldset>
-
               <div class="form-grp">
                 <label for="contact-message">Tell us about your project <span class="req" aria-hidden="true">*</span></label>
-                <div class="brief-chips" role="group" aria-label="Use a quick starter message">
-                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Custom Website" data-brief="We need a clean, mobile-friendly website for our business so customers can learn about our services and contact us easily.">+ Business website</button>
-                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Online Store (WooCommerce)" data-brief="We want to sell products online with local card payments (PayHere / Koko), Cash on Delivery, and Sri Lankan courier shipping.">+ Online shop</button>
-                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Speed Optimization" data-brief="Our current website looks outdated or loads slowly on phones. We need a cleaner design and faster mobile loading.">+ Upgrade slow website</button>
-                  <button type="button" class="brief-chip" data-brief-target="contact-message" data-brief-service="Next.js / React Web App" data-brief="We need an online booking system or customer portal so clients can book visits or check orders online.">+ Booking system</button>
-                </div>
                 <textarea id="contact-message" name="message" rows="5" required placeholder="Tell us about your business, what you'd like to build, and your timeline…" aria-describedby="contact-err-message"></textarea>
                 <span class="field-err" id="contact-err-message" role="alert" aria-live="polite" hidden></span>
               </div>
@@ -371,11 +335,6 @@
         </a>
         <div class="foot-tagline">FUTURE. BUILT.</div>
         <p>Sri Lanka-based digital agency crafting fast business websites, e-commerce stores, and custom web apps.</p>
-        <div class="foot-social" aria-label="GEENIX social profiles">
-          <a href="https://www.linkedin.com/company/geenix" target="_blank" rel="noopener noreferrer" class="foot-soc-link" aria-label="GEENIX on LinkedIn" title="LinkedIn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
-          <a href="https://github.com/GeesithM" target="_blank" rel="noopener noreferrer" class="foot-soc-link" aria-label="GEENIX on GitHub" title="GitHub"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
-          <a href="https://www.facebook.com/geenixlive" target="_blank" rel="noopener noreferrer" class="foot-soc-link" aria-label="GEENIX on Facebook" title="Facebook"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        </div>
         <a href="https://www.geenix.live" class="foot-url" aria-label="Visit geenix.live">geenix.live</a>
       </div>
       <nav class="foot-nav" aria-label="Footer navigation">
@@ -419,7 +378,7 @@
     </div>
   </footer>
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/core.js?v=4" defer></script>
-  <script src="/assets/js/interactive.js?v=3" defer></script>
+  <script src="/assets/js/core.js?v=6" defer></script>
+  <script src="/assets/js/interactive.js?v=4" defer></script>
 </body>
 </html>

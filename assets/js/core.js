@@ -119,19 +119,17 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = $('#hdr');
     const themeToggle = $('#theme-toggle');
-    const cmdTrigger = $('#cmd-trigger');
     const navToggle = $('#nav-toggle');
     const navList = $('#nav-list');
     const mainEl = $('#main');
     const footerEl = $('footer');
     const btt = $('#btt');
     const fyear = $('#fyear');
-    const navHashLinks = $$('.nl[href^="#"]');
     const sections = $$('section[id]');
 
     const HDR_OFFSET = 80;
     const SCROLL_GLASS = 36;
-    const SCROLL_BTT = 340;
+    const SCROLL_BTT = 700;
     const isInnerScrolledHeader = hdr?.classList.contains('scrolled') && !sections.some((s) => s.id === 'home');
 
     /* Legacy #estimator hash redirect to #finder */
@@ -243,83 +241,11 @@
     };
     window.__geenixScrollTo = scrollToElement;
 
-    /* OS-Aware Shortcut Keycap */
-    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
-    $$('.cmd-kbd').forEach((el) => { el.textContent = isApple ? '⌘K' : 'Ctrl K'; });
-
-    /* On-Demand Command Palette Loader */
-    let cmdLoading = false;
-    const loadCmd = (openWhenReady = false) => {
-      if (openWhenReady) window.__geenixOpenCmdPending = true;
-      if (window.__geenixCmd) {
-        if (openWhenReady) window.__geenixCmd.open();
-        return;
-      }
-      if (cmdLoading) return;
-      cmdLoading = true;
-
-      if (!document.querySelector('link[href*="/assets/css/command.css"]')) {
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = '/assets/css/command.css?v=2';
-        document.head.appendChild(css);
-      }
-
-      const js = document.createElement('script');
-      js.src = '/assets/js/command.js?v=3';
-      js.defer = true;
-      document.body.appendChild(js);
-    };
-    window.__geenixLoadCmd = loadCmd;
-
-    if (cmdTrigger) {
-      cmdTrigger.addEventListener('pointerenter', () => loadCmd(false), { once: true });
-      cmdTrigger.addEventListener('focus', () => loadCmd(false), { once: true });
-      cmdTrigger.addEventListener('click', () => {
-        window.__geenixCloseNav?.();
-        if (window.__geenixCmd) window.__geenixCmd.open();
-        else loadCmd(true);
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && key === 'k') {
-        e.preventDefault();
-        window.__geenixCloseNav?.();
-        if (window.__geenixCmd) window.__geenixCmd.toggle();
-        else loadCmd(true);
-        return;
-      }
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const tag = document.activeElement?.tagName;
-        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
-        if (!isTyping) {
-          e.preventDefault();
-          if (window.__geenixCmd) window.__geenixCmd.open();
-          else loadCmd(true);
-        }
-      }
-    });
-
-    /* Header Scroll State & Scroll-Spy */
+    /* Header Scroll State & Back-to-Top */
     const handleScroll = rafThrottle(() => {
       const y = window.scrollY;
       if (hdr && !isInnerScrolledHeader) hdr.classList.toggle('scrolled', y > SCROLL_GLASS);
-      btt?.classList.toggle('show', y > SCROLL_BTT);
-
-      if (navHashLinks.length && sections.length) {
-        let currentId = sections[0]?.id || '';
-        for (const section of sections) {
-          if (y >= section.offsetTop - HDR_OFFSET - 32) currentId = section.id;
-        }
-        for (const link of navHashLinks) {
-          const isActive = link.getAttribute('href') === `#${currentId}`;
-          link.classList.toggle('active', isActive);
-          if (isActive) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        }
-      }
+      if (btt) btt.classList.toggle('show', y > SCROLL_BTT);
     });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -569,7 +495,7 @@
       revealEls.forEach((el) => el.classList.add('revealed'));
     }
 
-    /* Zero-Cost Concierge Trigger & On-Demand Script Loader */
+    /* Lazy-Loaded Floating AI Concierge (GEENIX Concierge) */
     let chatLoading = false;
     const loadChat = (openWhenReady = false) => {
       if (openWhenReady) window.__geenixOpenChatPending = true;
@@ -585,18 +511,18 @@
       if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/assets/css/chatbot.css?v=2';
+        stylesheet.href = '/assets/css/chatbot.css?v=3';
         document.head.appendChild(stylesheet);
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=3';
+      script.src = '/assets/js/chatbot.js?v=4';
       script.defer = true;
       document.body.appendChild(script);
     };
     window.__geenixLoadChat = loadChat;
 
-    if (!document.body.classList.contains('error-page')) {
+    if (!document.body.classList.contains('error-page') && !$('#chatbot-trigger')) {
       const trigger = document.createElement('button');
       trigger.className = 'chatbot-trigger';
       trigger.id = 'chatbot-trigger';
@@ -612,7 +538,7 @@
       trigger.append(createTriggerIcon('message-square'), createTriggerIcon('x'), badge);
       document.body.append(trigger);
 
-      setTimeout(() => trigger.classList.add('show'), 900);
+      setTimeout(() => trigger.classList.add('show'), 450);
       trigger.addEventListener('pointerenter', () => loadChat(false), { once: true });
       trigger.addEventListener('focus', () => loadChat(false), { once: true });
       trigger.addEventListener('click', () => {

@@ -5,17 +5,17 @@ Fast, modern, mobile-first digital agency website built with pure **HTML5**, mod
 ## Project Structure
 
 ```text
-├── index.html                    # Homepage
+├── index.html                    # Simplified 5-section homepage
 ├── 404.html                      # Custom 404 page
 ├── about/                        # About GEENIX
-├── services/                     # Services hub + 8 service pages
+├── services/                     # Services hub + Website Planner + 8 service pages
 ├── portfolio/                    # Portfolio showcase
 ├── blog/                         # Guides hub + 3 Sri Lanka guides
 ├── faq/                          # Searchable FAQ page
-├── contact/                      # Direct contact & Web3Forms inquiry page
+├── contact/                      # Direct contact & FormSubmit inquiry page
 ├── assets/
-│   ├── css/                      # Modular stylesheets (core, home, pages, interactive, command, chatbot, 404)
-│   ├── js/                       # Zero-dependency Vanilla JS modules
+│   ├── css/                      # Modular stylesheets (core, home, pages, interactive, 404)
+│   ├── js/                       # Zero-dependency Vanilla JS modules (core, interactive)
 │   └── fonts/                    # Self-hosted Space Grotesk, Inter & IBM Plex Mono WOFF2 fonts
 ├── images/                       # Official transparent G favicons, OG card, logos & WebP visuals
 ├── robots.txt                    # Search crawler rules
