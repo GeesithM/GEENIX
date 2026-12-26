@@ -56,9 +56,9 @@
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/images/portfolio-business.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/core.css?v=8">
-  <link rel="stylesheet" href="/assets/css/home.css?v=5">
-  <link rel="stylesheet" href="/assets/css/interactive.css?v=4">
+  <link rel="stylesheet" href="/assets/css/core.css?v=9">
+  <link rel="stylesheet" href="/assets/css/home.css?v=7">
+  <link rel="stylesheet" href="/assets/css/interactive.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -356,19 +356,40 @@
           </div>
         </div>
 
-        <figure class="hero-frame">
-          <img
-            src="/images/portfolio-business.webp"
-            alt="Responsive business website displayed on desktop monitor and mobile phone"
-            width="1200"
-            height="675"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="hero-frame-img"
-          >
-          <figcaption class="hero-frame-cap">Design preview before coding &middot; Built for phones first &middot; 100% ownership</figcaption>
-        </figure>
+        <div class="hero-stage" data-hero-stage>
+          <div class="hero-plane-grid" aria-hidden="true"></div>
+          <span class="hero-chip-float" aria-hidden="true">
+            <span class="hero-chip-dot"></span>
+            Design Preview First
+          </span>
+          <figure class="hero-frame">
+            <img
+              src="/images/portfolio-business.webp"
+              alt="Responsive business website displayed on desktop monitor and mobile phone"
+              width="1200"
+              height="675"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="hero-frame-img"
+            >
+            <figcaption class="hero-frame-cap">Built for phones first &middot; 100% ownership</figcaption>
+          </figure>
+          <figure class="hero-float-card">
+            <img
+              src="/images/portfolio-ecommerce.webp"
+              alt="Mobile online store checkout preview with Sri Lankan payment options"
+              width="1200"
+              height="675"
+              decoding="sync"
+              class="hero-float-img"
+            >
+            <figcaption class="hero-float-meta">
+              <strong>Local Checkout Ready</strong>
+              <span>PayHere, Koko &amp; COD</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -412,10 +433,13 @@
               <span class="svc-tile-time">1&ndash;3 weeks</span>
             </div>
             <p>Clean company, clinic, and hospitality websites built for phones first, easy for your staff to update, and structured for Google from day one.</p>
-            <a href="/services/web-development/" class="svc-tile-link">
-              Business websites
-              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            <div class="svc-tile-foot">
+              <a href="/services/web-development/" class="svc-tile-link">
+                Business websites
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="svc-pick-btn" data-pick-goal="Business website" aria-pressed="false">Select for quote</button>
+            </div>
           </article>
 
           <article class="svc-tile">
@@ -429,10 +453,13 @@
               <span class="svc-tile-time">3&ndash;6 weeks</span>
             </div>
             <p>WooCommerce retail stores with PayHere, WebXpay, Koko, Mintpay, and Cash on Delivery checkout plus simple stock and courier setup.</p>
-            <a href="/services/woocommerce-development/" class="svc-tile-link">
-              Online shops
-              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            <div class="svc-tile-foot">
+              <a href="/services/woocommerce-development/" class="svc-tile-link">
+                Online shops
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="svc-pick-btn" data-pick-goal="Online shop" aria-pressed="false">Select for quote</button>
+            </div>
           </article>
 
           <article class="svc-tile">
@@ -446,10 +473,13 @@
               <span class="svc-tile-time">3&ndash;6 weeks</span>
             </div>
             <p>Custom React and Next.js booking systems, client portals, and dashboards that replace manual spreadsheets and endless phone tag.</p>
-            <a href="/services/nextjs-development/" class="svc-tile-link">
-              Web apps &amp; portals
-              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            <div class="svc-tile-foot">
+              <a href="/services/nextjs-development/" class="svc-tile-link">
+                Web apps &amp; portals
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="svc-pick-btn" data-pick-goal="Booking / custom app" aria-pressed="false">Select for quote</button>
+            </div>
           </article>
 
           <article class="svc-tile">
@@ -463,10 +493,13 @@
               <span class="svc-tile-time">1&ndash;2 weeks</span>
             </div>
             <p>UI/UX makeovers, local Google SEO setup, and mobile speed upgrades to turn slow or outdated websites into fast, clear storefronts.</p>
-            <a href="/services/ui-ux-design/" class="svc-tile-link">
-              UI/UX &amp; upgrades
-              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            <div class="svc-tile-foot">
+              <a href="/services/ui-ux-design/" class="svc-tile-link">
+                UI/UX &amp; upgrades
+                <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="svc-pick-btn" data-pick-goal="Upgrade / not sure" aria-pressed="false">Select for quote</button>
+            </div>
           </article>
         </div>
 
@@ -487,8 +520,90 @@
       <div class="container">
         <header class="sec-hd">
           <h2 id="portfolio-heading">Built for Clarity &amp; Speed</h2>
-          <p>See the types of websites and web apps we craft for growing Sri Lankan and international businesses.</p>
+          <p>See how an approved design preview becomes a fast live website built for Sri Lankan and international customers.</p>
         </header>
+
+        <div class="build-compare" id="build-compare" data-compare-stage>
+          <div class="compare-bar">
+            <div class="compare-modes" role="group" aria-label="Choose a build to inspect">
+              <button
+                type="button"
+                class="compare-mode-btn is-active"
+                aria-pressed="true"
+                data-live-src="/images/portfolio-business.webp"
+                data-live-alt="Live responsive business website on desktop and mobile"
+                data-live-label="Live Website · 1 to 3 weeks"
+                data-goal="Business website"
+              >Business site</button>
+              <button
+                type="button"
+                class="compare-mode-btn"
+                aria-pressed="false"
+                data-live-src="/images/portfolio-ecommerce.webp"
+                data-live-alt="Live Sri Lankan WooCommerce online store on desktop and mobile"
+                data-live-label="Live Shop · PayHere &amp; Koko"
+                data-goal="Online shop"
+              >Online shop</button>
+              <button
+                type="button"
+                class="compare-mode-btn"
+                aria-pressed="false"
+                data-live-src="/images/portfolio-webapp.webp"
+                data-live-alt="Live React and Next.js booking portal dashboard"
+                data-live-label="Live Portal · React &amp; Next.js"
+                data-goal="Booking / custom app"
+              >Booking portal</button>
+            </div>
+            <button type="button" class="compare-carry-btn" id="compare-carry-btn">
+              Use in quote
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="compare-viewport">
+            <img
+              id="compare-live-img"
+              src="/images/portfolio-business.webp"
+              alt="Live responsive business website on desktop and mobile"
+              width="1200"
+              height="675"
+              decoding="sync"
+              class="compare-img-live"
+            >
+            <div class="compare-overlay" aria-hidden="true">
+              <img
+                src="/images/portfolio-uiux.webp"
+                alt=""
+                width="1200"
+                height="675"
+                decoding="sync"
+                class="compare-img-preview"
+              >
+            </div>
+            <span class="compare-pill compare-pill-left" aria-hidden="true">Design Preview</span>
+            <span class="compare-pill compare-pill-right" id="compare-live-label" aria-hidden="true">Live Website &middot; 1 to 3 weeks</span>
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-knob">
+                <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+              </span>
+            </div>
+            <input
+              type="range"
+              id="compare-range"
+              class="compare-range"
+              min="12"
+              max="88"
+              value="50"
+              step="1"
+              aria-label="Slide to compare Design Preview and Live Website"
+            >
+          </div>
+
+          <div class="compare-cap">
+            <span>Drag the divider to compare approved design screens with the finished live build.</span>
+            <span class="compare-status" id="compare-status" role="status" aria-live="polite">Design preview vs live build</span>
+          </div>
+        </div>
 
         <div class="work-grid">
           <article class="work-card">
@@ -578,28 +693,33 @@
           <p>Work directly with the designers and developers building your site in four clear steps.</p>
         </header>
 
-        <ol class="steps-grid">
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">01</span>
-            <h3>Chat &amp; Plan</h3>
-            <p>Agree on pages, features, launch timeline, and a clear written quote before starting.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">02</span>
-            <h3>See the Design</h3>
-            <p>Preview your screens and approve the look and feel before any code is written.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">03</span>
-            <h3>Build &amp; Test</h3>
-            <p>Try the working website on your own phone via a private preview link.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">04</span>
-            <h3>Launch &amp; Own It</h3>
-            <p>Go live smoothly with 100% ownership of your domain, files, and accounts.</p>
-          </li>
-        </ol>
+        <div class="steps-wrap" id="steps-wrap">
+          <div class="steps-rail" aria-hidden="true">
+            <div class="steps-rail-fill"></div>
+          </div>
+          <ol class="steps-grid">
+            <li class="step-item is-reached">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Chat &amp; Plan</h3>
+              <p>Agree on pages, features, launch timeline, and a clear written quote before starting.</p>
+            </li>
+            <li class="step-item is-reached">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>See the Design</h3>
+              <p>Preview your screens and approve the look and feel before any code is written.</p>
+            </li>
+            <li class="step-item is-reached">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Build &amp; Test</h3>
+              <p>Try the working website on your own phone via a private preview link.</p>
+            </li>
+            <li class="step-item is-reached">
+              <span class="step-num" aria-hidden="true">04</span>
+              <h3>Launch &amp; Own It</h3>
+              <p>Go live smoothly with 100% ownership of your domain, files, and accounts.</p>
+            </li>
+          </ol>
+        </div>
 
         <div class="sec-foot-links">
           <a href="/about/" class="inline-link">
@@ -682,6 +802,11 @@
                 <input type="email" id="fe" name="email" placeholder="Your email" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="fe-err" maxlength="100">
                 <span id="fe-err" class="field-err" role="alert" aria-live="polite" hidden></span>
               </div>
+            </div>
+
+            <div class="scope-banner" id="home-carry-banner" hidden role="status" aria-live="polite">
+              <span id="home-carry-text">Selected project type added</span>
+              <button type="button" class="copy-btn" id="home-carry-clear">Clear</button>
             </div>
 
             <fieldset class="fg">
@@ -785,7 +910,8 @@
   </footer>
 
   <button id="btt" type="button" aria-label="Back to top of page" title="Back to top"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-  <script src="/assets/js/core.js?v=8" defer></script>
+  <script src="/assets/js/core.js?v=9" defer></script>
   <script src="/assets/js/interactive.js?v=5" defer></script>
+  <script src="/assets/js/scroll-home.js?v=1" defer></script>
 </body>
 </html>

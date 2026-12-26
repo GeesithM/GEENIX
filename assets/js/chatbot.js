@@ -525,7 +525,10 @@
     });
 
     mobileChatMq.addEventListener('change', (e) => {
-      if (isOpen) setMobileInert(e.matches);
+      if (isOpen) {
+        setMobileInert(e.matches);
+        elements.window.setAttribute('aria-modal', String(e.matches));
+      }
     });
   }
 
@@ -564,6 +567,7 @@
     elements.trigger.setAttribute('aria-label', 'Close GEENIX assistant');
     elements.window.classList.add('open');
     elements.window.setAttribute('aria-hidden', 'false');
+    elements.window.setAttribute('aria-modal', String(mobileChatMq.matches));
     setTimeout(() => elements.input.focus(), 220);
     scrollToBottom();
   }
@@ -578,6 +582,7 @@
     elements.trigger.setAttribute('aria-label', 'Open GEENIX assistant');
     elements.window.classList.remove('open');
     elements.window.setAttribute('aria-hidden', 'true');
+    elements.window.setAttribute('aria-modal', 'false');
     elements.trigger.focus();
   }
 

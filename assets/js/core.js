@@ -179,8 +179,11 @@
     const switchThemeWithIris = (originX, originY) => {
       const next = currentTheme === 'light' ? 'dark' : 'light';
       if (!document.startViewTransition || prefersReducedMotion) {
+        document.documentElement.classList.add('theme-switching');
         currentTheme = applyTheme(next, true);
         syncThemeToggle(currentTheme);
+        void document.documentElement.offsetHeight;
+        requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
         return;
       }
 
@@ -499,12 +502,12 @@
       if (!document.querySelector('link[href*="/assets/css/chatbot.css"]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/assets/css/chatbot.css?v=4';
+        stylesheet.href = '/assets/css/chatbot.css?v=5';
         document.head.appendChild(stylesheet);
       }
 
       const script = document.createElement('script');
-      script.src = '/assets/js/chatbot.js?v=6';
+      script.src = '/assets/js/chatbot.js?v=7';
       script.defer = true;
       script.onload = () => {
         chatLoading = false;

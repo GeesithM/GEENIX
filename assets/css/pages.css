@@ -206,7 +206,9 @@
     color: var(--text-2);
     transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
   }
-  .filter-pill:hover { color: var(--text-1); border-color: var(--hairline-hover); }
+  @media (hover: hover) {
+    .filter-pill:hover { color: var(--text-1); border-color: var(--hairline-hover); }
+  }
   .filter-pill.is-active {
     background: var(--btn-primary-bg);
     border-color: transparent;
@@ -235,7 +237,9 @@
     box-shadow: var(--shadow-card);
     transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
-  .feature-card:hover { border-color: var(--accent-border); background: var(--bg-card-hover); }
+  @media (hover: hover) {
+    .feature-card:hover { border-color: var(--accent-border); background: var(--bg-card-hover); }
+  }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .feature-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-elevated); }
   }
@@ -301,7 +305,9 @@
     color: var(--text-3);
   }
   .blog-link { color: var(--accent-text); font-family: var(--ff-sans); font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; min-block-size: 36px; padding-block: 6px; }
-  .blog-link:hover { color: var(--text-1); }
+  @media (hover: hover) {
+    .blog-link:hover { color: var(--text-1); }
+  }
 
   .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
   .tech-tag {
@@ -380,7 +386,7 @@
     transition: border-color var(--dur-fast) var(--ease);
   }
   .faq-search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); color: var(--text-1); }
-  .faq-search-input { flex: 1; min-inline-size: 0; min-block-size: 34px; background: transparent; border: none; color: var(--text-1); font-size: 0.875rem; line-height: 20px; outline: none; }
+  .faq-search-input { flex: 1; min-inline-size: 0; min-block-size: 34px; background: transparent; border: none; color: var(--text-1); font-size: 0.875rem; line-height: 1.4; outline: none; }
   .faq-search-input::placeholder { color: var(--text-3); }
   .faq-tools-right { display: inline-flex; align-items: center; gap: 12px; }
   .faq-count { font-family: var(--ff-sans); font-size: 0.8125rem; font-weight: 600; line-height: 18px; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -389,7 +395,9 @@
   .faq-empty p { font-size: 0.9375rem; color: var(--text-2); }
   .faq-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .faq-jump a { padding: 6px 12px; border-radius: var(--r-sm); font-size: 0.875rem; font-weight: 500; line-height: 20px; color: var(--text-1); background: var(--bg-card); border: 1px solid var(--hairline-strong); transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-  .faq-jump a:hover { color: var(--accent-text); border-color: var(--accent-border); }
+  @media (hover: hover) {
+    .faq-jump a:hover { color: var(--accent-text); border-color: var(--accent-border); }
+  }
   .faq-split { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); gap: 36px; align-items: start; }
   .faq-split-intro { position: sticky; inset-block-start: 96px; }
   .svc-faq { max-inline-size: 860px; display: flex; flex-direction: column; gap: 12px; margin-block-start: 20px; }
@@ -415,9 +423,11 @@
     font-weight: 600;
     transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   }
-  .related-link:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-text); }
+  @media (hover: hover) {
+    .related-link:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-text); }
+    .related-link:hover .arrow { color: var(--accent-text); transform: translateX(2px); }
+  }
   .related-link .arrow { color: var(--text-3); margin-inline-start: auto; transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
-  .related-link:hover .arrow { color: var(--accent-text); transform: translateX(2px); }
 
   /* Guide Article Layout & Sticky TOC */
   .guide-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-block-end: 16px; font-family: var(--ff-sans); font-size: 0.8125rem; font-weight: 600; line-height: 18px; color: var(--accent-text); }
@@ -452,8 +462,10 @@
   .guide-article h2 { margin-block-start: 40px; scroll-margin-top: 96px; }
   .guide-article h2:first-child { margin-block-start: 0; }
   .guide-article h3 { margin-block-start: 24px; }
-  .guide-article a { color: var(--accent-text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-  .guide-article a:hover { color: var(--text-1); }
+  .guide-article a { color: var(--accent-text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-underline-position: from-font; text-decoration-thickness: from-font; }
+  @media (hover: hover) {
+    .guide-article a:hover { color: var(--text-1); }
+  }
   .guide-list { margin: 16px 0 24px; display: flex; flex-direction: column; gap: 12px; }
   .guide-list li { position: relative; padding-inline-start: 20px; color: var(--text-2); line-height: 1.65; }
   .guide-list li::before { content: '-'; position: absolute; inset-inline-start: 0; inset-block-start: 0; color: var(--accent-text); font-weight: 700; }
@@ -480,6 +492,9 @@
   .next-steps-list li { counter-increment: next-step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; font-size: 0.875rem; line-height: 1.5; color: var(--text-2); }
   .next-steps-list li::before { content: counter(next-step, decimal-leading-zero); font-family: var(--ff-mono); font-size: 0.75rem; font-weight: 600; line-height: 20px; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 
+  @media (max-width: 768px) {
+    .faq-search-input { font-size: 1rem; }
+  }
   @media (max-width: 640px) {
     .svc-hero { padding-block: 44px 36px; }
     .svc-section, .svc-cta-banner { padding-block: 48px; }
