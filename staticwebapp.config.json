@@ -1,8 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/staticwebapp.config.json",
+  "platform": {
+    "apiRuntime": "node:22"
+  },
   "navigationFallback": {
     "rewrite": "/404.html",
     "exclude": [
+      "/api/*",
       "/assets/*",
       "/images/*",
       "*.{png,jpg,jpeg,gif,svg,webp,avif,woff2,css,js,ico,txt,xml,webmanifest}"
@@ -16,7 +20,7 @@
     ".txt": "text/plain; charset=utf-8"
   },
   "globalHeaders": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; upgrade-insecure-requests;",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; upgrade-insecure-requests;",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -32,6 +36,18 @@
     },
     {
       "route": "/.gitignore",
+      "statusCode": 404
+    },
+    {
+      "route": "/worker.mjs",
+      "statusCode": 404
+    },
+    {
+      "route": "/wrangler.jsonc",
+      "statusCode": 404
+    },
+    {
+      "route": "/.assetsignore",
       "statusCode": 404
     },
     {
